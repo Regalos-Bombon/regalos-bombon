@@ -114,7 +114,7 @@ function campana() {
     });
   } catch {}
 }
-// Voz: si el aparato tiene voz en español, la usa; si no, toca una grabación.
+// Aviso de pedido nuevo: grabación con voz real. La voz de la computadora solo se usa para avisos cortos.
 const GRABACION = new Audio('/voz/pedido-nuevo.mp3');
 GRABACION.preload = 'auto';
 function vozEs() {
@@ -222,9 +222,8 @@ async function actualizar() {
       nuevos = PED.filter((x) => x.estado === 'nuevo' && !conocidos.has(x.id));
       if (nuevos.length) {
         campana();
-        setTimeout(() => hablar(nuevos.length === 1
-          ? `¡Tienes un pedido nuevo, Bombón! Es de ${nuevos[0].nombre.split(' ')[0]}.`
-          : `¡Tienes ${nuevos.length} pedidos nuevos, Bombón!`, { grabacion: true }), 1500);
+        // Se oye la grabación de Saúl: "¡Tienes un pedido nuevo, Bombón!"
+        setTimeout(() => { try { GRABACION.currentTime = 0; GRABACION.play(); } catch {} }, 1400);
       }
     }
     conocidos = ids;
