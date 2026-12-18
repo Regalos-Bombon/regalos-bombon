@@ -1,4 +1,8 @@
-import { readData, writeData, readPedidos, writePedidos, readCuaderno, writeCuaderno, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId } from './_lib.js';
+import {
+  readData, guardarConfig, productoAgregar, productoEditar, productoBorrar,
+  listaPedidos, pedidoEstado, readCuaderno, ventaAgregar, ventaBorrar, surtirAgregar, surtirQuitar,
+  suscribir, avisarCelulares, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId,
+} from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const txt = (v, max = 200) => String(v ?? '').trim().slice(0, max);
@@ -8,6 +12,7 @@ const precio = (v) => {
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
 };
 const tel = (v) => String(v ?? '').replace(/\D/g, '').slice(0, 15);
+const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export async function POST(request) {
   let body;
@@ -25,134 +30,109 @@ export async function POST(request) {
   if (!checkToken(body.token)) return json({ error: 'sesion' }, 401);
 
   try {
-    // ---- Pedidos (van en su propio archivo) ----
-    if (accion === 'pedidos') {
-      const { pedidos } = await readPedidos();
-      return json({ pedidos: pedidos.slice().sort((x, y) => y.creado - x.creado) });
-    }
-    if (accion === 'pedidoEstado') {
-      const estados = ['nuevo', 'listo', 'entregado', 'cancelado'];
-      if (!estados.includes(body.estado)) return json({ error: 'Estado inválido' }, 400);
-      const d = await readPedidos();
-      const p = d.pedidos.find((x) => x.id === body.id);
-      if (!p) return json({ error: 'No encontré ese pedido' }, 404);
-      const antes = p.estado;
-      p.estado = body.estado;
-      p.cambio = Date.now();
-      await writePedidos(d);
-      // Al entregar un pedido con precio, se anota solo en las ventas del día (y se quita si lo regresa)
-      if (antes !== p.estado && (antes === 'entregado' || p.estado === 'entregado')) {
-        const c = await readCuaderno();
-        c.ventas = c.ventas.filter((v) => v.pedido !== p.id);
-        if (p.estado === 'entregado' && p.total != null) {
-          c.ventas.push({ id: newId(), monto: p.total, fecha: Date.now(), dia: diaMty(), nota: `Pedido #${p.folio} · ${p.nombre}`, pedido: p.id });
-        }
-        await writeCuaderno(c);
-      }
-      return json({ ok: true, pedido: p });
-    }
-
-    // ---- Cuaderno: ventas y lo que falta surtir ----
-    if (accion === 'cuaderno') {
-      const c = await readCuaderno();
-      return json({ ...c, hoy: diaMty() });
-    }
-    if (accion === 'venta') {
-      const monto = precio(body.monto);
-      if (!monto) return json({ error: 'Escriba cuánto cobró' }, 400);
-      const c = await readCuaderno();
-      const v = { id: newId(), monto, fecha: Date.now(), dia: diaMty(), nota: txt(body.nota, 120) };
-      c.ventas.push(v);
-      await writeCuaderno(c);
-      return json({ ok: true, venta: v, hoy: diaMty() });
-    }
-    if (accion === 'ventaBorrar') {
-      const c = await readCuaderno();
-      c.ventas = c.ventas.filter((v) => v.id !== body.id);
-      await writeCuaderno(c);
-      return json({ ok: true });
-    }
-    if (accion === 'surtirAgregar') {
-      const texto = txt(body.texto, 100);
-      if (!texto) return json({ error: 'Escriba qué le falta' }, 400);
-      const c = await readCuaderno();
-      const it = { id: newId(), texto: texto.charAt(0).toUpperCase() + texto.slice(1), fecha: Date.now() };
-      c.surtir.push(it);
-      await writeCuaderno(c);
-      return json({ ok: true, item: it });
-    }
-    if (accion === 'surtirQuitar') {
-      const c = await readCuaderno();
-      c.surtir = c.surtir.filter((x) => x.id !== body.id);
-      await writeCuaderno(c);
-      return json({ ok: true });
-    }
-
-    const data = await readData();
-
     switch (accion) {
+      // ---------- tienda ----------
       case 'datos':
-        return json(data);
+        return json(await readData());
 
       case 'agregar': {
         const nombre = txt(body.nombre, 80);
         if (!nombre) return json({ error: 'Falta el nombre' }, 400);
-        const p = {
-          id: newId(),
-          nombre,
-          precio: precio(body.precio),
-          categoria: txt(body.categoria, 40),
-          descripcion: txt(body.descripcion, 300),
+        const p = await productoAgregar({
+          id: newId(), nombre, precio: precio(body.precio),
+          categoria: txt(body.categoria, 40), descripcion: txt(body.descripcion, 300),
           foto: body.foto ? await savePhoto(body.foto) : '',
-          disponible: true,
-          creado: Date.now(),
-        };
-        data.productos.push(p);
-        await writeData(data);
+        });
         return json({ ok: true, producto: p });
       }
 
       case 'editar': {
-        const p = data.productos.find((x) => x.id === body.id);
-        if (!p) return json({ error: 'No encontré ese producto' }, 404);
         const c = body.cambios || {};
-        if ('nombre' in c && txt(c.nombre, 80)) p.nombre = txt(c.nombre, 80);
-        if ('precio' in c) p.precio = precio(c.precio);
-        if ('categoria' in c) p.categoria = txt(c.categoria, 40);
-        if ('descripcion' in c) p.descripcion = txt(c.descripcion, 300);
-        if ('disponible' in c) p.disponible = !!c.disponible;
-        if (c.foto) p.foto = await savePhoto(c.foto);
-        p.editado = Date.now();
-        await writeData(data);
+        const cambios = {};
+        if ('nombre' in c && txt(c.nombre, 80)) cambios.nombre = txt(c.nombre, 80);
+        if ('precio' in c) cambios.precio = precio(c.precio);
+        if ('categoria' in c) cambios.categoria = txt(c.categoria, 40);
+        if ('descripcion' in c) cambios.descripcion = txt(c.descripcion, 300);
+        if ('disponible' in c) cambios.disponible = !!c.disponible;
+        if (c.foto) cambios.foto = await savePhoto(c.foto);
+        const p = await productoEditar(body.id, cambios);
+        if (!p) return json({ error: 'No encontré ese producto' }, 404);
         return json({ ok: true, producto: p });
       }
 
       case 'borrar': {
-        const antes = data.productos.length;
-        data.productos = data.productos.filter((x) => x.id !== body.id);
-        if (data.productos.length === antes) return json({ error: 'No encontré ese producto' }, 404);
-        await writeData(data);
+        const r = await productoBorrar(body.id);
+        if (!r?.ok) return json({ error: 'No encontré ese producto' }, 404);
         return json({ ok: true });
-      }
-
-      case 'aviso': {
-        const temas = ['navidad', 'sanvalentin', 'madres', 'clases', 'otro'];
-        data.config.aviso = body.activo && temas.includes(body.tema)
-          ? { activo: true, tema: body.tema, texto: txt(body.texto, 140) }
-          : { activo: false };
-        await writeData(data);
-        return json({ ok: true, aviso: data.config.aviso });
       }
 
       case 'config': {
         const c = body.config || {};
-        const cfg = data.config;
-        for (const k of ['nombre', 'lema', 'direccion', 'horario', 'mapa', 'ciudad']) if (k in c) cfg[k] = txt(c[k], 300);
-        for (const k of ['whatsapp', 'telefono', 'ayudaWhatsapp']) if (k in c) cfg[k] = tel(c[k]);
-        if (Array.isArray(c.categorias)) cfg.categorias = c.categorias.map((x) => txt(x, 40)).filter(Boolean).slice(0, 20);
-        await writeData(data);
-        return json({ ok: true, config: cfg });
+        const cambios = {};
+        for (const k of ['nombre', 'lema', 'direccion', 'horario', 'mapa', 'ciudad']) if (k in c) cambios[k] = txt(c[k], 300);
+        for (const k of ['whatsapp', 'telefono', 'ayudaWhatsapp']) if (k in c) cambios[k] = tel(c[k]);
+        if (Array.isArray(c.categorias)) cambios.categorias = c.categorias.map((x) => txt(x, 40)).filter(Boolean).slice(0, 20);
+        await guardarConfig(cambios);
+        return json({ ok: true, config: (await readData()).config });
       }
+
+      case 'aviso': {
+        const temas = ['navidad', 'sanvalentin', 'madres', 'clases', 'otro'];
+        const aviso = body.activo && temas.includes(body.tema)
+          ? { activo: true, tema: body.tema, texto: txt(body.texto, 140) }
+          : { activo: false };
+        await guardarConfig({ aviso });
+        return json({ ok: true, aviso });
+      }
+
+      // ---------- pedidos ----------
+      case 'pedidos':
+        return json({ pedidos: await listaPedidos() });
+
+      case 'pedidoEstado': {
+        if (!['nuevo', 'listo', 'entregado', 'cancelado'].includes(body.estado)) return json({ error: 'Estado inválido' }, 400);
+        const p = await pedidoEstado(body.id, body.estado);
+        if (!p) return json({ error: 'No encontré ese pedido' }, 404);
+        return json({ ok: true, pedido: p });
+      }
+
+      // ---------- ventas y surtir ----------
+      case 'cuaderno':
+        return json({ ...(await readCuaderno()), hoy: diaMty() });
+
+      case 'venta': {
+        const monto = precio(body.monto);
+        if (!monto) return json({ error: 'Escriba cuánto cobró' }, 400);
+        const v = await ventaAgregar(monto, txt(body.nota, 120));
+        return json({ ok: true, venta: v, hoy: diaMty() });
+      }
+      case 'ventaBorrar':
+        await ventaBorrar(body.id);
+        return json({ ok: true });
+
+      case 'surtirAgregar': {
+        const texto = txt(body.texto, 100);
+        if (!texto) return json({ error: 'Escriba qué le falta' }, 400);
+        return json({ ok: true, item: await surtirAgregar(mayus(texto)) });
+      }
+      case 'surtirQuitar':
+        await surtirQuitar(body.id);
+        return json({ ok: true });
+
+      // ---------- notificaciones ----------
+      case 'avisosClave':
+        return json({ clave: process.env.VAPID_PUBLIC_KEY || '' });
+
+      case 'avisosAlta': {
+        const sub = body.sub;
+        if (!sub?.endpoint || !/^https:\/\//.test(sub.endpoint) || !sub.keys?.p256dh || !sub.keys?.auth) return json({ error: 'No se pudo activar' }, 400);
+        await suscribir(sub, txt(body.aparato, 60));
+        return json({ ok: true });
+      }
+
+      case 'avisosPrueba':
+        await avisarCelulares({ title: '🎁 Regalos Bombón', body: '¡Así le van a llegar los avisos de pedidos!', tag: 'prueba' });
+        return json({ ok: true });
 
       default:
         return json({ error: 'Acción desconocida' }, 400);

@@ -1,7 +1,6 @@
 import { get, put } from '@vercel/blob';
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
-
-const DATA_PATH = 'data/tienda.json';
+import webpush from 'web-push';
 
 export const DEFAULT_DATA = {
   config: {
@@ -19,103 +18,98 @@ export const DEFAULT_DATA = {
   productos: [],
 };
 
+// ===================== Base de datos (Supabase, esquema "bombon") =====================
+// Todo pasa por una sola función de la base (bombon_api) con una llave secreta del servidor.
+// Los cambios son atómicos: dos cambios al mismo tiempo ya no se pisan.
+export async function db(accion, datos = {}) {
+  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY, llave = process.env.BOMBON_DB_KEY;
+  if (!url || !key || !llave) throw new Error('Falta configurar la base de datos');
+  const r = await fetch(`${url}/rest/v1/rpc/bombon_api`, {
+    method: 'POST',
+    headers: { apikey: key, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_llave: llave, p_accion: accion, p_datos: datos }),
+  });
+  const t = await r.text();
+  if (!r.ok) { console.error('db', accion, r.status, t); throw new Error('No se pudo guardar. Intente otra vez.'); }
+  return t ? JSON.parse(t) : null;
+}
+
+const num = (v) => (v == null ? null : Number(v));
+const limpiaProducto = (p) => p && ({ ...p, precio: num(p.precio) });
+const limpiaPedido = (p) => p && ({ ...p, total: num(p.total), items: (p.items || []).map((i) => ({ ...i, precio: num(i.precio) })) });
+
+// Lee config + productos; la primera vez trae lo que había guardado en archivos.
 export async function readData() {
-  try {
-    const res = await get(DATA_PATH, { access: 'public', useCache: false });
-    if (!res || res.statusCode !== 200) return structuredClone(DEFAULT_DATA);
-    const text = await new Response(res.stream).text();
-    const data = JSON.parse(text);
-    return {
-      config: { ...DEFAULT_DATA.config, ...(data.config || {}) },
-      productos: Array.isArray(data.productos) ? data.productos : [],
-    };
-  } catch (e) {
-    if (e?.name === 'BlobNotFoundError') return structuredClone(DEFAULT_DATA);
-    throw e;
-  }
+  let t = await db('leer_tienda');
+  if (!t.iniciada) { await importarDeArchivos(); t = await db('leer_tienda'); }
+  return {
+    config: { ...DEFAULT_DATA.config, ...(t.config || {}) },
+    productos: (t.productos || []).map(limpiaProducto),
+  };
 }
+export const guardarConfig = (cambios) => db('guardar_config', cambios);
+export const productoAgregar = async (p) => limpiaProducto(await db('producto_agregar', p));
+export const productoEditar = async (id, cambios) => limpiaProducto(await db('producto_editar', { id, ...cambios }));
+export const productoBorrar = (id) => db('producto_borrar', { id });
 
-export async function writeData(data) {
-  const body = JSON.stringify(data);
-  await put(DATA_PATH, body, {
-    access: 'public',
-    allowOverwrite: true,
-    addRandomSuffix: false,
-    contentType: 'application/json',
-    cacheControlMaxAge: 60,
-  });
-  // Respaldo diario (uno por día, se sobrescribe dentro del mismo día)
-  const dia = new Date().toISOString().slice(0, 10);
-  put(`respaldos/${dia}.json`, body, {
-    access: 'public', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json',
-  }).catch(() => {});
-}
-
-// ---- Pedidos ----
-// Los pedidos traen nombre y teléfono de clientes: se guardan en una ruta secreta
-// (derivada de SESSION_SECRET) que no aparece en ningún lado público.
-function pedidosPath() {
-  const h = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update('pedidos-v1').digest('hex').slice(0, 40);
-  return `privado/pedidos-${h}.json`;
-}
-
-export async function readPedidos() {
-  try {
-    const res = await get(pedidosPath(), { access: 'public', useCache: false });
-    if (!res || res.statusCode !== 200) return { ultimoFolio: 0, pedidos: [] };
-    const data = JSON.parse(await new Response(res.stream).text());
-    return { ultimoFolio: data.ultimoFolio || 0, pedidos: Array.isArray(data.pedidos) ? data.pedidos : [] };
-  } catch (e) {
-    if (e?.name === 'BlobNotFoundError') return { ultimoFolio: 0, pedidos: [] };
-    throw e;
-  }
-}
-
-export async function writePedidos(data) {
-  // Guardamos como máximo 400 pedidos (se van quitando los más viejos ya entregados o cancelados)
-  const cerrados = (p) => p.estado === 'entregado' || p.estado === 'cancelado';
-  while (data.pedidos.length > 400) {
-    const i = data.pedidos.findIndex(cerrados);
-    data.pedidos.splice(i >= 0 ? i : 0, 1);
-  }
-  await put(pedidosPath(), JSON.stringify(data), {
-    access: 'public', allowOverwrite: true, addRandomSuffix: false,
-    contentType: 'application/json', cacheControlMaxAge: 60,
-  });
-}
-
-// ---- Cuaderno privado: ventas del día y lista de lo que falta surtir ----
-function cuadernoPath() {
-  const h = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update('cuaderno-v1').digest('hex').slice(0, 40);
-  return `privado/cuaderno-${h}.json`;
-}
+export const pedidoCrear = async (p) => limpiaPedido(await db('pedido_crear', p));
+export const listaPedidos = async () => ((await db('pedidos')) || []).map(limpiaPedido);
+export const pedidoEstado = async (id, estado) => limpiaPedido(await db('pedido_estado', { id, estado, dia: diaMty() }));
 
 export async function readCuaderno() {
-  try {
-    const res = await get(cuadernoPath(), { access: 'public', useCache: false });
-    if (!res || res.statusCode !== 200) return { ventas: [], surtir: [] };
-    const d = JSON.parse(await new Response(res.stream).text());
-    return { ventas: Array.isArray(d.ventas) ? d.ventas : [], surtir: Array.isArray(d.surtir) ? d.surtir : [] };
-  } catch (e) {
-    if (e?.name === 'BlobNotFoundError') return { ventas: [], surtir: [] };
-    throw e;
-  }
+  const c = await db('cuaderno');
+  return { ventas: (c.ventas || []).map((v) => ({ ...v, monto: num(v.monto) })), surtir: c.surtir || [], avisos: c.avisos || 0 };
 }
+export const ventaAgregar = async (monto, nota) => { const v = await db('venta_agregar', { id: newId(), monto, nota, dia: diaMty() }); return { ...v, monto: num(v.monto) }; };
+export const ventaBorrar = (id) => db('venta_borrar', { id });
+export const surtirAgregar = (texto) => db('surtir_agregar', { id: newId(), texto });
+export const surtirQuitar = (id) => db('surtir_quitar', { id });
+export const suscribir = (sub, aparato) => db('sub_alta', { id: newId(), endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, aparato });
 
-export async function writeCuaderno(d) {
-  // Guardamos las ventas de los últimos ~400 días y como máximo 150 cosas por surtir
-  const limite = Date.now() - 400 * 864e5;
-  d.ventas = d.ventas.filter((v) => v.fecha >= limite).slice(-20000);
-  d.surtir = d.surtir.slice(-150);
-  await put(cuadernoPath(), JSON.stringify(d), {
-    access: 'public', allowOverwrite: true, addRandomSuffix: false,
-    contentType: 'application/json', cacheControlMaxAge: 60,
+// ---- Importación única desde los archivos viejos (Blob) ----
+function rutaPrivada(nombre) {
+  const h = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update(nombre + '-v1').digest('hex').slice(0, 40);
+  return `privado/${nombre}-${h}.json`;
+}
+async function leerArchivo(path) {
+  try {
+    const res = await get(path, { access: 'public', useCache: false });
+    if (!res || res.statusCode !== 200) return null;
+    return JSON.parse(await new Response(res.stream).text());
+  } catch { return null; }
+}
+async function importarDeArchivos() {
+  const [tienda, ped, cuad] = await Promise.all([leerArchivo('data/tienda.json'), leerArchivo(rutaPrivada('pedidos')), leerArchivo(rutaPrivada('cuaderno'))]);
+  await db('importar', {
+    config: tienda?.config || {},
+    productos: tienda?.productos || [],
+    pedidos: ped?.pedidos || [],
+    ultimoFolio: ped?.ultimoFolio || 0,
+    ventas: cuad?.ventas || [],
+    surtir: cuad?.surtir || [],
   });
+  for (const s of cuad?.suscripciones || []) { try { await suscribir(s.sub, s.aparato || ''); } catch {} }
 }
 
 // Día en horario de Monterrey, ej. "2026-12-17"
 export const diaMty = (ms = Date.now()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Monterrey', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+
+// ---- Notificaciones al celular (Web Push) ----
+export async function avisarCelulares({ title, body, url = '/panel#pedidos', tag = 'pedido' }) {
+  const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
+  if (!pub || !priv) return;
+  webpush.setVapidDetails('https://regalosbombon.vercel.app', pub, priv);
+  const subs = (await db('subs')) || [];
+  if (!subs.length) return;
+  const payload = JSON.stringify({ title, body, url, tag });
+  const muertas = [];
+  await Promise.allSettled(subs.map(async (s) => {
+    try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 12, urgency: 'high' }); }
+    catch (e) { if (e?.statusCode === 404 || e?.statusCode === 410) muertas.push(s.id); }
+  }));
+  if (muertas.length) await db('subs_borrar', { ids: muertas });
+}
 
 export async function savePhoto(base64) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(base64 || '');

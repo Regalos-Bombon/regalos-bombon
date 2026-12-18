@@ -1,4 +1,4 @@
-import { readData, readPedidos, writePedidos, json, newId } from './_lib.js';
+import { readData, pedidoCrear, avisarCelulares, json, newId } from './_lib.js';
 
 const txt = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -32,12 +32,18 @@ export async function POST(request) {
     if (!items.length) return json({ error: 'Esos productos ya no están en el catálogo' }, 400);
 
     const total = items.every((i) => i.precio != null) ? items.reduce((s, i) => s + i.precio * i.cant, 0) : null;
-    const data = await readPedidos();
-    const folio = (data.ultimoFolio || 0) + 1;
-    data.ultimoFolio = folio;
-    data.pedidos.push({ id: newId(), folio, nombre, telefono, nota, items, total, estado: 'nuevo', creado: Date.now() });
-    await writePedidos(data);
-    return json({ ok: true, folio, total });
+    const pedido = await pedidoCrear({ id: newId(), nombre, telefono, nota, items, total });
+
+    // Aviso al celular de la señora (si lo activó). Si falla, el pedido ya quedó guardado.
+    const piezas = items.reduce((s, i) => s + i.cant, 0);
+    const fmt = (n) => '$' + Number(n).toLocaleString('es-MX');
+    await avisarCelulares({
+      title: '🎁 ¡Tienes un pedido nuevo, Bombón!',
+      body: `#${pedido.folio} · ${nombre} · ${piezas} pieza${piezas === 1 ? '' : 's'}${total != null ? ' · ' + fmt(total) : ''}`,
+      tag: 'pedido-' + pedido.folio,
+    }).catch((e) => console.error('push', e));
+
+    return json({ ok: true, folio: pedido.folio, total });
   } catch (e) {
     console.error(e);
     return json({ error: 'No se pudo enviar. Intenta otra vez o escríbenos por WhatsApp.' }, 500);

@@ -166,6 +166,7 @@ h2.sec{font-size:1.2rem;margin:24px 0 10px}
 .temas button.on{border-color:var(--pink);background:var(--pink-l)}
 textarea.field{width:100%;min-height:130px;border-radius:20px;border:3px solid var(--line);background:#fff;padding:16px 18px;font:inherit;font-size:1.15rem;font-weight:700;outline:none;resize:vertical}
 textarea.field:focus{border-color:var(--pink)}
+.b-bell{background:#E8F0FF;border:2px solid #B7CCF5}.b-bell .ic{background:#fff}
 .small{display:block;margin:30px auto 0;color:var(--muted);font-size:.95rem;text-decoration:underline;padding:12px}
 label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 .cfg input{height:70px;font-size:1.05rem;font-weight:600}
@@ -191,6 +192,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 <section class="screen" id="s-home">
   <h1 id="saludo">¡Buenos días!</h1>
   <p class="sub">¿Qué quiere hacer?</p>
+  <button class="big b-bell" id="btnAvisos" onclick="activarAvisos()" style="display:none"><span class="ic">🔔</span><span>Activar avisos<small id="avisosTxt">Para que le llegue un aviso cuando hagan un pedido</small></span></button>
   <button class="big b-order" id="btnPed" onclick="go('s-ped')"><span class="ic">📋</span><span>Pedidos<small id="pedTxt">Pedidos de la página</small></span><i class="nbadge" id="pedBadge"></i></button>
   <button class="big b-money" onclick="go('s-ventas')"><span class="ic">💵</span><span>Ventas de hoy<small id="ventasTxt">Anotar lo que vende</small></span></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
@@ -352,6 +354,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <label class="lbl">Horario (use “ / ” para separar líneas)</label><input class="field" data-c="horario">
   <label class="lbl">Tipos de producto (separados por coma)</label><input class="field" data-c="categorias">
   <label class="lbl">WhatsApp de quien le ayuda (botón “Pedir ayuda”)</label><input class="field" data-c="ayudaWhatsapp" inputmode="tel">
+  <button class="btn btn-white" onclick="probarAviso()" style="min-height:66px;font-size:1.05rem">🔔 Mandar un aviso de prueba</button>
   <button class="btn btn-pink" onclick="guardarCfg()">Guardar</button>
   <button class="small" onclick="salir()">Cerrar sesión en este teléfono</button>
 </section>
@@ -424,7 +427,7 @@ teclado($('#pinkeys'), async (k) => {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       TOKEN = d.token; store.set('rb_token', TOKEN);
-      await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]); go('s-home');
+      await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]); go('s-home'); revisarAvisos();
     } catch (e) {
       $('#loginErr').textContent = e.message || 'Ese número no es. Intente otra vez.'; $('#loginErr').classList.add('on');
       $('#dots').classList.add('shake'); setTimeout(() => $('#dots').classList.remove('shake'), 400);
@@ -853,11 +856,61 @@ async function guardarCfg() {
   catch (e) { toast(e.message); } finally { busy(false); }
 }
 
+/* ---------- avisos al celular ---------- */
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const ES_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const INSTALADA = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let SW = null;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then((r) => { SW = r; revisarAvisos(); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.abrir === 'pedidos' && TOKEN) { cargarPedidos().catch(() => {}); go('s-ped'); } });
+}
+function urlB64(b) { const p = '='.repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); }
+async function revisarAvisos() {
+  const btn = $('#btnAvisos'); if (!btn) return;
+  if (!PUSH_OK) {
+    // En iPhone solo funcionan si abre "Mi Tienda" desde el ícono de la pantalla de inicio
+    if (ES_IOS && !INSTALADA) { btn.style.display = 'flex'; btn.onclick = () => toast('Abra “Mi Tienda” desde el ícono de su pantalla de inicio y aquí active los avisos'); $('#avisosTxt').textContent = 'Ábralo desde el ícono de su pantalla de inicio'; }
+    return;
+  }
+  const sub = SW ? await SW.pushManager.getSubscription().catch(() => null) : null;
+  const activo = Notification.permission === 'granted' && sub;
+  btn.style.display = activo ? 'none' : 'flex';
+  if (Notification.permission === 'denied') $('#avisosTxt').textContent = 'Están bloqueados: hay que permitirlos en los ajustes del celular';
+  if (activo && TOKEN) api('avisosAlta', { sub: sub.toJSON(), aparato: navigator.userAgent.slice(0, 60) }).catch(() => {}); // por si cambió
+}
+async function activarAvisos() {
+  if (!PUSH_OK) return;
+  if (Notification.permission === 'denied') { toast('Los avisos están bloqueados. Hay que permitirlos en los ajustes del celular para esta página.'); return; }
+  busy(true, 'Activando avisos…');
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('Para recibir avisos hay que tocar “Permitir”'); return; }
+    SW = SW || await navigator.serviceWorker.ready;
+    const { clave } = await api('avisosClave');
+    let sub = await SW.pushManager.getSubscription();
+    if (!sub) sub = await SW.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(clave) });
+    await api('avisosAlta', { sub: sub.toJSON(), aparato: navigator.userAgent.slice(0, 60) });
+    await api('avisosPrueba');
+    const m = '¡Listo! Ya le van a llegar los avisos de pedidos';
+    toast(m); hablar(m); revisarAvisos();
+  } catch (e) { toast('No se pudo activar. Intente otra vez.'); }
+  finally { busy(false); }
+}
+async function probarAviso() {
+  busy(true, 'Mandando aviso…');
+  try { await api('avisosPrueba'); toast('Aviso mandado. Debe llegarle en unos segundos.'); }
+  catch (e) { toast(e.message); } finally { busy(false); }
+}
+
 /* ---------- arranque ---------- */
 (async () => {
   if (!TOKEN) return go('s-login');
   busy(true, 'Cargando…');
-  try { await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]); go('s-home'); } catch (e) { go('s-login'); }
+  try {
+    await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]);
+    go(location.hash === '#pedidos' ? 's-ped' : 's-home'); revisarAvisos();
+  } catch (e) { go('s-login'); }
   finally { busy(false); }
 })();
 </script>
