@@ -145,7 +145,7 @@ footer{padding:40px 0 100px;color:var(--muted);font-size:.9rem;border-top:1px so
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* ---------- WhatsApp flotante ---------- */
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(31,157,85,.4);transition:transform .15s}
+.fab{position:fixed;right:18px;bottom:18px;z-index:32;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(31,157,85,.4);transition:transform .15s}
 .fab:hover{transform:scale(1.06)}
 .fab svg{width:30px;height:30px}
 
@@ -164,6 +164,42 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 .x svg{width:20px}
 @media (max-width:700px){.det{grid-template-columns:1fr}.det .img{aspect-ratio:1}.det .body{padding:24px 20px 26px}.det h3{font-size:1.9rem}dialog{margin:auto auto 0;border-radius:24px 24px 0 0;max-width:100%;max-height:92vh;overflow:auto}}
 
+/* ---------- pedido ---------- */
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:48px;overflow:hidden;background:var(--paper)}
+.qty button{width:48px;height:100%;font-size:1.3rem;font-weight:700;color:var(--wine)}
+.qty button:hover{background:var(--blush)}
+.qty span{min-width:34px;text-align:center;font-weight:700}
+.det .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.det .acts .btn{margin-top:0;flex:1}
+.bag{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);z-index:31;display:flex;align-items:center;gap:12px;height:58px;padding:0 10px 0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .3s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap}
+.bag.on{transform:translateX(-50%)}
+.bag b{background:var(--wine);border-radius:999px;padding:8px 14px;font-size:.92rem}
+.bag svg{width:22px;height:22px}
+@media (max-width:560px){.bag{left:16px;right:88px;transform:translateY(140%);justify-content:space-between}.bag.on{transform:none}}
+#cart{max-width:560px}
+.cart{padding:30px 28px 28px}
+.cart h3{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1.05;margin-bottom:4px}
+.cart .sub{color:var(--muted);margin-bottom:18px}
+.line{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img,.line .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.line .n{flex:1;min-width:0}
+.line .n b{display:block;line-height:1.2}
+.line .n span{color:var(--muted);font-size:.9rem}
+.line .qty{height:40px}.line .qty button{width:38px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;font-weight:700;font-size:1.15rem}
+.tot small{font-weight:500;color:var(--muted);font-size:.85rem}
+.cform{display:grid;gap:12px;margin-top:14px}
+.cform label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cform input,.cform textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;color:var(--ink);background:var(--paper);outline:none;margin-top:6px}
+.cform input:focus,.cform textarea:focus{border-color:var(--gold)}
+.cform textarea{min-height:76px;resize:vertical}
+.cform .btn{width:100%;height:54px;margin-top:6px}
+.cform .err{color:#B3261E;font-weight:700;font-size:.92rem;display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.okbox{text-align:center;padding:10px 0}
+.okbox .tick{width:84px;height:84px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:2.6rem;margin:6px auto 14px}
+.okbox .folio{display:inline-block;margin:10px 0 18px;padding:8px 18px;border-radius:999px;background:var(--blush);font-weight:700;color:var(--wine)}
+.okbox .btn{width:100%;margin-top:10px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -179,6 +215,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-9-9.3C1.9 7.2 4.2 4 7.5 4c2 0 3.4 1.1 4.5 2.6C13.1 5.1 14.5 4 16.5 4 19.8 4 22.1 7.2 21 10.7 19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -200,7 +237,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
         <p class="lead" data-f="lema">Detalles hechos con cariño para cada ocasión</p>
         <div class="ctas">
           <a href="#catalogo" class="btn btn-wine">Ver catálogo</a>
-          <a class="btn btn-ghost" data-wa href="#visitanos"><svg><use href="#i-wa"/></svg>Hacer un pedido</a>
+          <a class="btn btn-ghost" data-wa href="#visitanos"><svg><use href="#i-wa"/></svg>Escríbenos</a>
         </div>
       </div>
       <div class="collage reveal" id="collage" aria-hidden="true">
@@ -216,7 +253,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="value"><svg><use href="#i-bow"/></svg><div><b>Envoltura al momento</b><span>Tu regalo listo para entregar, con moño y tarjeta.</span></div></div>
       <div class="value"><svg><use href="#i-heart"/></svg><div><b>Atención personal</b><span>Te ayudamos a escoger el detalle perfecto.</span></div></div>
-      <div class="value"><svg><use href="#i-wa"/></svg><div><b>Pide por WhatsApp</b><span>Escríbenos, apartamos tu pedido y pasas por él.</span></div></div>
+      <div class="value"><svg><use href="#i-bag"/></svg><div><b>Aparta en línea</b><span>Arma tu pedido aquí, te confirmamos por WhatsApp y pasas por él.</span></div></div>
     </div>
   </div>
 
@@ -274,6 +311,13 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 </footer>
 
 <a class="fab" data-wa href="#visitanos" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<button class="bag" id="bag" onclick="abrirCarrito()" aria-label="Ver mi pedido"><svg width="22" height="22"><use href="#i-bag"/></svg><span id="bagTxt">Mi pedido</span><b id="bagTot">Ver</b></button>
+
+<dialog id="cart">
+  <button class="x" onclick="cart.close()" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+  <div class="cart" id="cartBody"></div>
+</dialog>
 
 <dialog id="dlg">
   <button class="x" onclick="dlg.close()" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
@@ -346,15 +390,112 @@ function openProduct(id) {
       <span class="price">${fmt(p.precio)}</span>
       ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
       ${p.disponible === false ? '<p style="color:var(--wine);font-weight:700">Por ahora está agotado. Pregúntanos cuándo vuelve a llegar.</p>' : ''}
-      ${link ? `<a class="btn btn-wa" href="${link}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${p.disponible === false ? 'Preguntar por WhatsApp' : 'Pedir por WhatsApp'}</a>` : ''}
+      ${p.disponible === false
+        ? (link ? `<a class="btn btn-wa" href="${link}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>` : '')
+        : `<div class="acts">
+             <div class="qty"><button data-q="-1" aria-label="Menos">−</button><span id="detQ">1</span><button data-q="1" aria-label="Más">+</button></div>
+             <button class="btn btn-wine" id="detAdd"><svg width="20" height="20"><use href="#i-bag"/></svg>Agregar a mi pedido</button>
+           </div>`}
     </div>`;
+  let n = 1;
+  $('#det').querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { n = Math.min(99, Math.max(1, n + Number(b.dataset.q))); $('#detQ').textContent = n; });
+  const add = $('#detAdd');
+  if (add) add.onclick = () => { agregar(p.id, n); $('#dlg').close(); };
   $('#dlg').showModal();
+}
+
+/* ---------- mi pedido ---------- */
+const mem = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+let CART = mem.get('rb_cart') || [];          // [{id, cant}]
+let CLIENTE = mem.get('rb_cliente') || {};
+const cartItems = () => CART.map((c) => ({ ...c, p: PRODS.find((x) => x.id === c.id) })).filter((c) => c.p && c.p.disponible !== false);
+const cartTotal = (its) => its.every((c) => c.p.precio != null) ? its.reduce((s, c) => s + c.p.precio * c.cant, 0) : null;
+function guardarCart() { CART = cartItems().map(({ id, cant }) => ({ id, cant })); mem.set('rb_cart', CART); pintarBag(); }
+function agregar(id, cant) {
+  const c = CART.find((x) => x.id === id);
+  if (c) c.cant = Math.min(99, c.cant + cant); else CART.push({ id, cant });
+  guardarCart();
+  const bag = $('#bag'); bag.animate([{ transform: getComputedStyle(bag).transform }, { transform: getComputedStyle(bag).transform + ' scale(1.08)' }, { transform: getComputedStyle(bag).transform }], { duration: 350 });
+}
+function pintarBag() {
+  const its = cartItems(); const n = its.reduce((s, c) => s + c.cant, 0); const t = cartTotal(its);
+  $('#bag').classList.toggle('on', n > 0);
+  $('#bagTxt').textContent = `Mi pedido · ${n} ${n === 1 ? 'pieza' : 'piezas'}`;
+  $('#bagTot').textContent = t != null ? fmt(t) : 'Ver';
+}
+function abrirCarrito() { pintarCarrito(); $('#cart').showModal(); }
+function pintarCarrito() {
+  const its = cartItems(); const t = cartTotal(its);
+  if (!its.length) {
+    $('#cartBody').innerHTML = `<h3>Tu pedido está vacío</h3><p class="sub">Toca un producto del catálogo y dale “Agregar a mi pedido”.</p><button class="btn btn-wine" style="width:100%" onclick="cart.close();location.hash='catalogo'">Ver catálogo</button>`;
+    return;
+  }
+  $('#cartBody').innerHTML = `
+    <h3>Mi pedido</h3>
+    <p class="sub">Déjanos tu nombre y WhatsApp: lo apartamos y te confirmamos.</p>
+    ${its.map((c) => `
+      <div class="line" data-id="${esc(c.id)}">
+        ${c.p.foto ? `<img src="${esc(c.p.foto)}" alt="">` : phImg()}
+        <div class="n"><b>${esc(c.p.nombre)}</b><span>${c.p.precio != null ? fmt(c.p.precio) + ' c/u' : 'Pregunta el precio'}</span></div>
+        <div class="qty"><button data-d="-1" aria-label="Menos">−</button><span>${c.cant}</span><button data-d="1" aria-label="Más">+</button></div>
+      </div>`).join('')}
+    <div class="tot"><span>Total</span><span>${t != null ? fmt(t) : '<small>Te confirmamos el precio</small>'}</span></div>
+    <form class="cform" id="cform" novalidate>
+      <label>Tu nombre<input name="nombre" autocomplete="name" required value="${esc(CLIENTE.nombre || '')}"></label>
+      <label>Tu WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required value="${esc(CLIENTE.telefono || '')}"></label>
+      <label>¿Algo más? (opcional)<textarea name="nota" placeholder="Ej. que lo envuelvan en papel rosa, día que pasas por él…"></textarea></label>
+      <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="cerr"></p>
+      <button class="btn btn-wine" type="submit">Enviar pedido</button>
+    </form>`;
+  $('#cartBody').querySelectorAll('[data-d]').forEach((b) => b.onclick = () => {
+    const id = b.closest('.line').dataset.id; const c = CART.find((x) => x.id === id); if (!c) return;
+    c.cant += Number(b.dataset.d);
+    if (c.cant < 1) CART = CART.filter((x) => x.id !== id);
+    guardarCart(); pintarCarrito();
+  });
+  $('#cform').onsubmit = enviarPedido;
+}
+async function enviarPedido(e) {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('button[type=submit]'), err = $('#cerr');
+  const datos = { nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nota: f.nota.value.trim(), empresa: f.empresa.value };
+  err.style.display = 'none';
+  if (datos.nombre.length < 2) { err.textContent = 'Escribe tu nombre.'; err.style.display = 'block'; return; }
+  if (datos.telefono.replace(/\D/g, '').length < 10) { err.textContent = 'Escribe tu WhatsApp a 10 dígitos.'; err.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  const its = cartItems();
+  try {
+    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, items: its.map(({ id, cant }) => ({ id, cant })) }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    CLIENTE = { nombre: datos.nombre, telefono: datos.telefono }; mem.set('rb_cliente', CLIENTE);
+    const resumen = its.map((c) => `• ${c.cant} × ${c.p.nombre}`).join('\n');
+    const link = waLink(`Hola, soy ${datos.nombre}. Acabo de hacer el pedido #${d.folio} en su página:\n\n${resumen}${d.total != null ? '\n\nTotal: ' + fmt(d.total) : ''}`);
+    CART = []; guardarCart();
+    $('#cartBody').innerHTML = `
+      <div class="okbox">
+        <div class="tick">✓</div>
+        <h3>¡Recibimos tu pedido!</h3>
+        <span class="folio">Folio #${d.folio}</span>
+        <p class="sub">Te escribimos por WhatsApp para confirmarte y decirte cuándo pasar por él.</p>
+        ${link ? `<a class="btn btn-wa" href="${link}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Avisar por WhatsApp</a>` : ''}
+        <button class="btn btn-ghost" onclick="cart.close()">Seguir viendo</button>
+      </div>`;
+  } catch (x) {
+    err.textContent = x.message || 'No se pudo enviar. Intenta otra vez.'; err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Enviar pedido';
+  }
 }
 
 $('#grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
 $('#chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cat = c.dataset.c; paintChips(); paintGrid(); });
 $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); paintGrid(); });
 $('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
+$('#cart').addEventListener('click', (e) => { if (e.target.id === 'cart') e.target.close(); });
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), { passive: true });
 $('#yr').textContent = new Date().getFullYear();
 
@@ -363,7 +504,7 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 fetch('/api/catalogo').then((r) => r.json()).then((d) => {
   CFG = d.config || {}; PRODS = d.productos || [];
-  paintConfig(); paintCollage(); paintChips(); paintGrid();
+  paintConfig(); paintCollage(); paintChips(); paintGrid(); pintarBag();
 }).catch(() => { $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
 </script>
 </body>

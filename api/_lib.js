@@ -51,6 +51,39 @@ export async function writeData(data) {
   }).catch(() => {});
 }
 
+// ---- Pedidos ----
+// Los pedidos traen nombre y teléfono de clientes: se guardan en una ruta secreta
+// (derivada de SESSION_SECRET) que no aparece en ningún lado público.
+function pedidosPath() {
+  const h = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update('pedidos-v1').digest('hex').slice(0, 40);
+  return `privado/pedidos-${h}.json`;
+}
+
+export async function readPedidos() {
+  try {
+    const res = await get(pedidosPath(), { access: 'public', useCache: false });
+    if (!res || res.statusCode !== 200) return { ultimoFolio: 0, pedidos: [] };
+    const data = JSON.parse(await new Response(res.stream).text());
+    return { ultimoFolio: data.ultimoFolio || 0, pedidos: Array.isArray(data.pedidos) ? data.pedidos : [] };
+  } catch (e) {
+    if (e?.name === 'BlobNotFoundError') return { ultimoFolio: 0, pedidos: [] };
+    throw e;
+  }
+}
+
+export async function writePedidos(data) {
+  // Guardamos como máximo 400 pedidos (se van quitando los más viejos ya entregados o cancelados)
+  const cerrados = (p) => p.estado === 'entregado' || p.estado === 'cancelado';
+  while (data.pedidos.length > 400) {
+    const i = data.pedidos.findIndex(cerrados);
+    data.pedidos.splice(i >= 0 ? i : 0, 1);
+  }
+  await put(pedidosPath(), JSON.stringify(data), {
+    access: 'public', allowOverwrite: true, addRandomSuffix: false,
+    contentType: 'application/json', cacheControlMaxAge: 60,
+  });
+}
+
 export async function savePhoto(base64) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(base64 || '');
   if (!m) throw new Error('Foto inválida');

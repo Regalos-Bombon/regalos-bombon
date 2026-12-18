@@ -115,6 +115,32 @@ input.field:focus{border-color:var(--pink)}
 .toast.on{transform:none}
 .err{background:var(--red-l);color:var(--red);border-radius:18px;padding:14px 18px;font-weight:700;margin-top:12px;display:none}
 .err.on{display:block}
+/* pedidos */
+.b-order{background:#fff;border:2px solid var(--line);position:relative}.b-order .ic{background:var(--pink-l)}
+.b-order.hay{background:#FFF3C4;border-color:#F2C94C;animation:pulso 1.6s ease-in-out infinite}.b-order.hay .ic{background:#fff}
+@keyframes pulso{50%{box-shadow:0 0 0 8px rgba(242,201,76,.25)}}
+.nbadge{position:absolute;right:16px;top:50%;transform:translateY(-50%);min-width:44px;height:44px;border-radius:999px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:1.3rem;display:none;place-items:center;padding:0 10px}
+.b-order.hay .nbadge{display:grid}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tabs button{min-height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:.98rem;line-height:1.15;padding:4px}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ped{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px}
+.ped.nuevo{border-color:#F2C94C;box-shadow:0 0 0 4px #FFF3C4}
+.ped .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ped .hd b{font-size:1.35rem}
+.ped .hd span{color:var(--muted);font-size:.95rem;white-space:nowrap}
+.ped .quien{font-size:1.15rem;font-weight:700;margin:2px 0 10px}
+.ped ul{list-style:none;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);padding:8px 0;margin-bottom:10px}
+.ped li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:1.05rem}
+.ped li i{font-style:normal;font-weight:800;color:var(--pink)}
+.ped .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.25rem}
+.ped .nota{background:#FFF3C4;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:1rem}
+.ped .pacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ped .pacts a,.ped .pacts button{min-height:64px;border-radius:16px;font-weight:800;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:2px solid var(--line);background:#fff;color:var(--ink);padding:6px;text-align:center}
+.ped .pacts .wa{background:var(--green);border-color:var(--green);color:#fff}
+.ped .pacts .sig{grid-column:1/-1;background:var(--pink);border-color:var(--pink);color:#fff;min-height:72px;font-size:1.15rem}
+.ped .pacts .canc{grid-column:1/-1;min-height:50px;font-size:.92rem;color:var(--muted);border-style:dashed}
+.ped .pacts .canc.seguro{background:var(--red);border-color:var(--red);color:#fff;border-style:solid}
 .small{display:block;margin:30px auto 0;color:var(--muted);font-size:.95rem;text-decoration:underline;padding:12px}
 label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 .cfg input{height:60px;font-size:1.05rem;font-weight:600}
@@ -140,6 +166,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 <section class="screen" id="s-home">
   <h1 id="saludo">¡Buenos días!</h1>
   <p class="sub">¿Qué quiere hacer?</p>
+  <button class="big b-order" id="btnPed" onclick="go('s-ped')"><span class="ic">📋</span><span>Pedidos<small id="pedTxt">Pedidos de la página</small></span><i class="nbadge" id="pedBadge"></i></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
   <a class="big b-white" href="/" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">👀</span><span>Ver mi página<small>Como la ven los clientes</small></span></a>
@@ -206,6 +233,19 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <div class="prev" id="prevCard"></div>
   <button class="btn btn-green" onclick="publicar()">✅ Publicar en mi página</button>
   <button class="btn btn-white" onclick="go('s-home')" style="min-height:62px;font-size:1.05rem">Cancelar</button>
+</section>
+
+<!-- ===== PEDIDOS ===== -->
+<section class="screen" id="s-ped">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Pedidos</h1>
+  <p class="sub">Los que hacen los clientes en su página.</p>
+  <div class="tabs" id="pedTabs">
+    <button data-t="nuevo" class="on">Nuevos</button>
+    <button data-t="listo">Listos</button>
+    <button data-t="entregado">Ya se los llevaron</button>
+  </div>
+  <div id="pedList"></div>
 </section>
 
 <!-- ===== MIS PRODUCTOS ===== -->
@@ -279,6 +319,7 @@ function go(id) {
   if (id === 's-list') pintarLista();
   if (id === 's-home') pintarHome();
   if (id === 's-cfg') pintarCfg();
+  if (id === 's-ped') { pintarPedidos(); cargarPedidos().then(pintarPedidos).catch(() => {}); }
 }
 
 async function api(accion, extra = {}) {
@@ -308,7 +349,7 @@ teclado($('#pinkeys'), async (k) => {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       TOKEN = d.token; store.set('rb_token', TOKEN);
-      await cargar(); go('s-home');
+      await cargar(); await cargarPedidos().catch(() => {}); go('s-home');
     } catch (e) {
       $('#loginErr').textContent = e.message || 'Ese número no es. Intente otra vez.'; $('#loginErr').classList.add('on');
       $('#dots').classList.add('shake'); setTimeout(() => $('#dots').classList.remove('shake'), 400);
@@ -331,6 +372,96 @@ function pintarHome() {
   $('#ayuda').style.display = a ? 'flex' : 'none';
   if (a) $('#ayuda').href = `https://wa.me/${a}?text=${encodeURIComponent('Hola, necesito ayuda con mi página de la tienda 🙏')}`;
 }
+
+/* ---------- pedidos ---------- */
+let PEDIDOS = [], pedTab = 'nuevo', nuevosAntes = null;
+async function cargarPedidos() {
+  const r = await api('pedidos'); PEDIDOS = r.pedidos || [];
+  const nuevos = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
+  if (nuevosAntes != null && nuevos > nuevosAntes) {
+    const t = nuevos - nuevosAntes === 1 ? '¡Le llegó un pedido nuevo!' : `¡Le llegaron ${nuevos - nuevosAntes} pedidos nuevos!`;
+    toast(t); hablar(t); navigator.vibrate?.([200, 100, 200]);
+  }
+  nuevosAntes = nuevos;
+  pintarAvisoPedidos();
+}
+function pintarAvisoPedidos() {
+  const n = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
+  const l = PEDIDOS.filter((p) => p.estado === 'listo').length;
+  $('#btnPed').classList.toggle('hay', n > 0);
+  $('#pedBadge').textContent = n;
+  $('#pedTxt').textContent = n ? `¡Tiene ${n} pedido${n === 1 ? '' : 's'} nuevo${n === 1 ? '' : 's'}!` : l ? `${l} listo${l === 1 ? '' : 's'} para entregar` : 'No hay pedidos nuevos';
+  document.title = (n ? `(${n}) ` : '') + 'Mi Tienda · Regalos Bombón';
+  const tabs = { nuevo: n, listo: l };
+  $('#pedTabs').querySelectorAll('button').forEach((b) => {
+    const base = { nuevo: 'Nuevos', listo: 'Listos', entregado: 'Ya se los llevaron' }[b.dataset.t];
+    b.textContent = tabs[b.dataset.t] ? `${base} (${tabs[b.dataset.t]})` : base;
+  });
+}
+function hace(ms) {
+  const m = Math.round((Date.now() - ms) / 60000);
+  if (m < 1) return 'ahorita';
+  if (m < 60) return `hace ${m} min`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `hace ${h} hora${h === 1 ? '' : 's'}`;
+  return new Date(ms).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function pintarPedidos() {
+  pintarAvisoPedidos();
+  $('#pedTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === pedTab));
+  const lista = PEDIDOS.filter((p) => pedTab === 'entregado' ? (p.estado === 'entregado' || p.estado === 'cancelado') : p.estado === pedTab);
+  if (!lista.length) {
+    $('#pedList').innerHTML = `<p class="sub" style="text-align:center;margin-top:30px">${{ nuevo: 'No hay pedidos nuevos 🙂', listo: 'No hay pedidos esperando a que los recojan.', entregado: 'Todavía no hay pedidos entregados.' }[pedTab]}</p>`;
+    return;
+  }
+  $('#pedList').innerHTML = lista.map((p) => {
+    const nombre1 = esc(p.nombre.split(' ')[0]);
+    const tel10 = p.telefono.replace(/^52/, '');
+    const msg = p.estado === 'listo'
+      ? `Hola ${p.nombre.split(' ')[0]}, le escribo de Regalos Bombón 🎁. Su pedido #${p.folio} ya está listo, puede pasar por él cuando guste.`
+      : `Hola ${p.nombre.split(' ')[0]}, le escribo de Regalos Bombón 🎁. Recibimos su pedido #${p.folio}. ¿Cuándo pasa por él?`;
+    const sig = p.estado === 'nuevo' ? '<button class="sig" data-e="listo">✅ Ya está listo</button>'
+      : p.estado === 'listo' ? '<button class="sig" data-e="entregado">🎁 Ya se lo llevó</button>'
+      : '<button class="canc" data-e="nuevo">↩️ Regresar a nuevos</button>';
+    return `
+    <div class="ped ${p.estado}" data-id="${esc(p.id)}">
+      <div class="hd"><b>Pedido #${p.folio}</b><span>${hace(p.creado)}</span></div>
+      <div class="quien">${esc(p.nombre)} · ${tel10.replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3')}</div>
+      ${p.estado === 'cancelado' ? '<p class="tag no" style="margin-bottom:10px">Cancelado</p>' : ''}
+      <ul>${p.items.map((i) => `<li><span><i>${i.cant} ×</i> ${esc(i.nombre)}</span><span>${i.precio != null ? fmt(i.precio * i.cant) : '—'}</span></li>`).join('')}</ul>
+      <div class="total"><span>Total</span><span>${p.total != null ? fmt(p.total) : 'Falta precio'}</span></div>
+      ${p.nota ? `<div class="nota">📝 ${esc(p.nota)}</div>` : ''}
+      <div class="pacts">
+        ${p.estado !== 'entregado' && p.estado !== 'cancelado' ? sig : ''}
+        <a class="wa" href="https://wa.me/${esc(p.telefono)}?text=${encodeURIComponent(msg)}" target="_blank">💬 WhatsApp</a>
+        <a href="tel:+${esc(p.telefono)}">📞 Llamar</a>
+        ${p.estado === 'nuevo' || p.estado === 'listo' ? '<button class="canc" data-e="cancelado">Cancelar pedido</button>' : ''}
+        ${p.estado === 'entregado' || p.estado === 'cancelado' ? sig : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+$('#pedTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pedTab = b.dataset.t; pintarPedidos(); });
+$('#pedList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-e]'); if (!b) return;
+  const id = b.closest('.ped').dataset.id, estado = b.dataset.e;
+  if (estado === 'cancelado' && !b.classList.contains('seguro')) {
+    b.classList.add('seguro'); b.textContent = 'Toque otra vez para cancelarlo';
+    setTimeout(() => { if (b.isConnected) { b.classList.remove('seguro'); b.textContent = 'Cancelar pedido'; } }, 4000);
+    return;
+  }
+  busy(true);
+  try {
+    const r = await api('pedidoEstado', { id, estado });
+    const i = PEDIDOS.findIndex((x) => x.id === id); PEDIDOS[i] = r.pedido;
+    nuevosAntes = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
+    const msg = { listo: 'Listo. Ahora mándele WhatsApp para avisarle.', entregado: '¡Pedido entregado!', cancelado: 'Pedido cancelado', nuevo: 'Lo regresé a nuevos' }[estado];
+    toast(msg); hablar(msg); pintarPedidos();
+  } catch (x) { toast(x.message); }
+  finally { busy(false); }
+});
+setInterval(() => { if (TOKEN && document.visibilityState === 'visible') cargarPedidos().then(() => { if ($('#s-ped').classList.contains('on')) pintarPedidos(); }).catch(() => {}); }, 45000);
+document.addEventListener('visibilitychange', () => { if (TOKEN && document.visibilityState === 'visible') cargarPedidos().catch(() => {}); });
 
 /* ---------- nuevo producto ---------- */
 let nuevoP = {};
@@ -515,7 +646,7 @@ async function guardarCfg() {
 (async () => {
   if (!TOKEN) return go('s-login');
   busy(true, 'Cargando…');
-  try { await cargar(); go('s-home'); } catch (e) { go('s-login'); }
+  try { await cargar(); await cargarPedidos().catch(() => {}); go('s-home'); } catch (e) { go('s-login'); }
   finally { busy(false); }
 })();
 </script>

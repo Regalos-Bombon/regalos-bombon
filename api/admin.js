@@ -1,4 +1,4 @@
-import { readData, writeData, savePhoto, makeToken, checkToken, checkPin, json, newId } from './_lib.js';
+import { readData, writeData, readPedidos, writePedidos, savePhoto, makeToken, checkToken, checkPin, json, newId } from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const txt = (v, max = 200) => String(v ?? '').trim().slice(0, max);
@@ -25,6 +25,23 @@ export async function POST(request) {
   if (!checkToken(body.token)) return json({ error: 'sesion' }, 401);
 
   try {
+    // ---- Pedidos (van en su propio archivo) ----
+    if (accion === 'pedidos') {
+      const { pedidos } = await readPedidos();
+      return json({ pedidos: pedidos.slice().sort((x, y) => y.creado - x.creado) });
+    }
+    if (accion === 'pedidoEstado') {
+      const estados = ['nuevo', 'listo', 'entregado', 'cancelado'];
+      if (!estados.includes(body.estado)) return json({ error: 'Estado inválido' }, 400);
+      const d = await readPedidos();
+      const p = d.pedidos.find((x) => x.id === body.id);
+      if (!p) return json({ error: 'No encontré ese pedido' }, 404);
+      p.estado = body.estado;
+      p.cambio = Date.now();
+      await writePedidos(d);
+      return json({ ok: true, pedido: p });
+    }
+
     const data = await readData();
 
     switch (accion) {
