@@ -114,7 +114,27 @@ function campana() {
     });
   } catch {}
 }
-function hablar(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'es-MX'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
+// Voz: si el aparato tiene voz en español, la usa; si no, toca una grabación.
+const GRABACION = new Audio('/voz/pedido-nuevo.mp3');
+GRABACION.preload = 'auto';
+function vozEs() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    return vs.find((v) => /es[-_]MX/i.test(v.lang)) || vs.find((v) => /es[-_](US|419)/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+  } catch { return null; }
+}
+try { speechSynthesis.onvoiceschanged = () => {}; speechSynthesis.getVoices(); } catch {}
+function hablar(t, { grabacion = false } = {}) {
+  const v = vozEs();
+  if (v) {
+    try {
+      const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .9; u.volume = 1;
+      speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);
+      return;
+    } catch {}
+  }
+  if (grabacion) { try { GRABACION.currentTime = 0; GRABACION.play(); } catch {} }
+}
 
 /* ---------- entrar con PIN ---------- */
 function pantallaEntrar() {
@@ -202,7 +222,9 @@ async function actualizar() {
       nuevos = PED.filter((x) => x.estado === 'nuevo' && !conocidos.has(x.id));
       if (nuevos.length) {
         campana();
-        setTimeout(() => hablar(nuevos.length === 1 ? `Tiene un pedido nuevo de ${nuevos[0].nombre.split(' ')[0]}` : `Tiene ${nuevos.length} pedidos nuevos`), 1500);
+        setTimeout(() => hablar(nuevos.length === 1
+          ? `¡Tienes un pedido nuevo, Bombón! Es de ${nuevos[0].nombre.split(' ')[0]}.`
+          : `¡Tienes ${nuevos.length} pedidos nuevos, Bombón!`, { grabacion: true }), 1500);
       }
     }
     conocidos = ids;
@@ -229,6 +251,9 @@ async function empezar() {
 $('#startBtn').onclick = async () => {
   $('#start').classList.remove('on');
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); await audio.resume(); } catch {}
+  // Desbloquea la grabación y la voz con este toque (los navegadores lo piden)
+  try { GRABACION.muted = true; await GRABACION.play(); GRABACION.pause(); GRABACION.currentTime = 0; GRABACION.muted = false; } catch {}
+  hablar('¡Listo, Bombón! Aquí te aviso cuando llegue un pedido.');
   try { await navigator.wakeLock?.request('screen'); } catch {}
   await actualizar();
   setInterval(actualizar, 20000);
