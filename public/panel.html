@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Tienda · Regalos Bombón</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="/panel.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Tienda">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Mulish:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7FB;--card:#fff;--ink:#141012;--muted:#5A4F55;--pink:#C92F82;--pink-d:#A82169;--pink-l:#FCE3F0;--green:#17824A;--green-l:#E3F5EA;--red:#B3261E;--red-l:#FCE8E6;--line:#EBD9E3}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:'Mulish',system-ui,sans-serif;color:var(--ink);font-size:21px;line-height:1.4;min-height:100dvh;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{max-width:560px;margin:0 auto}
+.screen{display:none;padding-top:18px;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1{font-size:1.75rem;line-height:1.15;font-weight:800;margin:6px 0 6px}
+h2{font-size:1.45rem;font-weight:800;line-height:1.2}
+.sub{color:var(--muted);font-size:1.05rem;margin-bottom:22px}
+
+.back{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 14px;border-radius:16px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:1.05rem;margin-bottom:14px}
+.back svg{width:26px;height:26px}
+
+.big{display:flex;align-items:center;gap:18px;width:100%;min-height:96px;padding:18px 22px;border-radius:24px;font-weight:800;font-size:1.3rem;text-align:left;margin-bottom:16px;box-shadow:0 2px 0 rgba(0,0,0,.06);transition:transform .1s}
+.big:active{transform:scale(.98)}
+.big .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;flex:none;font-size:2rem}
+.big small{display:block;font-weight:600;font-size:.95rem;opacity:.85;margin-top:2px}
+.b-pink{background:var(--pink);color:#fff}.b-pink .ic{background:rgba(255,255,255,.2)}
+.b-white{background:#fff;border:2px solid var(--line)}.b-white .ic{background:var(--pink-l)}
+.b-green{background:var(--green);color:#fff}.b-green .ic{background:rgba(255,255,255,.2)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;border-radius:22px;font-weight:800;font-size:1.3rem;padding:12px 20px;margin-top:14px;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-white{background:#fff;border:2.5px solid var(--line)}
+
+.steps{display:flex;gap:8px;margin:4px 0 14px}
+.steps i{flex:1;height:10px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--pink)}
+.stepn{display:block;font-weight:800;color:var(--pink);font-size:1rem}
+
+input.field{width:100%;height:80px;border-radius:20px;border:3px solid var(--line);background:#fff;padding:0 20px;font-size:1.5rem;font-weight:700;outline:none}
+input.field:focus{border-color:var(--pink)}
+.hint{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 16px;margin-top:14px;font-size:1rem;color:var(--muted);border:2px dashed var(--line)}
+.hint b{color:var(--ink)}
+
+/* teclado de números */
+.display{height:84px;border-radius:22px;background:#fff;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;letter-spacing:.02em;margin-bottom:14px}
+.dots{display:flex;gap:22px;justify-content:center;margin:18px 0 26px}
+.dots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--pink)}
+.dots i.on{background:var(--pink)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.keys button{height:clamp(64px,9.5vh,84px);border-radius:22px;background:#fff;border:2px solid var(--line);font-size:2.1rem;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.keys button:active{transform:translateY(2px);box-shadow:none;background:var(--pink-l)}
+.keys .k-del{font-size:1.15rem}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+
+/* foto */
+.photo{width:100%;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#fff;border:3px solid var(--line);margin-bottom:6px}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* tipos */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles button{min-height:86px;border-radius:20px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:1.1rem;padding:10px}
+.tiles button.on{border-color:var(--pink);background:var(--pink-l)}
+
+/* vista previa */
+.prev{background:#fff;border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.prev img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prev .t{padding:18px 20px}
+.prev .t b{display:block;font-size:1.4rem}
+.prev .t span{font-size:1.25rem;font-weight:800;color:var(--pink)}
+.prev .t em{display:block;font-style:normal;color:var(--muted);font-size:.95rem;margin-top:2px}
+
+/* lista de productos */
+.item{background:#fff;border-radius:24px;border:2px solid var(--line);padding:14px;margin-bottom:16px}
+.item .row{display:flex;gap:14px;align-items:center}
+.item img,.item .noimg{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none;background:var(--pink-l)}
+.item b{display:block;font-size:1.2rem;line-height:1.2}
+.item .pr{font-weight:800;color:var(--pink);font-size:1.15rem}
+.tag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:.88rem;font-weight:800}
+.tag.ok{background:var(--green-l);color:var(--green)}
+.tag.no{background:var(--red-l);color:var(--red)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acts button{min-height:64px;border-radius:16px;font-weight:800;font-size:1.02rem;border:2px solid var(--line);background:#fff;padding:6px}
+.acts .a-out{background:var(--red-l);border-color:#F3C5C0;color:var(--red)}
+.acts .a-in{background:var(--green-l);border-color:#BFE6CD;color:var(--green)}
+.acts .a-del{grid-column:1/-1;min-height:52px;font-size:.95rem;color:var(--muted);border-style:dashed}
+.search{margin-bottom:16px}
+.search input{height:66px;font-size:1.15rem}
+
+/* mensajes */
+.overlay{position:fixed;inset:0;background:rgba(255,247,251,.96);display:none;place-items:center;z-index:50;padding:24px;text-align:center}
+.overlay.on{display:grid}
+.spin{width:72px;height:72px;border-radius:50%;border:8px solid var(--pink-l);border-top-color:var(--pink);animation:sp 1s linear infinite;margin:0 auto 20px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.check{width:120px;height:120px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:20px auto 18px;font-size:4rem}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;font-weight:700;font-size:1.1rem;z-index:60;transform:translateY(160%);transition:transform .3s}
+.toast.on{transform:none}
+.err{background:var(--red-l);color:var(--red);border-radius:18px;padding:14px 18px;font-weight:700;margin-top:12px;display:none}
+.err.on{display:block}
+.small{display:block;margin:30px auto 0;color:var(--muted);font-size:.95rem;text-decoration:underline;padding:12px}
+label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
+.cfg input{height:60px;font-size:1.05rem;font-weight:600}
+.logo{display:flex;flex-direction:column;align-items:center;margin:6px auto 4px}
+.logo span{font-family:'Amatic SC',sans-serif;font-weight:700;font-size:2.6rem;letter-spacing:.08em;line-height:1;text-transform:uppercase}
+.logo img{width:120px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== ENTRAR ===== -->
+<section class="screen" id="s-login">
+  <div class="logo"><span>Regalos Bombón</span><img src="/regalo.svg" alt=""></div>
+  <h1 style="text-align:center">¡Hola! 👋</h1>
+  <p class="sub" style="text-align:center">Escriba su número secreto</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="keys" id="pinkeys"></div>
+  <div class="err" id="loginErr"></div>
+</section>
+
+<!-- ===== INICIO ===== -->
+<section class="screen" id="s-home">
+  <h1 id="saludo">¡Buenos días!</h1>
+  <p class="sub">¿Qué quiere hacer?</p>
+  <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
+  <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
+  <a class="big b-white" href="/" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">👀</span><span>Ver mi página<small>Como la ven los clientes</small></span></a>
+  <a class="big b-green" id="ayuda" target="_blank" style="text-decoration:none;display:none"><span class="ic">💬</span><span>Pedir ayuda<small>Mandar WhatsApp</small></span></a>
+  <button class="small" onclick="go('s-cfg')">Datos de la tienda</button>
+</section>
+
+<!-- ===== NUEVO: 1 FOTO ===== -->
+<section class="screen" id="s-foto">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <span class="stepn">Paso 1 de 4</span><div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+  <h1>Tómele una foto</h1>
+  <p class="sub">Con buena luz y el producto al centro.</p>
+  <div id="fotoPick">
+    <button class="big b-pink" onclick="pick('camara')"><span class="ic">📷</span><span>Tomar foto</span></button>
+    <button class="big b-white" onclick="pick('galeria')"><span class="ic">🖼️</span><span>Escoger de mis fotos</span></button>
+  </div>
+  <div id="fotoOk" style="display:none">
+    <div class="photo"><img id="fotoImg" alt=""></div>
+    <button class="btn btn-green" onclick="go('s-nombre')">✅ Esta foto está bien</button>
+    <button class="btn btn-white" onclick="pick('camara')">🔄 Tomar otra</button>
+  </div>
+  <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="inGal" accept="image/*" hidden>
+</section>
+
+<!-- ===== NUEVO: 2 NOMBRE ===== -->
+<section class="screen" id="s-nombre">
+  <button class="back" onclick="go('s-foto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <div id="nombreSteps"><span class="stepn">Paso 2 de 4</span><div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+  <h1 id="nombreTitulo">¿Cómo se llama?</h1>
+  <p class="sub">Por ejemplo: “Caja rosa con moño”</p>
+  <input class="field" id="inNombre" placeholder="Escriba aquí" autocomplete="off" enterkeyhint="next">
+  <div class="hint">🎤<span>Si no quiere escribir, toque el <b>micrófono</b> del teclado y <b>dígalo en voz alta</b>.</span></div>
+  <button class="btn btn-pink" id="nombreOk" onclick="okNombre()">Siguiente →</button>
+</section>
+
+<!-- ===== NUEVO: 3 PRECIO ===== -->
+<section class="screen" id="s-precio">
+  <button class="back" onclick="go('s-nombre')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <span class="stepn" id="precioStep">Paso 3 de 4</span><div class="steps" id="precioBar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <h1 id="precioTitulo">¿Cuánto cuesta?</h1>
+  <div class="display" id="precioDisp">$ 0</div>
+  <div class="keys" id="pricekeys"></div>
+  <button class="btn btn-pink" id="precioOk">Siguiente →</button>
+  <button class="btn btn-white" id="precioNo" style="min-height:62px;font-size:1.05rem">No poner precio</button>
+</section>
+
+<!-- ===== NUEVO: 4 TIPO ===== -->
+<section class="screen" id="s-tipo">
+  <button class="back" onclick="go('s-precio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <span class="stepn">Paso 4 de 4</span><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1>¿Qué es?</h1>
+  <p class="sub">Toque una opción.</p>
+  <div class="tiles" id="tiles"></div>
+  <button class="btn btn-white" style="min-height:62px;font-size:1.05rem" onclick="nuevoP.categoria='';preview()">Saltar este paso</button>
+</section>
+
+<!-- ===== NUEVO: CONFIRMAR ===== -->
+<section class="screen" id="s-prev">
+  <button class="back" onclick="go('s-tipo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Así se va a ver</h1>
+  <p class="sub">Si está bien, toque el botón verde.</p>
+  <div class="prev" id="prevCard"></div>
+  <button class="btn btn-green" onclick="publicar()">✅ Publicar en mi página</button>
+  <button class="btn btn-white" onclick="go('s-home')" style="min-height:62px;font-size:1.05rem">Cancelar</button>
+</section>
+
+<!-- ===== MIS PRODUCTOS ===== -->
+<section class="screen" id="s-list">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Mis productos</h1>
+  <p class="sub" id="listSub"></p>
+  <div class="search" id="searchBox" style="display:none"><input class="field" id="inBuscar" placeholder="🔍 Buscar…" autocomplete="off"></div>
+  <div id="list"></div>
+</section>
+
+<!-- ===== BORRAR ===== -->
+<section class="screen" id="s-del">
+  <h1 style="margin-top:20px">¿Quitar este producto?</h1>
+  <p class="sub">Ya no va a salir en su página.</p>
+  <div class="prev" id="delCard"></div>
+  <button class="btn btn-red" id="delYes">Sí, quitarlo</button>
+  <button class="btn btn-white" onclick="go('s-list')">No, dejarlo</button>
+</section>
+
+<!-- ===== AJUSTES ===== -->
+<section class="screen cfg" id="s-cfg">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Datos de la tienda</h1>
+  <p class="sub">Esto sale en la página.</p>
+  <label class="lbl">Nombre</label><input class="field" data-c="nombre">
+  <label class="lbl">Frase de bienvenida</label><input class="field" data-c="lema">
+  <label class="lbl">WhatsApp de la tienda</label><input class="field" data-c="whatsapp" inputmode="tel">
+  <label class="lbl">Teléfono</label><input class="field" data-c="telefono" inputmode="tel">
+  <label class="lbl">Dirección</label><input class="field" data-c="direccion">
+  <label class="lbl">Link de Google Maps</label><input class="field" data-c="mapa">
+  <label class="lbl">Horario (use “ / ” para separar líneas)</label><input class="field" data-c="horario">
+  <label class="lbl">Tipos de producto (separados por coma)</label><input class="field" data-c="categorias">
+  <label class="lbl">WhatsApp de quien le ayuda (botón “Pedir ayuda”)</label><input class="field" data-c="ayudaWhatsapp" inputmode="tel">
+  <button class="btn btn-pink" onclick="guardarCfg()">Guardar</button>
+  <button class="small" onclick="salir()">Cerrar sesión en este teléfono</button>
+</section>
+
+</div>
+
+<div class="overlay" id="busy"><div><div class="spin"></div><h2 id="busyTxt">Guardando…</h2><p class="sub" style="margin-top:8px">No cierre la página</p></div></div>
+<div class="overlay" id="done"><div style="width:100%;max-width:480px">
+  <div class="check">✓</div>
+  <h1>¡Listo!</h1>
+  <p class="sub">Ya está en su página.</p>
+  <button class="btn btn-pink" onclick="nuevo()">📷 Subir otro producto</button>
+  <button class="btn btn-white" onclick="go('s-home')">Ir al inicio</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => n == null ? 'Sin precio' : new Intl.NumberFormat('es-MX', {style:'currency',currency:'MXN',maximumFractionDigits: n % 1 ? 2 : 0}).format(n);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+let TOKEN = store.get('rb_token');
+let DATA = { config: {}, productos: [] };
+
+function hablar(t) {
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = 'es-MX'; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {}
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+function busy(on, t = 'Guardando…') { $('#busyTxt').textContent = t; $('#busy').classList.toggle('on', on); }
+function go(id) {
+  $('#done').classList.remove('on');
+  document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  scrollTo(0, 0);
+  if (id === 's-list') pintarLista();
+  if (id === 's-home') pintarHome();
+  if (id === 's-cfg') pintarCfg();
+}
+
+async function api(accion, extra = {}) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion, token: TOKEN, ...extra }) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && d.error === 'sesion') { salir(); throw new Error('Vuelva a escribir su número secreto'); }
+  if (!r.ok) throw new Error(d.error || 'Algo falló. Intente otra vez.');
+  return d;
+}
+
+/* ---------- teclados ---------- */
+function teclado(el, onKey) {
+  el.innerHTML = ['1','2','3','4','5','6','7','8','9','','0','⌫'].map((k) => k ? `<button data-k="${k}" class="${k === '⌫' ? 'k-del' : ''}">${k === '⌫' ? '⌫ Borrar' : k}</button>` : '<span></span>').join('');
+  el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { navigator.vibrate?.(15); onKey(b.dataset.k); } });
+}
+
+/* ---------- entrar ---------- */
+let pin = '';
+teclado($('#pinkeys'), async (k) => {
+  $('#loginErr').classList.remove('on');
+  if (k === '⌫') pin = pin.slice(0, -1); else if (pin.length < 4) pin += k;
+  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i < pin.length));
+  if (pin.length === 4) {
+    busy(true, 'Entrando…');
+    try {
+      const r = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: 'entrar', pin }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      TOKEN = d.token; store.set('rb_token', TOKEN);
+      await cargar(); go('s-home');
+    } catch (e) {
+      $('#loginErr').textContent = e.message || 'Ese número no es. Intente otra vez.'; $('#loginErr').classList.add('on');
+      $('#dots').classList.add('shake'); setTimeout(() => $('#dots').classList.remove('shake'), 400);
+    } finally {
+      busy(false); pin = ''; [...$('#dots').children].forEach((d) => d.classList.remove('on'));
+    }
+  }
+});
+function salir() { TOKEN = null; store.set('rb_token', null); go('s-login'); }
+
+async function cargar() { DATA = await api('datos'); }
+
+/* ---------- inicio ---------- */
+function pintarHome() {
+  const h = new Date().getHours();
+  $('#saludo').textContent = h < 12 ? '¡Buenos días! ☀️' : h < 19 ? '¡Buenas tardes! 🌸' : '¡Buenas noches! 🌙';
+  const n = DATA.productos.length;
+  $('#cuenta').textContent = n ? `Tiene ${n} producto${n === 1 ? '' : 's'}` : 'Todavía no tiene productos';
+  const a = DATA.config.ayudaWhatsapp;
+  $('#ayuda').style.display = a ? 'flex' : 'none';
+  if (a) $('#ayuda').href = `https://wa.me/${a}?text=${encodeURIComponent('Hola, necesito ayuda con mi página de la tienda 🙏')}`;
+}
+
+/* ---------- nuevo producto ---------- */
+let nuevoP = {};
+function nuevo() {
+  nuevoP = { foto: '', nombre: '', precio: null, categoria: '' };
+  $('#fotoPick').style.display = ''; $('#fotoOk').style.display = 'none';
+  $('#inNombre').value = ''; nombreCb = null; modoNombre(false);
+  go('s-foto');
+}
+function pick(tipo) { (tipo === 'camara' ? $('#inCam') : $('#inGal')).click(); }
+async function comprimir(file) {
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { src = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const max = 1400, w = src.width, h = src.height, s = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82);
+}
+async function onFile(e) {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  busy(true, 'Preparando la foto…');
+  try {
+    const data = await comprimir(f);
+    if (editFotoId) { await guardarFoto(editFotoId, data); return; }
+    nuevoP.foto = data; $('#fotoImg').src = data;
+    $('#fotoPick').style.display = 'none'; $('#fotoOk').style.display = '';
+  } catch { toast('No se pudo abrir esa foto. Intente con otra.'); }
+  finally { busy(false); }
+}
+$('#inCam').addEventListener('change', onFile);
+$('#inGal').addEventListener('change', onFile);
+
+let nombreCb = null;
+function modoNombre(edit) {
+  $('#nombreSteps').style.display = edit ? 'none' : '';
+  $('#nombreTitulo').textContent = edit ? 'Nuevo nombre' : '¿Cómo se llama?';
+  $('#nombreOk').textContent = edit ? '✅ Guardar nombre' : 'Siguiente →';
+  $('#s-nombre .back').onclick = () => go(edit ? 's-list' : 's-foto');
+}
+function okNombre() {
+  const v = $('#inNombre').value.trim();
+  if (!v) { toast('Escriba el nombre del producto'); $('#inNombre').focus(); return; }
+  if (nombreCb) { const cb = nombreCb; nombreCb = null; return cb(v.charAt(0).toUpperCase() + v.slice(1)); }
+  nuevoP.nombre = v.charAt(0).toUpperCase() + v.slice(1);
+  abrirPrecio({ titulo: '¿Cuánto cuesta?', paso: true, valor: nuevoP.precio,
+    ok: (p) => { nuevoP.precio = p; pintarTiles(); go('s-tipo'); } });
+}
+$('#inNombre').addEventListener('keydown', (e) => { if (e.key === 'Enter') okNombre(); });
+
+/* teclado de precio (se usa para nuevo y para cambiar precio) */
+let precioTxt = '', precioCb = null;
+teclado($('#pricekeys'), (k) => {
+  if (k === '⌫') precioTxt = precioTxt.slice(0, -1);
+  else if (precioTxt.length < 6) precioTxt = (precioTxt + k).replace(/^0+/, '');
+  $('#precioDisp').textContent = '$ ' + Number(precioTxt || 0).toLocaleString('es-MX');
+});
+function abrirPrecio({ titulo, paso, valor, ok }) {
+  precioTxt = valor ? String(Math.round(valor)) : '';
+  $('#precioDisp').textContent = '$ ' + Number(precioTxt || 0).toLocaleString('es-MX');
+  $('#precioTitulo').textContent = titulo;
+  $('#precioStep').style.display = $('#precioBar').style.display = paso ? '' : 'none';
+  $('#s-precio .back').onclick = () => go(paso ? 's-nombre' : 's-list');
+  $('#precioNo').style.display = paso ? '' : 'none';
+  $('#precioOk').textContent = paso ? 'Siguiente →' : '✅ Guardar precio';
+  $('#precioOk').onclick = () => { if (!precioTxt) { toast('Escriba el precio con los números'); return; } ok(Number(precioTxt)); };
+  $('#precioNo').onclick = () => ok(null);
+  go('s-precio');
+}
+
+function pintarTiles() {
+  const cats = DATA.config.categorias || [];
+  $('#tiles').innerHTML = cats.map((c) => `<button data-c="${esc(c)}" class="${c === nuevoP.categoria ? 'on' : ''}">${esc(c)}</button>`).join('');
+}
+$('#tiles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; nuevoP.categoria = b.dataset.c; pintarTiles(); setTimeout(preview, 180); });
+
+function preview() {
+  const p = nuevoP;
+  $('#prevCard').innerHTML = `${p.foto ? `<img src="${p.foto}" alt="">` : ''}<div class="t"><b>${esc(p.nombre)}</b><span>${fmt(p.precio)}</span>${p.categoria ? `<em>${esc(p.categoria)}</em>` : ''}</div>`;
+  go('s-prev');
+}
+async function publicar() {
+  busy(true, 'Subiendo a su página…');
+  try {
+    const r = await api('agregar', nuevoP);
+    DATA.productos.push(r.producto);
+    $('#done').classList.add('on');
+    hablar('¡Listo! Ya está en su página.');
+  } catch (e) { toast(e.message); }
+  finally { busy(false); }
+}
+
+/* ---------- lista ---------- */
+let filtro = '';
+$('#inBuscar').addEventListener('input', (e) => { filtro = e.target.value.trim().toLowerCase(); pintarLista(); });
+function pintarLista() {
+  const ps = [...DATA.productos].sort((a, b) => (b.creado || 0) - (a.creado || 0));
+  $('#searchBox').style.display = ps.length > 6 ? '' : 'none';
+  $('#listSub').textContent = ps.length ? 'Toque un botón para cambiar algo.' : '';
+  const vis = ps.filter((p) => !filtro || p.nombre.toLowerCase().includes(filtro));
+  if (!ps.length) {
+    $('#list').innerHTML = `<p class="sub">Todavía no tiene productos.</p><button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir el primero</span></button>`;
+    return;
+  }
+  $('#list').innerHTML = vis.map((p) => `
+    <div class="item" data-id="${esc(p.id)}">
+      <div class="row">
+        ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : '<div class="noimg"></div>'}
+        <div><b>${esc(p.nombre)}</b><span class="pr">${fmt(p.precio)}</span><br>
+        ${p.disponible === false ? '<span class="tag no">Se acabó</span>' : '<span class="tag ok">Sí hay</span>'}</div>
+      </div>
+      <div class="acts">
+        ${p.disponible === false ? '<button class="a-in" data-a="hay">✅ Ya hay otra vez</button>' : '<button class="a-out" data-a="nohay">❌ Ya no hay</button>'}
+        <button data-a="precio">💲 Cambiar precio</button>
+        <button data-a="foto">📷 Cambiar foto</button>
+        <button data-a="nombre">✏️ Cambiar nombre</button>
+        <button class="a-del" data-a="borrar">🗑️ Quitar de la página</button>
+      </div>
+    </div>`).join('') || '<p class="sub">No encontré ese producto.</p>';
+}
+async function editar(id, cambios, msg) {
+  busy(true);
+  try {
+    const r = await api('editar', { id, cambios });
+    const i = DATA.productos.findIndex((x) => x.id === id); DATA.productos[i] = r.producto;
+    toast(msg); hablar(msg);
+  } catch (e) { toast(e.message); }
+  finally { busy(false); }
+}
+let editFotoId = null;
+async function guardarFoto(id, data) { editFotoId = null; await editar(id, { foto: data }, 'Listo, ya cambié la foto'); pintarLista(); }
+$('#list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('.item').dataset.id; const p = DATA.productos.find((x) => x.id === id);
+  const a = b.dataset.a;
+  if (a === 'nohay') { await editar(id, { disponible: false }, 'Listo, ya dice que se acabó'); pintarLista(); }
+  if (a === 'hay') { await editar(id, { disponible: true }, 'Listo, ya dice que sí hay'); pintarLista(); }
+  if (a === 'precio') abrirPrecio({ titulo: 'Nuevo precio de: ' + p.nombre, paso: false, valor: p.precio,
+      ok: async (v) => { await editar(id, { precio: v }, 'Listo, ya cambié el precio'); go('s-list'); } });
+  if (a === 'foto') { editFotoId = id; pick('camara'); }
+  if (a === 'nombre') {
+    $('#inNombre').value = p.nombre; modoNombre(true);
+    nombreCb = async (v) => { await editar(id, { nombre: v }, 'Listo, ya cambié el nombre'); modoNombre(false); go('s-list'); };
+    go('s-nombre');
+  }
+  if (a === 'borrar') {
+    $('#delCard').innerHTML = `${p.foto ? `<img src="${esc(p.foto)}" alt="" style="aspect-ratio:4/3">` : ''}<div class="t"><b>${esc(p.nombre)}</b><span>${fmt(p.precio)}</span></div>`;
+    $('#delYes').onclick = async () => {
+      busy(true);
+      try { await api('borrar', { id }); DATA.productos = DATA.productos.filter((x) => x.id !== id); toast('Listo, ya lo quité'); go('s-list'); }
+      catch (err) { toast(err.message); } finally { busy(false); }
+    };
+    go('s-del');
+  }
+});
+
+/* ---------- ajustes ---------- */
+function pintarCfg() {
+  document.querySelectorAll('[data-c]').forEach((el) => {
+    const k = el.dataset.c; let v = DATA.config[k] ?? '';
+    if (k === 'categorias') v = (v || []).join(', ');
+    if (k === 'horario') v = String(v).replace(/\n/g, ' / ');
+    el.value = v;
+  });
+}
+async function guardarCfg() {
+  const c = {};
+  document.querySelectorAll('[data-c]').forEach((el) => {
+    const k = el.dataset.c; let v = el.value.trim();
+    if (k === 'categorias') v = v.split(',').map((x) => x.trim()).filter(Boolean);
+    if (k === 'horario') v = v.split('/').map((x) => x.trim()).filter(Boolean).join('\n');
+    if (['whatsapp', 'telefono', 'ayudaWhatsapp'].includes(k)) { v = v.replace(/\D/g, ''); if (v.length === 10) v = '52' + v; }
+    c[k] = v;
+  });
+  busy(true);
+  try { const r = await api('config', { config: c }); DATA.config = r.config; toast('Datos guardados'); go('s-home'); }
+  catch (e) { toast(e.message); } finally { busy(false); }
+}
+
+/* ---------- arranque ---------- */
+(async () => {
+  if (!TOKEN) return go('s-login');
+  busy(true, 'Cargando…');
+  try { await cargar(); go('s-home'); } catch (e) { go('s-login'); }
+  finally { busy(false); }
+})();
+</script>
+</body>
+</html>

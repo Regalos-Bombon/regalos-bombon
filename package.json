@@ -1,0 +1,9 @@
+{
+  "name": "tienda-regalos",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}
