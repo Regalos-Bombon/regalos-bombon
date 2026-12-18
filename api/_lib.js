@@ -84,6 +84,39 @@ export async function writePedidos(data) {
   });
 }
 
+// ---- Cuaderno privado: ventas del día y lista de lo que falta surtir ----
+function cuadernoPath() {
+  const h = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update('cuaderno-v1').digest('hex').slice(0, 40);
+  return `privado/cuaderno-${h}.json`;
+}
+
+export async function readCuaderno() {
+  try {
+    const res = await get(cuadernoPath(), { access: 'public', useCache: false });
+    if (!res || res.statusCode !== 200) return { ventas: [], surtir: [] };
+    const d = JSON.parse(await new Response(res.stream).text());
+    return { ventas: Array.isArray(d.ventas) ? d.ventas : [], surtir: Array.isArray(d.surtir) ? d.surtir : [] };
+  } catch (e) {
+    if (e?.name === 'BlobNotFoundError') return { ventas: [], surtir: [] };
+    throw e;
+  }
+}
+
+export async function writeCuaderno(d) {
+  // Guardamos las ventas de los últimos ~400 días y como máximo 150 cosas por surtir
+  const limite = Date.now() - 400 * 864e5;
+  d.ventas = d.ventas.filter((v) => v.fecha >= limite).slice(-20000);
+  d.surtir = d.surtir.slice(-150);
+  await put(cuadernoPath(), JSON.stringify(d), {
+    access: 'public', allowOverwrite: true, addRandomSuffix: false,
+    contentType: 'application/json', cacheControlMaxAge: 60,
+  });
+}
+
+// Día en horario de Monterrey, ej. "2026-12-17"
+export const diaMty = (ms = Date.now()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Monterrey', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+
 export async function savePhoto(base64) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(base64 || '');
   if (!m) throw new Error('Foto inválida');

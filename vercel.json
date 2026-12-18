@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "outputDirectory": "public",
   "headers": [
-    { "source": "/panel", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/panel", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/tablero", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

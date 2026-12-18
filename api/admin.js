@@ -1,4 +1,4 @@
-import { readData, writeData, readPedidos, writePedidos, savePhoto, makeToken, checkToken, checkPin, json, newId } from './_lib.js';
+import { readData, writeData, readPedidos, writePedidos, readCuaderno, writeCuaderno, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId } from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const txt = (v, max = 200) => String(v ?? '').trim().slice(0, max);
@@ -36,10 +36,56 @@ export async function POST(request) {
       const d = await readPedidos();
       const p = d.pedidos.find((x) => x.id === body.id);
       if (!p) return json({ error: 'No encontré ese pedido' }, 404);
+      const antes = p.estado;
       p.estado = body.estado;
       p.cambio = Date.now();
       await writePedidos(d);
+      // Al entregar un pedido con precio, se anota solo en las ventas del día (y se quita si lo regresa)
+      if (antes !== p.estado && (antes === 'entregado' || p.estado === 'entregado')) {
+        const c = await readCuaderno();
+        c.ventas = c.ventas.filter((v) => v.pedido !== p.id);
+        if (p.estado === 'entregado' && p.total != null) {
+          c.ventas.push({ id: newId(), monto: p.total, fecha: Date.now(), dia: diaMty(), nota: `Pedido #${p.folio} · ${p.nombre}`, pedido: p.id });
+        }
+        await writeCuaderno(c);
+      }
       return json({ ok: true, pedido: p });
+    }
+
+    // ---- Cuaderno: ventas y lo que falta surtir ----
+    if (accion === 'cuaderno') {
+      const c = await readCuaderno();
+      return json({ ...c, hoy: diaMty() });
+    }
+    if (accion === 'venta') {
+      const monto = precio(body.monto);
+      if (!monto) return json({ error: 'Escriba cuánto cobró' }, 400);
+      const c = await readCuaderno();
+      const v = { id: newId(), monto, fecha: Date.now(), dia: diaMty(), nota: txt(body.nota, 120) };
+      c.ventas.push(v);
+      await writeCuaderno(c);
+      return json({ ok: true, venta: v, hoy: diaMty() });
+    }
+    if (accion === 'ventaBorrar') {
+      const c = await readCuaderno();
+      c.ventas = c.ventas.filter((v) => v.id !== body.id);
+      await writeCuaderno(c);
+      return json({ ok: true });
+    }
+    if (accion === 'surtirAgregar') {
+      const texto = txt(body.texto, 100);
+      if (!texto) return json({ error: 'Escriba qué le falta' }, 400);
+      const c = await readCuaderno();
+      const it = { id: newId(), texto: texto.charAt(0).toUpperCase() + texto.slice(1), fecha: Date.now() };
+      c.surtir.push(it);
+      await writeCuaderno(c);
+      return json({ ok: true, item: it });
+    }
+    if (accion === 'surtirQuitar') {
+      const c = await readCuaderno();
+      c.surtir = c.surtir.filter((x) => x.id !== body.id);
+      await writeCuaderno(c);
+      return json({ ok: true });
     }
 
     const data = await readData();
@@ -87,6 +133,15 @@ export async function POST(request) {
         if (data.productos.length === antes) return json({ error: 'No encontré ese producto' }, 404);
         await writeData(data);
         return json({ ok: true });
+      }
+
+      case 'aviso': {
+        const temas = ['navidad', 'sanvalentin', 'madres', 'clases', 'otro'];
+        data.config.aviso = body.activo && temas.includes(body.tema)
+          ? { activo: true, tema: body.tema, texto: txt(body.texto, 140) }
+          : { activo: false };
+        await writeData(data);
+        return json({ ok: true, aviso: data.config.aviso });
       }
 
       case 'config': {

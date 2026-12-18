@@ -28,6 +28,15 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
 
+/* ---------- aviso de temporada ---------- */
+.aviso{display:none;text-align:center;padding:11px 16px;font-weight:700;font-size:.98rem;line-height:1.35;color:#fff;background:var(--wine)}
+.aviso.on{display:block}
+.aviso.navidad{background:linear-gradient(90deg,#9E1B32,#C92F82 50%,#1F7A4D)}
+.aviso.sanvalentin{background:linear-gradient(90deg,#C92F82,#E0479B)}
+.aviso.madres{background:linear-gradient(90deg,#B4508B,#E58FB8)}
+.aviso.clases{background:linear-gradient(90deg,#1E1A1C,#3A3236)}
+.aviso a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}
+
 /* ---------- barra superior ---------- */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,251,253,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-color:var(--line)}
@@ -56,7 +65,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.02;margin:18px 0 18px;letter-spacing:-.01em}
 .hero h1 em{font-style:italic;color:var(--wine)}
 .hero .logo{display:flex;flex-direction:column;align-items:center;width:max-content;margin-bottom:22px}
-.hero .logo span{font-family:'Amatic SC',var(--serif);font-weight:700;font-size:3rem;letter-spacing:.08em;line-height:1;text-transform:uppercase}
+.hero .wrap>*{min-width:0}
+.hero h1{overflow-wrap:break-word}
+.hero .logo{max-width:100%}
+.hero .logo span{font-family:'Amatic SC',var(--serif);font-weight:700;font-size:clamp(2.2rem,9vw,3rem);letter-spacing:.08em;line-height:1;text-transform:uppercase}
 .hero .logo img{width:150px;margin-top:6px}
 .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:30em}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -219,6 +231,8 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
   <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
+<div class="aviso" id="aviso" role="note"><span id="avisoTxt"></span><a href="#catalogo">Ver catálogo →</a></div>
+
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="brand"><img src="/regalo.svg" alt=""><span data-f="nombre">Regalos Bombón</span></a>
@@ -339,6 +353,8 @@ function paintConfig() {
   const general = waLink(`Hola, vi su página y quisiera información.`);
   document.querySelectorAll('[data-wa]').forEach((a) => { if (general) { a.href = general; a.target = '_blank'; a.rel = 'noopener'; } });
   if (!CFG.whatsapp) $('.fab').style.display = 'none';
+  const av = CFG.aviso || {};
+  if (av.activo && av.texto) { $('#avisoTxt').textContent = av.texto; $('#aviso').className = 'aviso on ' + (av.tema || ''); }
   if (!CFG.direccion) $('#r-dir').style.display = 'none';
   if (CFG.mapa) { $('#mapa').href = CFG.mapa; $('#mapa').style.display = 'inline'; }
   if (CFG.telefono) { $('#tel').textContent = CFG.telefono.replace(/^52/, '').replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3'); $('#tel').href = 'tel:+' + (CFG.telefono.length === 10 ? '52' + CFG.telefono : CFG.telefono); }

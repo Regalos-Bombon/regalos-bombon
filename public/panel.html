@@ -142,6 +142,30 @@ input.field:focus{border-color:var(--pink)}
 .ped .pacts .sig{grid-column:1/-1;background:var(--pink);border-color:var(--pink);color:#fff;min-height:72px;font-size:1.15rem}
 .ped .pacts .canc{grid-column:1/-1;min-height:50px;font-size:.92rem;color:var(--muted);border-style:dashed}
 .ped .pacts .canc.seguro{background:var(--red);border-color:var(--red);color:#fff;border-style:solid}
+/* ventas, surtir, aviso */
+.b-money{background:#E3F5EA;border:2px solid #BFE6CD}.b-money .ic{background:#fff}
+.sum{background:var(--green);color:#fff;border-radius:24px;padding:20px 22px;margin-bottom:16px}
+.sum small{display:block;font-weight:700;opacity:.9;font-size:1rem}
+.sum b{display:block;font-size:2.6rem;line-height:1.1}
+.sum span{font-weight:700;font-size:1rem;opacity:.9}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+.row b{font-size:1.25rem}
+.row span{color:var(--muted);font-size:.95rem}
+.row .del{min-height:54px;min-width:92px;border-radius:14px;border:2px dashed var(--line);font-weight:800;font-size:.9rem;color:var(--muted);padding:4px 8px}
+.row .del.seguro{background:var(--red);border:2px solid var(--red);color:#fff}
+.row .ok{min-height:60px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:.95rem;padding:6px 12px;flex:none}
+.row img,.row .noimg{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--pink-l)}
+.row .txt{flex:1;min-width:0}
+h2.sec{font-size:1.2rem;margin:24px 0 10px}
+.semana .row{padding:10px 16px}
+.aviso-now{border-radius:22px;padding:18px 20px;margin-bottom:18px;font-weight:700;font-size:1.1rem;border:2px solid var(--line);background:#fff}
+.aviso-now.on{background:#FFF3C4;border-color:#F2C94C}
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.temas button{min-height:110px;border-radius:20px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:1.05rem;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.15}
+.temas button i{font-style:normal;font-size:2.2rem}
+.temas button.on{border-color:var(--pink);background:var(--pink-l)}
+textarea.field{width:100%;min-height:130px;border-radius:20px;border:3px solid var(--line);background:#fff;padding:16px 18px;font:inherit;font-size:1.15rem;font-weight:700;outline:none;resize:vertical}
+textarea.field:focus{border-color:var(--pink)}
 .small{display:block;margin:30px auto 0;color:var(--muted);font-size:.95rem;text-decoration:underline;padding:12px}
 label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 .cfg input{height:70px;font-size:1.05rem;font-weight:600}
@@ -168,8 +192,11 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <h1 id="saludo">¡Buenos días!</h1>
   <p class="sub">¿Qué quiere hacer?</p>
   <button class="big b-order" id="btnPed" onclick="go('s-ped')"><span class="ic">📋</span><span>Pedidos<small id="pedTxt">Pedidos de la página</small></span><i class="nbadge" id="pedBadge"></i></button>
+  <button class="big b-money" onclick="go('s-ventas')"><span class="ic">💵</span><span>Ventas de hoy<small id="ventasTxt">Anotar lo que vende</small></span></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
+  <button class="big b-white" onclick="go('s-surtir')"><span class="ic">🛒</span><span>Lo que falta surtir<small id="surtirTxt">Lista para ir a comprar</small></span></button>
+  <button class="big b-white" onclick="go('s-aviso')"><span class="ic">📣</span><span>Oferta de temporada<small id="avisoTxt">Navidad, San Valentín…</small></span></button>
   <a class="big b-white" href="/" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">👀</span><span>Ver mi página<small>Como la ven los clientes</small></span></a>
   <a class="big b-green" id="ayuda" target="_blank" style="text-decoration:none;display:none"><span class="ic">💬</span><span>Pedir ayuda<small>Mandar WhatsApp</small></span></a>
   <button class="small" onclick="go('s-cfg')">Datos de la tienda</button>
@@ -249,6 +276,50 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <div id="pedList"></div>
 </section>
 
+<!-- ===== VENTAS ===== -->
+<section class="screen" id="s-ventas">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Ventas de hoy</h1>
+  <div class="sum"><small id="hoyFecha">Hoy</small><b id="hoyTotal">$ 0</b><span id="hoyCuenta">Todavía no anota ventas</span></div>
+  <button class="big b-pink" onclick="nuevaVenta()"><span class="ic">➕</span><span>Anotar una venta<small>Escriba cuánto cobró</small></span></button>
+  <div id="ventasHoy"></div>
+  <h2 class="sec">Últimos 7 días</h2>
+  <div class="semana" id="semana"></div>
+</section>
+
+<!-- ===== SURTIR ===== -->
+<section class="screen" id="s-surtir">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Lo que falta surtir</h1>
+  <p class="sub">Cuando vaya a comprar mercancía, aquí está la lista.</p>
+  <input class="field" id="inSurtir" placeholder="Escriba qué le falta" autocomplete="off" enterkeyhint="done">
+  <div class="hint">🎤<span>También puede tocar el <b>micrófono</b> del teclado y <b>decirlo</b>.</span></div>
+  <button class="btn btn-pink" onclick="agregarSurtir()">➕ Agregar a la lista</button>
+  <div id="surtirList"></div>
+  <a class="btn btn-white" id="surtirWa" target="_blank" style="text-decoration:none;color:inherit;display:none">💬 Mandar la lista por WhatsApp</a>
+</section>
+
+<!-- ===== AVISO DE TEMPORADA ===== -->
+<section class="screen" id="s-aviso">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Oferta de temporada</h1>
+  <p class="sub">Un aviso que sale hasta arriba de su página.</p>
+  <div class="aviso-now" id="avisoNow"></div>
+  <div class="temas" id="temas">
+    <button data-t="navidad"><i>🎄</i>Navidad</button>
+    <button data-t="sanvalentin"><i>💘</i>San Valentín</button>
+    <button data-t="madres"><i>🌷</i>Día de las Madres</button>
+    <button data-t="clases"><i>🎒</i>Regreso a clases</button>
+    <button data-t="otro" style="grid-column:1/-1;min-height:80px"><i>✏️</i>Escribir otro aviso</button>
+  </div>
+  <div id="avisoForm" style="display:none">
+    <label class="lbl" style="font-size:1.1rem;margin-top:20px">Así va a decir (lo puede cambiar):</label>
+    <textarea class="field" id="inAviso" maxlength="140"></textarea>
+    <button class="btn btn-green" onclick="guardarAviso(true)">✅ Poner en mi página</button>
+  </div>
+  <button class="btn btn-red" id="avisoOff" onclick="guardarAviso(false)" style="display:none">Quitar el aviso de mi página</button>
+</section>
+
 <!-- ===== MIS PRODUCTOS ===== -->
 <section class="screen" id="s-list">
   <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
@@ -320,6 +391,9 @@ function go(id) {
   if (id === 's-list') pintarLista();
   if (id === 's-home') pintarHome();
   if (id === 's-cfg') pintarCfg();
+  if (id === 's-ventas') { pintarVentas(); cargarCuaderno().then(pintarVentas).catch(() => {}); }
+  if (id === 's-surtir') { pintarSurtir(); cargarCuaderno().then(pintarSurtir).catch(() => {}); }
+  if (id === 's-aviso') pintarAviso();
   if (id === 's-ped') { pintarPedidos(); cargarPedidos().then(pintarPedidos).catch(() => {}); }
 }
 
@@ -350,7 +424,7 @@ teclado($('#pinkeys'), async (k) => {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       TOKEN = d.token; store.set('rb_token', TOKEN);
-      await cargar(); await cargarPedidos().catch(() => {}); go('s-home');
+      await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]); go('s-home');
     } catch (e) {
       $('#loginErr').textContent = e.message || 'Ese número no es. Intente otra vez.'; $('#loginErr').classList.add('on');
       $('#dots').classList.add('shake'); setTimeout(() => $('#dots').classList.remove('shake'), 400);
@@ -369,6 +443,9 @@ function pintarHome() {
   $('#saludo').textContent = h < 12 ? '¡Buenos días! ☀️' : h < 19 ? '¡Buenas tardes! 🌸' : '¡Buenas noches! 🌙';
   const n = DATA.productos.length;
   $('#cuenta').textContent = n ? `Tiene ${n} producto${n === 1 ? '' : 's'}` : 'Todavía no tiene productos';
+  pintarResumenHome();
+  const av = DATA.config.aviso || {};
+  $('#avisoTxt').textContent = av.activo ? `Prendida: ${AVISOS[av.tema]?.n || 'aviso'}` : 'Navidad, San Valentín…';
   const a = DATA.config.ayudaWhatsapp;
   $('#ayuda').style.display = a ? 'flex' : 'none';
   if (a) $('#ayuda').href = `https://wa.me/${a}?text=${encodeURIComponent('Hola, necesito ayuda con mi página de la tienda 🙏')}`;
@@ -458,11 +535,144 @@ $('#pedList').addEventListener('click', async (e) => {
     nuevosAntes = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
     const msg = { listo: 'Listo. Ahora mándele WhatsApp para avisarle.', entregado: '¡Pedido entregado!', cancelado: 'Pedido cancelado', nuevo: 'Lo regresé a nuevos' }[estado];
     toast(msg); hablar(msg); pintarPedidos();
+    if (estado === 'entregado' || PEDIDOS[i]?.estado === 'nuevo') cargarCuaderno().catch(() => {});
   } catch (x) { toast(x.message); }
   finally { busy(false); }
 });
 setInterval(() => { if (TOKEN && document.visibilityState === 'visible') cargarPedidos().then(() => { if ($('#s-ped').classList.contains('on')) pintarPedidos(); }).catch(() => {}); }, 45000);
 document.addEventListener('visibilitychange', () => { if (TOKEN && document.visibilityState === 'visible') cargarPedidos().catch(() => {}); });
+
+/* ---------- cuaderno: ventas y surtir ---------- */
+let CUAD = { ventas: [], surtir: [], hoy: '' };
+async function cargarCuaderno() { CUAD = await api('cuaderno'); pintarResumenHome(); }
+const diaLocal = (ms = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Monterrey', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+const hoyKey = () => CUAD.hoy && CUAD.hoy === diaLocal() ? CUAD.hoy : diaLocal();
+function pintarResumenHome() {
+  const hoy = CUAD.ventas.filter((v) => v.dia === hoyKey());
+  const t = hoy.reduce((s, v) => s + v.monto, 0);
+  if ($('#ventasTxt')) $('#ventasTxt').textContent = hoy.length ? `Hoy lleva ${fmt(t)}` : 'Anotar lo que vende';
+  const falta = DATA.productos.filter((p) => p.disponible === false).length + CUAD.surtir.length;
+  if ($('#surtirTxt')) $('#surtirTxt').textContent = falta ? `Le faltan ${falta} cosa${falta === 1 ? '' : 's'}` : 'No le falta nada';
+}
+function pintarVentas() {
+  const hk = hoyKey();
+  const hoy = CUAD.ventas.filter((v) => v.dia === hk).sort((a, b) => b.fecha - a.fecha);
+  const t = hoy.reduce((s, v) => s + v.monto, 0);
+  $('#hoyFecha').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#hoyTotal').textContent = fmt(t);
+  $('#hoyCuenta').textContent = hoy.length ? `${hoy.length} venta${hoy.length === 1 ? '' : 's'}` : 'Todavía no anota ventas';
+  $('#ventasHoy').innerHTML = hoy.map((v) => `
+    <div class="row" data-id="${esc(v.id)}">
+      <div class="txt"><b>${fmt(v.monto)}</b><br><span>${new Date(v.fecha).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })}${v.nota ? ' · ' + esc(v.nota) : ''}</span></div>
+      <button class="del" data-del="${esc(v.id)}">Borrar</button>
+    </div>`).join('');
+  const dias = [];
+  for (let i = 0; i < 7; i++) {
+    const ms = Date.now() - i * 864e5, k = diaLocal(ms);
+    const tot = CUAD.ventas.filter((v) => v.dia === k).reduce((s, v) => s + v.monto, 0);
+    const nom = i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : new Date(ms).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric' });
+    dias.push(`<div class="row"><span style="font-size:1.05rem;color:var(--ink);font-weight:700;text-transform:capitalize">${nom}</span><b>${fmt(tot)}</b></div>`);
+  }
+  const semana = CUAD.ventas.filter((v) => v.fecha > Date.now() - 7 * 864e5).reduce((s, v) => s + v.monto, 0);
+  $('#semana').innerHTML = dias.join('') + `<div class="row" style="background:var(--green-l);border-color:#BFE6CD"><span style="font-size:1.05rem;color:var(--green);font-weight:800">Total de la semana</span><b style="color:var(--green)">${fmt(semana)}</b></div>`;
+  pintarResumenHome();
+}
+function nuevaVenta() {
+  abrirPrecio({ titulo: '¿Cuánto cobró?', paso: false, valor: null, volver: 's-ventas', boton: '✅ Anotar venta',
+    ok: async (monto) => {
+      busy(true);
+      try { const r = await api('venta', { monto }); CUAD.ventas.push(r.venta); CUAD.hoy = r.hoy; const m = `Listo, anoté ${fmt(monto)}`; toast(m); hablar(m); go('s-ventas'); }
+      catch (e) { toast(e.message); } finally { busy(false); }
+    } });
+}
+$('#ventasHoy').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = '¿Seguro? Toque otra vez'; setTimeout(() => { if (b.isConnected) { b.classList.remove('seguro'); b.textContent = 'Borrar'; } }, 4000); return; }
+  busy(true);
+  try { await api('ventaBorrar', { id: b.dataset.del }); CUAD.ventas = CUAD.ventas.filter((v) => v.id !== b.dataset.del); toast('Venta borrada'); pintarVentas(); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+});
+
+function pintarSurtir() {
+  const agot = DATA.productos.filter((p) => p.disponible === false);
+  let h = '';
+  if (agot.length) {
+    h += `<h2 class="sec">Se acabaron en su página</h2>` + agot.map((p) => `
+      <div class="row">
+        ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : '<div class="noimg"></div>'}
+        <div class="txt"><b style="font-size:1.1rem">${esc(p.nombre)}</b></div>
+        <button class="ok" data-prod="${esc(p.id)}">✅ Ya lo<br>compré</button>
+      </div>`).join('');
+  }
+  if (CUAD.surtir.length) {
+    h += `<h2 class="sec">Otras cosas</h2>` + CUAD.surtir.map((it) => `
+      <div class="row">
+        <div class="txt"><b style="font-size:1.15rem">${esc(it.texto)}</b></div>
+        <button class="ok" data-item="${esc(it.id)}">✅ Ya lo<br>compré</button>
+      </div>`).join('');
+  }
+  if (!h) h = '<p class="sub" style="text-align:center;margin-top:24px">No le falta nada 🎉</p>';
+  $('#surtirList').innerHTML = h;
+  const lista = [...agot.map((p) => p.nombre), ...CUAD.surtir.map((i) => i.texto)];
+  $('#surtirWa').style.display = lista.length ? 'flex' : 'none';
+  $('#surtirWa').href = `https://wa.me/?text=${encodeURIComponent('🛒 Lo que falta surtir en Regalos Bombón:\n\n' + lista.map((x) => '• ' + x).join('\n'))}`;
+  pintarResumenHome();
+}
+async function agregarSurtir() {
+  const v = $('#inSurtir').value.trim();
+  if (!v) { toast('Escriba qué le falta'); $('#inSurtir').focus(); return; }
+  busy(true);
+  try { const r = await api('surtirAgregar', { texto: v }); CUAD.surtir.push(r.item); $('#inSurtir').value = ''; toast('Agregado a la lista'); pintarSurtir(); }
+  catch (e) { toast(e.message); } finally { busy(false); }
+}
+$('#inSurtir').addEventListener('keydown', (e) => { if (e.key === 'Enter') agregarSurtir(); });
+$('#surtirList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.prod) { await editar(b.dataset.prod, { disponible: true }, 'Listo, ya dice que sí hay en su página'); pintarSurtir(); }
+  if (b.dataset.item) {
+    busy(true);
+    try { await api('surtirQuitar', { id: b.dataset.item }); CUAD.surtir = CUAD.surtir.filter((x) => x.id !== b.dataset.item); toast('Listo, lo quité de la lista'); pintarSurtir(); }
+    catch (x) { toast(x.message); } finally { busy(false); }
+  }
+});
+
+/* ---------- aviso de temporada ---------- */
+const AVISOS = {
+  navidad: { n: '🎄 Navidad', t: '🎄 ¡Ya llegó la Navidad! Te envolvemos todos tus regalos navideños.' },
+  sanvalentin: { n: '💘 San Valentín', t: '💘 Día del Amor y la Amistad: detalles y envolturas para esa persona especial.' },
+  madres: { n: '🌷 Día de las Madres', t: '🌷 Día de las Madres: sorprende a mamá con un regalo bien envuelto.' },
+  clases: { n: '🎒 Regreso a clases', t: '🎒 Regreso a clases: detalles para regalar a maestros y amigos.' },
+  otro: { n: '✏️ Aviso', t: '' },
+};
+let avisoTema = null;
+function pintarAviso() {
+  const a = DATA.config.aviso || {};
+  $('#avisoNow').classList.toggle('on', !!a.activo);
+  $('#avisoNow').textContent = a.activo ? `Ahora dice: “${a.texto}”` : 'Ahorita no tiene ningún aviso en su página.';
+  $('#avisoOff').style.display = a.activo ? 'flex' : 'none';
+  $('#temas').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === avisoTema));
+  $('#avisoForm').style.display = avisoTema ? '' : 'none';
+  if ($('#avisoTxt')) $('#avisoTxt').textContent = a.activo ? `Prendida: ${AVISOS[a.tema]?.n || 'aviso'}` : 'Navidad, San Valentín…';
+}
+$('#temas').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  avisoTema = b.dataset.t;
+  const a = DATA.config.aviso || {};
+  $('#inAviso').value = a.activo && a.tema === avisoTema ? a.texto : AVISOS[avisoTema].t;
+  pintarAviso();
+  $('#avisoForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+async function guardarAviso(activo) {
+  const texto = $('#inAviso').value.trim();
+  if (activo && !texto) { toast('Escriba qué va a decir el aviso'); return; }
+  busy(true);
+  try {
+    const r = await api('aviso', { activo, tema: avisoTema, texto });
+    DATA.config.aviso = r.aviso; avisoTema = null;
+    const m = activo ? 'Listo, ya sale en su página' : 'Listo, quité el aviso';
+    toast(m); hablar(m); pintarAviso();
+  } catch (e) { toast(e.message); } finally { busy(false); }
+}
 
 /* ---------- nuevo producto ---------- */
 let nuevoP = {};
@@ -521,14 +731,14 @@ teclado($('#pricekeys'), (k) => {
   else if (precioTxt.length < 6) precioTxt = (precioTxt + k).replace(/^0+/, '');
   $('#precioDisp').textContent = '$ ' + Number(precioTxt || 0).toLocaleString('es-MX');
 });
-function abrirPrecio({ titulo, paso, valor, ok }) {
+function abrirPrecio({ titulo, paso, valor, ok, volver = 's-list', boton = '✅ Guardar precio' }) {
   precioTxt = valor ? String(Math.round(valor)) : '';
   $('#precioDisp').textContent = '$ ' + Number(precioTxt || 0).toLocaleString('es-MX');
   $('#precioTitulo').textContent = titulo;
   $('#precioStep').style.display = $('#precioBar').style.display = paso ? '' : 'none';
-  $('#s-precio .back').onclick = () => go(paso ? 's-nombre' : 's-list');
+  $('#s-precio .back').onclick = () => go(paso ? 's-nombre' : volver);
   $('#precioNo').style.display = paso ? '' : 'none';
-  $('#precioOk').textContent = paso ? 'Siguiente →' : '✅ Guardar precio';
+  $('#precioOk').textContent = paso ? 'Siguiente →' : boton;
   $('#precioOk').onclick = () => { if (!precioTxt) { toast('Escriba el precio con los números'); return; } ok(Number(precioTxt)); };
   $('#precioNo').onclick = () => ok(null);
   go('s-precio');
@@ -647,7 +857,7 @@ async function guardarCfg() {
 (async () => {
   if (!TOKEN) return go('s-login');
   busy(true, 'Cargando…');
-  try { await cargar(); await cargarPedidos().catch(() => {}); go('s-home'); } catch (e) { go('s-login'); }
+  try { await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]); go('s-home'); } catch (e) { go('s-login'); }
   finally { busy(false); }
 })();
 </script>
