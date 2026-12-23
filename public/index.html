@@ -75,6 +75,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .collage{position:relative;aspect-ratio:1/1.02}
 .collage .c{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--blush)}
 .collage .c img{width:100%;height:100%;object-fit:cover}
+.collage .c img.fade{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.collage .c img.fade.in{opacity:1}
 .collage .c1{inset:0 22% 26% 0}
 .collage .c2{inset:44% 0 0 38%;border:8px solid var(--bg)}
 .collage .c3{width:34%;aspect-ratio:1;right:2%;top:4%;border:8px solid var(--bg);border-radius:50%}
@@ -387,11 +389,35 @@ function paintConfig() {
   else $('#r-tel').style.display = 'none';
 }
 
+// Fotos de la portada: salen al azar de todo el catálogo y van cambiando solas
+let rotaFotos = null;
 function paintCollage() {
-  const fotos = PRODS.filter((p) => p.foto && p.disponible !== false).slice(0, 3);
-  ['.c1', '.c2', '.c3'].forEach((sel, i) => {
-    if (fotos[i]) $(sel).innerHTML = `<img src="${esc(fotos[i].foto)}" alt="" loading="${i ? 'lazy' : 'eager'}">`;
+  const fotos = PRODS.filter((p) => p.foto && p.disponible !== false).map((p) => p.foto);
+  for (let i = fotos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fotos[i], fotos[j]] = [fotos[j], fotos[i]]; }
+  const slots = ['.c1', '.c2', '.c3'].map((sel) => $(sel));
+  const enUso = [];
+  slots.forEach((el, i) => {
+    if (!fotos[i]) return;
+    el.innerHTML = `<img src="${esc(fotos[i])}" alt="" loading="${i ? 'lazy' : 'eager'}">`;
+    enUso[i] = fotos[i];
   });
+  clearInterval(rotaFotos);
+  if (fotos.length <= 3 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let k = 3, turno = 0;
+  rotaFotos = setInterval(() => {
+    if (document.hidden) return;
+    const i = turno++ % 3, el = slots[i];
+    let f = fotos[k++ % fotos.length];
+    if (enUso.includes(f)) f = fotos[k++ % fotos.length];
+    const img = new Image();
+    img.className = 'fade'; img.alt = ''; img.src = f;
+    img.onload = () => {
+      el.appendChild(img);
+      requestAnimationFrame(() => img.classList.add('in'));
+      setTimeout(() => { [...el.querySelectorAll('img')].slice(0, -1).forEach((x) => x.remove()); img.classList.remove('fade', 'in'); }, 1000);
+      enUso[i] = f;
+    };
+  }, 2200);
 }
 
 const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`);
