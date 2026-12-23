@@ -367,6 +367,11 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 </dialog>
 
 <script>
+// Al recargar, la página siempre empieza hasta arriba (el navegador no la deja a media página)
+try { history.scrollRestoration = 'manual'; } catch {}
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+scrollTo(0, 0);
+addEventListener('pageshow', () => scrollTo(0, 0));
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (n) => n == null ? 'Pregunta el precio' : new Intl.NumberFormat('es-MX', {style:'currency',currency:'MXN',maximumFractionDigits: n % 1 ? 2 : 0}).format(n);
