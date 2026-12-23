@@ -537,7 +537,7 @@ $('#pedList').addEventListener('click', async (e) => {
     const i = PEDIDOS.findIndex((x) => x.id === id); PEDIDOS[i] = r.pedido;
     nuevosAntes = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
     const msg = { listo: 'Listo. Ahora mándele WhatsApp para avisarle.', entregado: '¡Pedido entregado!', cancelado: 'Pedido cancelado', nuevo: 'Lo regresé a nuevos' }[estado];
-    toast(msg); hablar(msg); pintarPedidos();
+    toast(msg); pintarPedidos();
     if (estado === 'entregado' || PEDIDOS[i]?.estado === 'nuevo') cargarCuaderno().catch(() => {});
   } catch (x) { toast(x.message); }
   finally { busy(false); }
@@ -584,7 +584,7 @@ function nuevaVenta() {
   abrirPrecio({ titulo: '¿Cuánto cobró?', paso: false, valor: null, volver: 's-ventas', boton: '✅ Anotar venta',
     ok: async (monto) => {
       busy(true);
-      try { const r = await api('venta', { monto }); CUAD.ventas.push(r.venta); CUAD.hoy = r.hoy; const m = `Listo, anoté ${fmt(monto)}`; toast(m); hablar(m); go('s-ventas'); }
+      try { const r = await api('venta', { monto }); CUAD.ventas.push(r.venta); CUAD.hoy = r.hoy; const m = `Listo, anoté ${fmt(monto)}`; toast(m); go('s-ventas'); }
       catch (e) { toast(e.message); } finally { busy(false); }
     } });
 }
@@ -673,7 +673,7 @@ async function guardarAviso(activo) {
     const r = await api('aviso', { activo, tema: avisoTema, texto });
     DATA.config.aviso = r.aviso; avisoTema = null;
     const m = activo ? 'Listo, ya sale en su página' : 'Listo, quité el aviso';
-    toast(m); hablar(m); pintarAviso();
+    toast(m); pintarAviso();
   } catch (e) { toast(e.message); } finally { busy(false); }
 }
 
@@ -764,7 +764,7 @@ async function publicar() {
     const r = await api('agregar', nuevoP);
     DATA.productos.push(r.producto);
     $('#done').classList.add('on');
-    hablar('¡Listo! Ya está en su página.');
+
   } catch (e) { toast(e.message); }
   finally { busy(false); }
 }
@@ -802,7 +802,7 @@ async function editar(id, cambios, msg) {
   try {
     const r = await api('editar', { id, cambios });
     const i = DATA.productos.findIndex((x) => x.id === id); DATA.productos[i] = r.producto;
-    toast(msg); hablar(msg);
+    toast(msg);
   } catch (e) { toast(e.message); }
   finally { busy(false); }
 }
@@ -893,7 +893,7 @@ async function activarAvisos() {
     await api('avisosAlta', { sub: sub.toJSON(), aparato: navigator.userAgent.slice(0, 60) });
     await api('avisosPrueba');
     const m = '¡Listo! Ya le van a llegar los avisos de pedidos';
-    toast(m); hablar(m); revisarAvisos();
+    toast(m); revisarAvisos();
   } catch (e) { toast('No se pudo activar. Intente otra vez.'); }
   finally { busy(false); }
 }
