@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(?<host>.*\\.vercel\\.app)" }],
+      "destination": "https://regalosbombon.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     { "source": "/panel", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/tablero", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }

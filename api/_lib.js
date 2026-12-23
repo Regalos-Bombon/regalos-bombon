@@ -99,7 +99,7 @@ export const diaMty = (ms = Date.now()) =>
 export async function avisarCelulares({ title, body, url = '/panel#pedidos', tag = 'pedido' }) {
   const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
   if (!pub || !priv) return;
-  webpush.setVapidDetails('https://regalosbombon.vercel.app', pub, priv);
+  webpush.setVapidDetails('https://regalosbombon.com', pub, priv);
   const subs = (await db('subs')) || [];
   if (!subs.length) return;
   const payload = JSON.stringify({ title, body, url, tag });
