@@ -126,6 +126,18 @@ section{scroll-margin-top:80px}
 .skel{aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(90deg,var(--blush),#fbf1ea,var(--blush));background-size:200% 100%;animation:sk 1.4s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 
+/* ---------- UGREEN ---------- */
+.ug{display:none;padding:72px 0;background:linear-gradient(180deg,#F1FAF3,#FFFFFF)}
+.ug.on{display:block}
+.ug .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.ug .mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:.8rem;text-transform:uppercase;color:#13873B}
+.ug .mark b{background:#13873B;color:#fff;letter-spacing:.06em;font-size:1rem;padding:6px 12px;border-radius:8px}
+.ug h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1.05;margin:12px 0 10px}
+.ug p{color:var(--muted);max-width:34em}
+.ug .btn-ug{background:#13873B;color:#fff}.ug .btn-ug:hover{background:#0F6E30}
+.card .cat.ugc{color:#13873B}
+.ugbadge{position:absolute;right:12px;top:12px;background:#13873B;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+
 /* ---------- envolturas ---------- */
 .wrapsec{background:var(--dark);color:#fff;position:relative;overflow:hidden}
 .wrapsec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -236,7 +248,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="brand"><img src="/regalo.svg" alt=""><span data-f="nombre">Regalos Bombón</span></a>
-    <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#envolturas">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
+    <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#ugreen" id="navUg" style="display:none">UGREEN</a><a href="#envolturas">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
     <a class="btn btn-wa" data-wa href="#visitanos" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg><span>Escríbenos</span></a>
   </div>
 </header>
@@ -270,6 +282,20 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
       <div class="value"><svg><use href="#i-bag"/></svg><div><b>Aparta en línea</b><span>Arma tu pedido aquí, te confirmamos por WhatsApp y pasas por él.</span></div></div>
     </div>
   </div>
+
+  <section class="ug" id="ugreen">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="mark"><b>UGREEN</b>Distribuidor oficial</span>
+          <h2>Somos distribuidores oficiales de UGREEN</h2>
+          <p>Cargadores, cables y accesorios originales de la marca, aquí mismo en la tienda. Apártalos en línea y pasa por ellos.</p>
+        </div>
+        <button class="btn btn-ug" onclick="verUgreen()">Ver todo UGREEN en el catálogo</button>
+      </div>
+      <div class="grid" id="ugGrid"></div>
+    </div>
+  </section>
 
   <section class="sec" id="catalogo">
     <div class="wrap">
@@ -368,16 +394,31 @@ function paintCollage() {
   });
 }
 
+const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`);
+const tarjeta = (p) => `
+    <button class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}">
+      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : phImg()}${p.disponible === false ? '<span class="badge">Agotado</span>' : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
+      ${esUgreen(p) ? '<span class="cat ugc">UGREEN original</span>' : p.categoria ? `<span class="cat">${esc(p.categoria)}</span>` : ''}
+      <h3>${esc(p.nombre)}</h3>
+      <span class="price">${fmt(p.precio)}</span>
+    </button>`;
+function paintUgreen() {
+  const ug = PRODS.filter(esUgreen);
+  $('#ugreen').classList.toggle('on', ug.length > 0);
+  $('#navUg').style.display = ug.length ? '' : 'none';
+  $('#ugGrid').innerHTML = ug.map(tarjeta).join('');
+}
+function verUgreen() { cat = 'UGREEN'; q = ''; $('#q').value = ''; paintChips(); paintGrid(); $('#catalogo').scrollIntoView({ behavior: 'smooth' }); }
 function paintChips() {
   const usadas = new Set(PRODS.map((p) => p.categoria).filter(Boolean));
-  const cats = ['Todos', ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
+  const cats = ['Todos', ...(PRODS.some(esUgreen) ? ['UGREEN'] : []), ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
   $('#chips').style.display = cats.length > 2 ? '' : 'none';
   $('#chips').innerHTML = cats.map((c) => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
 function paintGrid() {
   const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const list = PRODS.filter((p) => (cat === 'Todos' || p.categoria === cat) && (!q || norm(p.nombre + ' ' + (p.descripcion || '') + ' ' + (p.categoria || '')).includes(norm(q))));
+  const list = PRODS.filter((p) => (cat === 'Todos' || (cat === 'UGREEN' ? esUgreen(p) : p.categoria === cat)) && (!q || norm(p.nombre + ' ' + (p.descripcion || '') + ' ' + (p.categoria || '')).includes(norm(q))));
   if (!PRODS.length) {
     $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Muy pronto, nuestro catálogo</h3><p>Mientras tanto, escríbenos y con gusto te enseñamos lo que tenemos.</p></div>`;
     return;
@@ -386,13 +427,7 @@ function paintGrid() {
     $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No encontramos “${esc(q || cat)}”</h3><p>Pregúntanos por WhatsApp, a lo mejor lo tenemos en tienda.</p></div>`;
     return;
   }
-  $('#grid').innerHTML = list.map((p) => `
-    <button class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}">
-      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : phImg()}${p.disponible === false ? '<span class="badge">Agotado</span>' : ''}</div>
-      ${p.categoria ? `<span class="cat">${esc(p.categoria)}</span>` : ''}
-      <h3>${esc(p.nombre)}</h3>
-      <span class="price">${fmt(p.precio)}</span>
-    </button>`).join('');
+  $('#grid').innerHTML = list.map(tarjeta).join('');
 }
 
 function openProduct(id) {
@@ -508,6 +543,7 @@ async function enviarPedido(e) {
 }
 
 $('#grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
+$('#ugGrid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
 $('#chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cat = c.dataset.c; paintChips(); paintGrid(); });
 $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); paintGrid(); });
 $('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
@@ -520,7 +556,7 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 fetch('/api/catalogo').then((r) => r.json()).then((d) => {
   CFG = d.config || {}; PRODS = d.productos || [];
-  paintConfig(); paintCollage(); paintChips(); paintGrid(); pintarBag();
+  paintConfig(); paintCollage(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
 }).catch(() => { $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
 </script>
 </body>
