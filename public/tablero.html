@@ -261,6 +261,19 @@ $('#startBtn').onclick = async () => {
 };
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && TOKEN) { try { await navigator.wakeLock?.request('screen'); } catch {} actualizar(); } });
 
+/* ---------- se actualiza sola cuando publicamos cambios ---------- */
+let VERSION = null;
+async function revisarVersion() {
+  try {
+    const { v } = await fetch('/api/version', { cache: 'no-store' }).then((r) => r.json());
+    if (VERSION && v && v !== VERSION) location.reload();
+    VERSION = VERSION || v;
+  } catch {}
+}
+revisarVersion();
+setInterval(revisarVersion, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarVersion(); });
+
 TOKEN ? empezar() : pantallaEntrar();
 </script>
 </body>

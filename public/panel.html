@@ -903,6 +903,19 @@ async function probarAviso() {
   catch (e) { toast(e.message); } finally { busy(false); }
 }
 
+/* ---------- se actualiza sola cuando publicamos cambios ---------- */
+let VERSION = null;
+async function revisarVersion() {
+  try {
+    const { v } = await fetch('/api/version', { cache: 'no-store' }).then((r) => r.json());
+    if (VERSION && v && v !== VERSION) location.reload();
+    VERSION = VERSION || v;
+  } catch {}
+}
+revisarVersion();
+setInterval(revisarVersion, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarVersion(); });
+
 /* ---------- arranque ---------- */
 (async () => {
   if (!TOKEN) return go('s-login');
