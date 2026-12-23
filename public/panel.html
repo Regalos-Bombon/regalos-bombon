@@ -148,16 +148,16 @@ input.field:focus{border-color:var(--pink)}
 .sum small{display:block;font-weight:700;opacity:.9;font-size:1rem}
 .sum b{display:block;font-size:2.6rem;line-height:1.1}
 .sum span{font-weight:700;font-size:1rem;opacity:.9}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px}
-.row b{font-size:1.25rem}
-.row span{color:var(--muted);font-size:.95rem}
-.row .del{min-height:54px;min-width:92px;border-radius:14px;border:2px dashed var(--line);font-weight:800;font-size:.9rem;color:var(--muted);padding:4px 8px}
-.row .del.seguro{background:var(--red);border:2px solid var(--red);color:#fff}
-.row .ok{min-height:60px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:.95rem;padding:6px 12px;flex:none}
-.row img,.row .noimg{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--pink-l)}
-.row .txt{flex:1;min-width:0}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+.lin b{font-size:1.25rem}
+.lin span{color:var(--muted);font-size:.95rem}
+.lin .del{min-height:54px;min-width:92px;border-radius:14px;border:2px dashed var(--line);font-weight:800;font-size:.9rem;color:var(--muted);padding:4px 8px}
+.lin .del.seguro{background:var(--red);border:2px solid var(--red);color:#fff}
+.lin .ok{min-height:60px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:.95rem;padding:6px 12px;flex:none}
+.lin img,.lin .noimg{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--pink-l)}
+.lin .txt{flex:1;min-width:0}
 h2.sec{font-size:1.2rem;margin:24px 0 10px}
-.semana .row{padding:10px 16px}
+.semana .lin{padding:10px 16px}
 .aviso-now{border-radius:22px;padding:18px 20px;margin-bottom:18px;font-weight:700;font-size:1.1rem;border:2px solid var(--line);background:#fff}
 .aviso-now.on{background:#FFF3C4;border-color:#F2C94C}
 .temas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -565,7 +565,7 @@ function pintarVentas() {
   $('#hoyTotal').textContent = fmt(t);
   $('#hoyCuenta').textContent = hoy.length ? `${hoy.length} venta${hoy.length === 1 ? '' : 's'}` : 'Todavía no anota ventas';
   $('#ventasHoy').innerHTML = hoy.map((v) => `
-    <div class="row" data-id="${esc(v.id)}">
+    <div class="lin" data-id="${esc(v.id)}">
       <div class="txt"><b>${fmt(v.monto)}</b><br><span>${new Date(v.fecha).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })}${v.nota ? ' · ' + esc(v.nota) : ''}</span></div>
       <button class="del" data-del="${esc(v.id)}">Borrar</button>
     </div>`).join('');
@@ -574,10 +574,10 @@ function pintarVentas() {
     const ms = Date.now() - i * 864e5, k = diaLocal(ms);
     const tot = CUAD.ventas.filter((v) => v.dia === k).reduce((s, v) => s + v.monto, 0);
     const nom = i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : new Date(ms).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric' });
-    dias.push(`<div class="row"><span style="font-size:1.05rem;color:var(--ink);font-weight:700;text-transform:capitalize">${nom}</span><b>${fmt(tot)}</b></div>`);
+    dias.push(`<div class="lin"><span style="font-size:1.05rem;color:var(--ink);font-weight:700;text-transform:capitalize">${nom}</span><b>${fmt(tot)}</b></div>`);
   }
   const semana = CUAD.ventas.filter((v) => v.fecha > Date.now() - 7 * 864e5).reduce((s, v) => s + v.monto, 0);
-  $('#semana').innerHTML = dias.join('') + `<div class="row" style="background:var(--green-l);border-color:#BFE6CD"><span style="font-size:1.05rem;color:var(--green);font-weight:800">Total de la semana</span><b style="color:var(--green)">${fmt(semana)}</b></div>`;
+  $('#semana').innerHTML = dias.join('') + `<div class="lin" style="background:var(--green-l);border-color:#BFE6CD"><span style="font-size:1.05rem;color:var(--green);font-weight:800">Total de la semana</span><b style="color:var(--green)">${fmt(semana)}</b></div>`;
   pintarResumenHome();
 }
 function nuevaVenta() {
@@ -601,7 +601,7 @@ function pintarSurtir() {
   let h = '';
   if (agot.length) {
     h += `<h2 class="sec">Se acabaron en su página</h2>` + agot.map((p) => `
-      <div class="row">
+      <div class="lin">
         ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : '<div class="noimg"></div>'}
         <div class="txt"><b style="font-size:1.1rem">${esc(p.nombre)}</b></div>
         <button class="ok" data-prod="${esc(p.id)}">✅ Ya lo<br>compré</button>
@@ -609,7 +609,7 @@ function pintarSurtir() {
   }
   if (CUAD.surtir.length) {
     h += `<h2 class="sec">Otras cosas</h2>` + CUAD.surtir.map((it) => `
-      <div class="row">
+      <div class="lin">
         <div class="txt"><b style="font-size:1.15rem">${esc(it.texto)}</b></div>
         <button class="ok" data-item="${esc(it.id)}">✅ Ya lo<br>compré</button>
       </div>`).join('');
