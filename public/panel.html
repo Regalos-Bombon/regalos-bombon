@@ -247,12 +247,12 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 
 <!-- ===== NUEVO: 4 TIPO ===== -->
 <section class="screen" id="s-tipo">
-  <button class="back" onclick="go('s-precio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
-  <span class="stepn">Paso 4 de 4</span><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <h1>¿Qué es?</h1>
+  <button class="back" id="tipoBack" onclick="go('s-precio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <div id="tipoSteps"><span class="stepn">Paso 4 de 4</span><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <h1 id="tipoTitulo">¿Qué es?</h1>
   <p class="sub">Toque una opción.</p>
   <div class="tiles" id="tiles"></div>
-  <button class="btn btn-white" style="min-height:62px;font-size:1.05rem" onclick="nuevoP.categoria='';preview()">Saltar este paso</button>
+  <button class="btn btn-white" id="tipoSaltar" style="min-height:62px;font-size:1.05rem" onclick="nuevoP.categoria='';preview()">Saltar este paso</button>
 </section>
 
 <!-- ===== NUEVO: CONFIRMAR ===== -->
@@ -682,7 +682,7 @@ let nuevoP = {};
 function nuevo() {
   nuevoP = { foto: '', nombre: '', precio: null, categoria: '' };
   $('#fotoPick').style.display = ''; $('#fotoOk').style.display = 'none';
-  $('#inNombre').value = ''; nombreCb = null; modoNombre(false);
+  $('#inNombre').value = ''; nombreCb = null; modoNombre(false); tipoCb = null; modoTipo(false);
   go('s-foto');
 }
 function pick(tipo) { (tipo === 'camara' ? $('#inCam') : $('#inGal')).click(); }
@@ -747,11 +747,25 @@ function abrirPrecio({ titulo, paso, valor, ok, volver = 's-list', boton = '✅ 
   go('s-precio');
 }
 
-function pintarTiles() {
-  const cats = DATA.config.categorias || [];
-  $('#tiles').innerHTML = cats.map((c) => `<button data-c="${esc(c)}" class="${c === nuevoP.categoria ? 'on' : ''}">${esc(c)}</button>`).join('');
+// UGREEN siempre aparece como opción, aunque no esté en la lista de tipos
+const tiposTienda = () => { const c = [...(DATA.config.categorias || [])]; if (!c.includes('UGREEN')) c.push('UGREEN'); return c; };
+let tipoCb = null, tipoActual = '';
+function pintarTiles(actual = nuevoP.categoria) {
+  tipoActual = actual || '';
+  $('#tiles').innerHTML = tiposTienda().map((c) => `<button data-c="${esc(c)}" class="${c === tipoActual ? 'on' : ''}"${c === 'UGREEN' ? ' style="color:#13873B"' : ''}>${c === 'UGREEN' ? '💚 ' : ''}${esc(c)}</button>`).join('');
 }
-$('#tiles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; nuevoP.categoria = b.dataset.c; pintarTiles(); setTimeout(preview, 180); });
+function modoTipo(edit, nombre) {
+  $('#tipoSteps').style.display = edit ? 'none' : '';
+  $('#tipoSaltar').style.display = edit ? 'none' : '';
+  $('#tipoTitulo').textContent = edit ? `¿Qué es “${nombre}”?` : '¿Qué es?';
+  $('#tipoBack').onclick = () => go(edit ? 's-list' : 's-precio');
+}
+$('#tiles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  pintarTiles(b.dataset.c);
+  if (tipoCb) { const cb = tipoCb; tipoCb = null; return setTimeout(() => cb(b.dataset.c), 180); }
+  nuevoP.categoria = b.dataset.c; setTimeout(preview, 180);
+});
 
 function preview() {
   const p = nuevoP;
@@ -793,6 +807,7 @@ function pintarLista() {
         <button data-a="precio">💲 Cambiar precio</button>
         <button data-a="foto">📷 Cambiar foto</button>
         <button data-a="nombre">✏️ Cambiar nombre</button>
+        <button data-a="tipo" style="grid-column:1/-1">🏷️ Cambiar tipo${p.categoria ? ` <span style="font-weight:700;color:var(--muted)">(${esc(p.categoria)})</span>` : ''}</button>
         <button class="a-del" data-a="borrar">🗑️ Quitar de la página</button>
       </div>
     </div>`).join('') || '<p class="sub">No encontré ese producto.</p>';
@@ -817,6 +832,11 @@ $('#list').addEventListener('click', async (e) => {
   if (a === 'precio') abrirPrecio({ titulo: 'Nuevo precio de: ' + p.nombre, paso: false, valor: p.precio,
       ok: async (v) => { await editar(id, { precio: v }, 'Listo, ya cambié el precio'); go('s-list'); } });
   if (a === 'foto') { editFotoId = id; pick('camara'); }
+  if (a === 'tipo') {
+    modoTipo(true, p.nombre); pintarTiles(p.categoria);
+    tipoCb = async (c) => { await editar(id, { categoria: c }, c === 'UGREEN' ? 'Listo, ya sale en la sección UGREEN' : `Listo, ahora es: ${c}`); modoTipo(false); go('s-list'); };
+    go('s-tipo');
+  }
   if (a === 'nombre') {
     $('#inNombre').value = p.nombre; modoNombre(true);
     nombreCb = async (v) => { await editar(id, { nombre: v }, 'Listo, ya cambié el nombre'); modoNombre(false); go('s-list'); };

@@ -410,7 +410,7 @@ function paintUgreen() {
 }
 function verUgreen() { cat = 'UGREEN'; q = ''; $('#q').value = ''; paintChips(); paintGrid(); $('#catalogo').scrollIntoView({ behavior: 'smooth' }); }
 function paintChips() {
-  const usadas = new Set(PRODS.map((p) => p.categoria).filter(Boolean));
+  const usadas = new Set(PRODS.map((p) => p.categoria).filter((c) => c && c !== 'UGREEN'));
   const cats = ['Todos', ...(PRODS.some(esUgreen) ? ['UGREEN'] : []), ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
   $('#chips').style.display = cats.length > 2 ? '' : 'none';
   $('#chips').innerHTML = cats.map((c) => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
