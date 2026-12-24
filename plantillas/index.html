@@ -85,6 +85,21 @@ body[data-pag="ofertas"] .of:not(.on) .vacio{display:block}
 
 .mapa{display:block;width:100%;height:380px;border:0;border-radius:24px;margin-top:24px;box-shadow:var(--shadow);background:var(--blush)}
 @media (max-width:700px){.mapa{height:300px}}
+/* cupón, redes y recomendaciones */
+.cuponbar{display:none;background:linear-gradient(90deg,#F2B705,#FFD54A);color:#3D2A00;text-align:center;font-weight:800;font-size:.95rem;padding:9px 14px}
+.cuponbar.on{display:block}
+.cuponbar b{background:#fff;border-radius:8px;padding:2px 8px;margin:0 4px;letter-spacing:.06em}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social a,.social button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--ink)}
+.social a:hover,.social button:hover{border-color:var(--wine);color:var(--wine)}
+.social .gold{background:#FFF4D6;border-color:#F3DFA6;color:#7A5300}
+.pie-redes{display:flex;gap:10px;align-items:center}
+.pie-redes a,.pie-redes button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--ink)}
+.cupon{display:flex;gap:8px;margin-top:4px}
+.cupon input{flex:1;text-transform:uppercase}
+.cupon button{flex:none;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
+.cupon-ok{color:#1F7A45;font-weight:800;font-size:.92rem;margin-top:6px}
+.tot s{color:var(--muted);font-weight:500;margin-right:8px;font-size:.9em}
 /* accesos de la portada */
 .atajos{padding:20px 0 76px}
 .atajos h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;text-align:center;margin:8px 0 26px}
@@ -396,6 +411,8 @@ a.card{color:inherit;text-decoration:none}
   </div></nav>
 </header>
 
+<div class="cuponbar" id="cuponBar"></div>
+
 <main>
   <section class="hero" data-en="inicio">
     <div class="wrap">
@@ -558,6 +575,12 @@ a.card{color:inherit;text-decoration:none}
         <h3>¿Buscas algo en especial?</h3>
         <p style="color:var(--muted)">Mándanos un mensaje con lo que necesitas y te decimos si lo tenemos, cuánto cuesta y te lo apartamos.</p>
         <a class="btn btn-wa" data-wa href="#"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+        <div class="social">
+          <a class="gold" id="lResena" href="https://search.google.com/local/writereview?placeid=ChIJRbmtFqDqYoYRxlrXeR2VV8c" target="_blank" rel="noopener">⭐ Déjanos tu reseña en Google</a>
+          <a id="lFb" href="#" target="_blank" rel="noopener" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg>Facebook</a>
+          <a id="lIg" href="#" target="_blank" rel="noopener" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <button type="button" onclick="recomendar()">📤 Recomiéndanos</button>
+        </div>
       </div>
     </div>
     <div class="wrap"><iframe class="mapa" title="Mapa de Regalos Bombón" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -566,7 +589,7 @@ a.card{color:inherit;text-decoration:none}
 </main>
 
 <footer>
-  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/catalogo">Catálogo</a><a href="/ofertas">Ofertas</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/ugreen">UGREEN</a><a href="/envolturas">Envolturas</a><a href="/visitanos">Visítanos</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span>Regalos · Envolturas · Detalles</span></div>
+  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/catalogo">Catálogo</a><a href="/ofertas">Ofertas</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/ugreen">UGREEN</a><a href="/envolturas">Envolturas</a><a href="/visitanos">Visítanos</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span class="pie-redes"><a id="pFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg></a><a id="pIg" href="#" target="_blank" rel="noopener" aria-label="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><button type="button" onclick="recomendar()" aria-label="Recomendar la página">📤</button></span></div>
 </footer>
 
 <a class="fab" data-wa href="/visitanos" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -636,7 +659,6 @@ function aplicarTema() {
 
 function paintConfig() {
   document.querySelectorAll('[data-f]').forEach((el) => { const v = CFG[el.dataset.f]; if (v) el.textContent = v; });
-  if (CFG.nombre && !window.__ABRIR) document.title = CFG.nombre + ' · Regalos y envolturas' + (CFG.ciudad ? ' en ' + CFG.ciudad : '');
   const general = waLink(`Hola, vi su página y quisiera información.`);
   document.querySelectorAll('[data-wa]').forEach((a) => { if (general) { a.href = general; a.target = '_blank'; a.rel = 'noopener'; } });
   if (!CFG.whatsapp) $('.fab').style.display = 'none';
@@ -647,6 +669,19 @@ function paintConfig() {
   if (CFG.mapa) { $('#mapa').href = CFG.mapa; $('#mapa').style.display = 'inline'; }
   if (CFG.telefono) { $('#tel').textContent = CFG.telefono.replace(/^52/, '').replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3'); $('#tel').href = 'tel:+' + (CFG.telefono.length === 10 ? '52' + CFG.telefono : CFG.telefono); }
   else $('#r-tel').style.display = 'none';
+  for (const [k, ids] of [['facebook', ['#lFb', '#pFb']], ['instagram', ['#lIg', '#pIg']]]) ids.forEach((id) => { const a = $(id); if (CFG[k]) { a.href = CFG[k]; a.style.display = ''; } else a.style.display = 'none'; });
+  if (CFG.resena) $('#lResena').href = CFG.resena;
+  const cu = cuponActivo();
+  $('#cuponBar').classList.toggle('on', !!cu);
+  if (cu) $('#cuponBar').innerHTML = `🎟️ ${cu.porcentaje}% de descuento en tu primer pedido en línea con el cupón <b>${esc(cu.codigo)}</b>`;
+}
+function cuponActivo() { return CFG.cupon && CFG.cupon.activo && CFG.cupon.codigo ? CFG.cupon : null; }
+async function recomendar() {
+  const url = 'https://regalosbombon.com/?de=recomendado';
+  const texto = 'Mira Regalos Bombón: regalos y envolturas en Guadalupe, N.L. Puedes ver el catálogo y apartar en línea 🎁';
+  evento('vista', 'recomendar');
+  if (navigator.share) { try { await navigator.share({ title: 'Regalos Bombón', text: texto, url }); } catch {} return; }
+  window.open(`https://wa.me/?text=${encodeURIComponent(texto + ' ' + url)}`, '_blank');
 }
 
 // Fotos de la portada: salen al azar de todo el catálogo y van cambiando solas
@@ -814,6 +849,12 @@ function cajaMensaje() {
     ? `<div class="cmsj"><span class="e">💌</span><div style="flex:1"><b>Lleva mensaje sorpresa${m.para ? ' para ' + esc(m.para) : ''}</b>Código ${esc(m.codigo)} · <button type="button" onclick="quitarMensaje()">Quitar</button></div></div>`
     : `<div class="cmsj"><span class="e">💌</span><div style="flex:1"><b>¿Le pones un mensaje sorpresa?</b>Graba un video o audio y te damos una etiqueta con QR. <a href="/mensaje?pedido=1">Crearlo</a></div></div>`;
 }
+function aplicarCupon() {
+  const f = $('#cform'), guardar = f ? { n: f.nombre.value, t: f.telefono.value, nota: f.nota.value } : null;
+  mem.set('rb_cupon', $('#cuponIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '') || null);
+  pintarCarrito();
+  if (guardar) { const g = $('#cform'); g.nombre.value = guardar.n; g.telefono.value = guardar.t; g.nota.value = guardar.nota; }
+}
 function quitarMensaje() { mem.set('rb_mensaje', null); pintarCarrito(); }
 function abrirCarrito() { pintarCarrito(); $('#cart').showModal(); }
 function pintarCarrito() {
@@ -831,10 +872,17 @@ function pintarCarrito() {
         <div class="n"><b>${esc(c.p.nombre)}</b><span>${c.p.precio != null ? fmt(c.p.precio) + ' c/u' : 'Pregunta el precio'}</span></div>
         <div class="qty"><button data-d="-1" aria-label="Menos">−</button><span>${c.cant}</span><button data-d="1" aria-label="Más">+</button></div>
       </div>`).join('')}
-    <div class="tot"><span>Total</span><span>${t != null ? fmt(t) : '<small>Te confirmamos el precio</small>'}</span></div>
+    ${(() => {
+      const cu = cuponActivo(), cod = mem.get('rb_cupon') || '';
+      const vale = cu && cod === cu.codigo;
+      const tt = t != null && vale ? Math.round(t * (1 - cu.porcentaje / 100)) : t;
+      return `<div class="tot"><span>Total</span><span>${t != null ? (vale ? `<s>${fmt(t)}</s>` : '') + fmt(tt) : '<small>Te confirmamos el precio</small>'}</span></div>`;
+    })()}
     <form class="cform" id="cform" novalidate>
       <label>Tu nombre<input name="nombre" autocomplete="name" required value="${esc(CLIENTE.nombre || '')}"></label>
       <label>Tu WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required value="${esc(CLIENTE.telefono || '')}"></label>
+      ${cuponActivo() ? `<label>¿Tienes cupón? (opcional)<div class="cupon"><input id="cuponIn" value="${esc(mem.get('rb_cupon') || '')}" placeholder="Ej. ${esc(cuponActivo().codigo)}" autocomplete="off"><button type="button" onclick="aplicarCupon()">Aplicar</button></div>
+        ${mem.get('rb_cupon') === cuponActivo().codigo ? `<p class="cupon-ok">✓ Cupón aplicado: ${cuponActivo().porcentaje}% menos</p>` : mem.get('rb_cupon') ? '<p class="err" style="display:block;margin-top:6px">Ese cupón no es válido</p>' : ''}</label>` : ''}
       ${cajaMensaje()}
       <label>¿Algo más? (opcional)<textarea name="nota" placeholder="Ej. que lo envuelvan en papel rosa, día que pasas por él…"></textarea></label>
       <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -859,13 +907,13 @@ async function enviarPedido(e) {
   btn.disabled = true; btn.textContent = 'Enviando…';
   const its = cartItems();
   try {
-    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, mensaje: miMensaje()?.codigo || null, items: its.map(({ id, cant }) => ({ id, cant })) }) });
+    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, cupon: cuponActivo() ? (mem.get('rb_cupon') || '') : '', mensaje: miMensaje()?.codigo || null, items: its.map(({ id, cant }) => ({ id, cant })) }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
     CLIENTE = { nombre: datos.nombre, telefono: datos.telefono }; mem.set('rb_cliente', CLIENTE);
     const resumen = its.map((c) => `• ${c.cant} × ${c.p.nombre}`).join('\n');
-    const link = waLink(`Hola, soy ${datos.nombre}. Acabo de hacer el pedido #${d.folio} en su página:\n\n${resumen}${d.total != null ? '\n\nTotal: ' + fmt(d.total) : ''}${d.mensaje ? '\n\n💌 Lleva mensaje sorpresa (código ' + d.mensaje + ')' : ''}`);
-    CART = []; guardarCart(); if (d.mensaje) mem.set('rb_mensaje', null);
+    const link = waLink(`Hola, soy ${datos.nombre}. Acabo de hacer el pedido #${d.folio} en su página:\n\n${resumen}${d.total != null ? '\n\nTotal: ' + fmt(d.total) : ''}${d.cupon ? '\n🎟️ Con cupón ' + d.cupon.codigo + ' (-' + d.cupon.porcentaje + '%)' : ''}${d.mensaje ? '\n\n💌 Lleva mensaje sorpresa (código ' + d.mensaje + ')' : ''}`);
+    CART = []; guardarCart(); if (d.mensaje) mem.set('rb_mensaje', null); if (d.cupon) mem.set('rb_cupon', null);
     $('#cartBody').innerHTML = `
       <div class="okbox">
         <div class="tick">✓</div>
@@ -873,6 +921,7 @@ async function enviarPedido(e) {
         <span class="folio">Folio #${d.folio}</span>
         <p class="sub">Te escribimos por WhatsApp para confirmarte y decirte cuándo pasar por él.</p>
         ${link ? `<a class="btn btn-wa" href="${link}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Avisar por WhatsApp</a>` : ''}
+        <button class="btn btn-ghost" onclick="recomendar()">📤 Recomienda la tienda a alguien</button>
         <button class="btn btn-ghost" onclick="cart.close()">Seguir viendo</button>
       </div>`;
   } catch (x) {
@@ -952,6 +1001,8 @@ function evento(t, c = '') {
 function origen() {
   let h = ''; try { h = new URL(document.referrer).hostname; } catch {}
   if (/[?&]qr\b/.test(location.search)) return 'qr';
+  const de = new URLSearchParams(location.search).get('de');
+  if (['facebook', 'instagram', 'whatsapp', 'tarjeta', 'cartel', 'recomendado', 'google', 'tiktok'].includes(de)) return de;
   if (!h || h.endsWith('regalosbombon.com')) return 'directo';
   if (/google\./.test(h)) return 'google';
   if (/facebook|fb\.|messenger/.test(h)) return 'facebook';
@@ -962,6 +1013,8 @@ function origen() {
   if (/bing|yahoo|duckduckgo|ecosia/.test(h)) return 'otros buscadores';
   return 'otras páginas';
 }
+// Si llegan con un link como regalosbombon.com/?cupon=BOMBON se guarda para su pedido
+(() => { const c = new URLSearchParams(location.search).get('cupon'); if (c) { mem.set('rb_cupon', c.toUpperCase().replace(/[^A-Z0-9]/g, '')); if (cart.open) pintarCarrito(); } })();
 (() => {
   const hoy = new Date().toLocaleDateString('en-CA');
   if (mem.get('rb_visita') !== hoy) { mem.set('rb_visita', hoy); evento('visita', origen()); }

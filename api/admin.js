@@ -97,8 +97,20 @@ export async function POST(request) {
         const cambios = {};
         for (const k of ['nombre', 'lema', 'direccion', 'horario', 'mapa', 'ciudad']) if (k in c) cambios[k] = txt(c[k], 300);
         for (const k of ['whatsapp', 'telefono', 'ayudaWhatsapp']) if (k in c) cambios[k] = tel(c[k]);
+        for (const k of ['facebook', 'instagram', 'resena']) if (k in c) {
+          const v = txt(c[k], 300);
+          cambios[k] = /^https:\/\/[^\s]+$/i.test(v) ? v : (k !== 'resena' && /^@?[\w.]{2,40}$/.test(v) ? `https://www.${k}.com/${v.replace('@', '')}` : '');
+        }
         if (Array.isArray(c.categorias)) cambios.categorias = c.categorias.map((x) => txt(x, 40)).filter(Boolean).slice(0, 20);
         await guardarConfig(cambios);
+        return json({ ok: true, config: (await readData()).config });
+      }
+
+      case 'cupon': {
+        const codigo = String(body.codigo || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+        const porcentaje = [5, 10, 15, 20].includes(Number(body.porcentaje)) ? Number(body.porcentaje) : 10;
+        if (body.activo && codigo.length < 3) return json({ error: 'Escriba un código de al menos 3 letras' }, 400);
+        await guardarConfig({ cupon: { activo: !!body.activo, codigo: codigo || 'BOMBON', porcentaje } });
         return json({ ok: true, config: (await readData()).config });
       }
 

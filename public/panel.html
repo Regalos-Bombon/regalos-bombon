@@ -357,6 +357,14 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
     <button data-d="apagada" style="grid-column:1/-1;min-height:84px"><i>⛔</i>Apagados (sin adornos)</button>
   </div>
 
+  <h2 class="sec" style="margin-top:30px">🎟️ Cupón de descuento</h2>
+  <p class="sub">Sale en la página: el cliente escribe el código al hacer su pedido en línea y se le descuenta. Solo una vez por cliente.</p>
+  <label class="lbl">Código del cupón</label><input class="field" id="cuCod" maxlength="15" style="text-transform:uppercase" placeholder="BOMBON">
+  <label class="lbl">¿Cuánto descuento?</label>
+  <div class="temas" id="cuPct"><button data-p="5">5%</button><button data-p="10">10%</button><button data-p="15">15%</button><button data-p="20">20%</button></div>
+  <button class="btn btn-pink" id="cuOn" onclick="guardarCupon(true)">✅ Activar cupón</button>
+  <button class="btn btn-white" id="cuOff" onclick="guardarCupon(false)">⛔ Apagar cupón</button>
+
   <h2 class="sec" style="margin-top:30px">📣 Aviso de hasta arriba</h2>
   <p class="sub" style="margin-bottom:12px">Una franja con un mensaje arriba de su página.</p>
   <div class="aviso-now" id="avisoNow"></div>
@@ -425,6 +433,9 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <label class="lbl">Link de Google Maps</label><input class="field" data-c="mapa">
   <label class="lbl">Horario (use “ / ” para separar líneas)</label><input class="field" data-c="horario">
   <label class="lbl">Tipos de producto (separados por coma)</label><input class="field" data-c="categorias">
+  <label class="lbl">Facebook de la tienda (link)</label><input class="field" data-c="facebook" placeholder="https://www.facebook.com/…">
+  <label class="lbl">Instagram de la tienda (link o @usuario)</label><input class="field" data-c="instagram" placeholder="@regalosbombon">
+  <label class="lbl">Link para dejar reseña en Google</label><input class="field" data-c="resena" placeholder="Ya viene puesto; solo cámbielo si se lo piden">
   <label class="lbl">WhatsApp de quien le ayuda (botón “Pedir ayuda”)</label><input class="field" data-c="ayudaWhatsapp" inputmode="tel">
   <button class="btn btn-white" onclick="probarAviso()" style="min-height:66px;font-size:1.05rem">🔔 Mandar un aviso de prueba</button>
   <button class="btn btn-pink" onclick="guardarCfg()">Guardar</button>
@@ -469,6 +480,7 @@ function go(id) {
   if (id === 's-ventas') { pintarVentas(); cargarCuaderno().then(pintarVentas).catch(() => {}); }
   if (id === 's-msj') cargarMensajes();
   if (id === 's-stats') cargarStats();
+  if (id === 's-aviso') pintarCupon();
   if (id === 's-surtir') { pintarSurtir(); cargarCuaderno().then(pintarSurtir).catch(() => {}); }
   if (id === 's-aviso') pintarAviso();
   if (id === 's-ped') { pintarPedidos(); cargarPedidos().then(pintarPedidos).catch(() => {}); }
@@ -921,10 +933,26 @@ async function editar(id, cambios, msg) {
 const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
 function actualizar(prod) { const i = DATA.productos.findIndex((x) => x.id === prod.id); if (i >= 0) DATA.productos[i] = prod; }
 
+/* ---------- cupón ---------- */
+let CU_PCT = 10;
+function pintarCupon() {
+  const cu = DATA?.config?.cupon || {};
+  $('#cuCod').value = cu.codigo || 'BOMBON'; CU_PCT = cu.porcentaje || 10;
+  document.querySelectorAll('#cuPct button').forEach((b) => b.classList.toggle('on', Number(b.dataset.p) === CU_PCT));
+  $('#cuOn').textContent = cu.activo ? '✅ Cupón activo · Guardar cambios' : '✅ Activar cupón';
+  $('#cuOff').style.display = cu.activo ? '' : 'none';
+}
+$('#cuPct').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; CU_PCT = Number(b.dataset.p); document.querySelectorAll('#cuPct button').forEach((x) => x.classList.toggle('on', x === b)); });
+async function guardarCupon(activo) {
+  busy(true);
+  try { const r = await api('cupon', { activo, codigo: $('#cuCod').value, porcentaje: CU_PCT }); DATA.config = r.config; pintarCupon(); toast(activo ? 'Listo, el cupón ya sale en la página' : 'Listo, cupón apagado'); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+}
+
 /* ---------- estadísticas ---------- */
 let DIAS_STATS = 7;
-const ORIGEN = { directo: '🔗 Entraron directo (link, QR o escribiendo la dirección)', google: '🔎 Google', facebook: '📘 Facebook', instagram: '📸 Instagram', whatsapp: '💬 WhatsApp', tiktok: '🎵 TikTok', ia: '🤖 Inteligencia artificial (ChatGPT y otras)', 'otros buscadores': '🔎 Otros buscadores', 'otras páginas': '🌐 Otras páginas', qr: '🏷️ Código QR del cartel' };
-const PAGS = { inicio: 'Inicio', catalogo: 'Catálogo', ofertas: 'Ofertas', 'que-regalo': '¿Qué regalo?', ugreen: 'UGREEN', envolturas: 'Envolturas', visitanos: 'Visítanos', producto: 'Un producto (link directo)', mensaje: 'Mensaje sorpresa' };
+const ORIGEN = { directo: '🔗 Entraron directo (link, QR o escribiendo la dirección)', google: '🔎 Google', facebook: '📘 Facebook', instagram: '📸 Instagram', whatsapp: '💬 WhatsApp', tiktok: '🎵 TikTok', ia: '🤖 Inteligencia artificial (ChatGPT y otras)', 'otros buscadores': '🔎 Otros buscadores', 'otras páginas': '🌐 Otras páginas', qr: '🏷️ Código QR', cartel: '🏷️ Cartel de la tienda (QR)', tarjeta: '💳 Tarjetitas (QR)', recomendado: '📤 Alguien se las recomendó' };
+const PAGS = { inicio: 'Inicio', catalogo: 'Catálogo', ofertas: 'Ofertas', 'que-regalo': '¿Qué regalo?', ugreen: 'UGREEN', envolturas: 'Envolturas', visitanos: 'Visítanos', producto: 'Un producto (link directo)', mensaje: 'Mensaje sorpresa', recomendar: '📤 Le picaron a Recomendar' };
 $('#periodo').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   DIAS_STATS = Number(b.dataset.d);

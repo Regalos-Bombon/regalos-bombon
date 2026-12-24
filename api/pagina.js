@@ -32,6 +32,7 @@ function negocio(config) {
     name: config.nombre || 'Regalos Bombón',
     description: 'Tienda de regalos y envolturas en Guadalupe, Nuevo León: cajas, bolsas y papel de regalo, moños, tarjetas, regalitos y accesorios UGREEN. Envolvemos tu regalo al momento.',
     slogan: 'Si quieres que tu regalo se vea fregón, envuélvelo en Regalos Bombón',
+    ...([config.facebook, config.instagram].filter(Boolean).length ? { sameAs: [config.facebook, config.instagram].filter(Boolean) } : {}),
     url: SITIO,
     logo: `${SITIO}/icono-512.png`,
     image: `${SITIO}/og.jpg`,
