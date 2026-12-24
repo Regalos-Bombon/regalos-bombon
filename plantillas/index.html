@@ -485,7 +485,7 @@ function aplicarTema() {
 
 function paintConfig() {
   document.querySelectorAll('[data-f]').forEach((el) => { const v = CFG[el.dataset.f]; if (v) el.textContent = v; });
-  if (CFG.nombre) document.title = CFG.nombre + ' · Regalos y envolturas' + (CFG.ciudad ? ' en ' + CFG.ciudad : '');
+  if (CFG.nombre && !window.__ABRIR) document.title = CFG.nombre + ' · Regalos y envolturas' + (CFG.ciudad ? ' en ' + CFG.ciudad : '');
   const general = waLink(`Hola, vi su página y quisiera información.`);
   document.querySelectorAll('[data-wa]').forEach((a) => { if (general) { a.href = general; a.target = '_blank'; a.rel = 'noopener'; } });
   if (!CFG.whatsapp) $('.fab').style.display = 'none';
