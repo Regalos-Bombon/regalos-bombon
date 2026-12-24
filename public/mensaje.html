@@ -148,7 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px
   <section class="card" id="listo">
     <div class="tick">✓</div>
     <h2 id="listoTit">¡Listo! Tu mensaje sorpresa está guardado</h2>
-    <p class="sub" id="listoSub">Imprime esta etiqueta y pégala en tu regalo.</p>
+    <p class="sub" id="listoSub">Imprímela en tu casa y pégala en tu regalo. ¿No tienes impresora? Mándanos tu código y te la imprimimos en la tienda.</p>
     <span class="codigo" id="codigo"></span>
     <canvas id="tag" width="900" height="1300" aria-label="Etiqueta con código QR"></canvas>
     <div class="acciones" id="acciones">
@@ -156,7 +156,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px
       <button class="btn btn-ghost" id="bImprimir">🖨️ Imprimir etiqueta</button>
       <button class="btn btn-ghost" id="bCompartir">🔗 Mandar el link por WhatsApp u otra app</button>
       <a class="btn btn-ghost" id="bVer" target="_blank">👀 Ver cómo se ve</a>
-      <a class="btn btn-wa" id="bTienda" target="_blank" rel="noopener">💬 Mandar mi código a la tienda</a>
+      <a class="btn btn-wa" id="bTienda" target="_blank" rel="noopener">💬 Que me la impriman en la tienda</a>
       <a class="btn btn-wine" id="bPedido" href="/?pedido=1" style="display:none">🎁 Volver a mi pedido</a>
     </div>
     <p class="nota" id="notaTienda">¿Compras tu regalo aquí? Al hacer tu pedido en la página, el mensaje se agrega solo.</p>
@@ -380,7 +380,7 @@ function mostrarListo(m, nuevo) {
     $('.tick').style.display = 'none'; $('#bTienda').style.display = 'none'; $('#notaTienda').style.display = 'none';
   }
   $('#bVer').href = `/m/${m.codigo}?vista=1`;
-  $('#bTienda').href = `https://wa.me/${WA_TIENDA}?text=${encodeURIComponent(`Hola, hice un mensaje sorpresa para mi regalo en su página. Mi código es ${m.codigo}`)}`;
+  $('#bTienda').href = `https://wa.me/${WA_TIENDA}?text=${encodeURIComponent(`Hola, hice un mensaje sorpresa para mi regalo en su página. ¿Me imprimen la etiqueta? Mi código es ${m.codigo}`)}`;
   if (params.get('pedido')) { $('#bPedido').style.display = ''; $('#notaTienda').textContent = 'Tu mensaje ya quedó agregado a tu pedido.'; }
   const dibujar = () => window.qrcode ? dibujarEtiqueta(m) : setTimeout(dibujar, 100);
   dibujar();
