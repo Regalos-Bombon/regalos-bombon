@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFBFD;--paper:#fff;--blush:#FCEBF4;--ink:#1E1A1C;--muted:#6B6067;--wine:#C92F82;--wine-d:#A82169;--line:#F0DDE7;--wa:#1F9D55;
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Mulish',system-ui,sans-serif;--shadow:0 1px 2px rgba(42,28,25,.05),0 10px 30px rgba(42,28,25,.08)}
@@ -28,11 +28,13 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(640px,100% - 28px);margin-inline:auto}
 header{padding:16px 0;border-bottom:1px solid var(--line);background:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:8px;font-family:'Amatic SC',cursive;font-size:1.9rem;line-height:1;color:var(--wine)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Amatic SC',var(--serif);font-weight:700;font-size:1.9rem;letter-spacing:.06em;line-height:1;color:var(--ink);white-space:nowrap}
 .brand img{width:30px}
 header nav a{font-weight:700;font-size:.92rem;color:var(--muted)}
 .hero{padding:34px 0 18px;text-align:center}
-.eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);background:var(--blush);padding:6px 12px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.eyebrow::before,.eyebrow::after{content:"";width:24px;height:1.5px;background:currentColor;opacity:.6}
+h1 em{font-style:italic;color:var(--wine)}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,7vw,3rem);line-height:1.04;margin:14px 0 10px}
 .lead{color:var(--muted);max-width:30em;margin:0 auto}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
@@ -103,8 +105,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px
 <main class="wrap">
   <div id="crear">
     <section class="hero">
-      <span class="eyebrow">💌 Regalo con mensaje sorpresa</span>
-      <h1>Ponle a tu regalo un mensaje que se escanea</h1>
+      <span class="eyebrow">Regalo con mensaje sorpresa</span>
+      <h1>Ponle a tu regalo un mensaje <em>que se escanea</em></h1>
       <p class="lead">Graba un video, un audio o escribe unas palabras. Te damos una etiqueta con código QR para pegarla en el regalo: quien lo reciba la escanea con su celular y ve tu mensaje.</p>
       <div class="how"><div><b>🎥</b>Graba o escribe tu mensaje</div><div><b>🏷️</b>Pega la etiqueta en tu regalo</div><div><b>📱</b>Lo escanean y lo ven</div></div>
     </section>
@@ -343,7 +345,7 @@ $('#form').addEventListener('submit', async (e) => {
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function ajustar(g, texto, max, tam, familia) { let t = tam; do { g.font = `${familia.replace('$', t)}`; t -= 2; } while (g.measureText(texto).width > max && t > 20); }
 async function dibujarEtiqueta(m) {
-  try { await Promise.all([document.fonts.load('700 120px "Amatic SC"'), document.fonts.load('800 40px Mulish'), document.fonts.load('italic 500 60px "Cormorant Garamond"')]); } catch {}
+  try { await Promise.all([document.fonts.load('700 120px "Amatic SC"'), document.fonts.load('800 40px Mulish'), document.fonts.load('italic 500 60px "Cormorant Garamond"'), document.fonts.load('600 90px "Cormorant Garamond"')]); } catch {}
   const cv = $('#tag'), g = cv.getContext('2d'), W = cv.width, H = cv.height, url = `https://regalosbombon.com/m/${m.codigo}`;
   g.clearRect(0, 0, W, H);
   // forma de etiqueta de regalo: esquinas de arriba cortadas y su hoyito
@@ -354,7 +356,7 @@ async function dibujarEtiqueta(m) {
   g.save(); g.clip(); g.fillStyle = '#FCEBF4'; g.fillRect(0, y, W, 330); g.restore();
   g.beginPath(); g.arc(W / 2, y + 75, 30, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#C92F82'; g.stroke();
   g.textAlign = 'center'; g.fillStyle = '#C92F82';
-  ajustar(g, 'Tengo un mensaje', w - 260, 108, '700 $px "Amatic SC", cursive'); g.fillText('Tengo un mensaje', W / 2, 225);
+  ajustar(g, 'Tengo un mensaje', w - 260, 92, '600 $px "Cormorant Garamond", Georgia, serif'); g.fillText('Tengo un mensaje', W / 2, 225);
   g.fillText('sorpresa para ti', W / 2, 320);
   g.fillStyle = '#1E1A1C';
   if (m.para) { ajustar(g, m.para, w - 120, 72, 'italic 500 $px "Cormorant Garamond", Georgia, serif'); g.fillText(m.para, W / 2, 430); }
@@ -367,7 +369,7 @@ async function dibujarEtiqueta(m) {
   const ty = qy + tq + 80;
   g.font = '800 40px Mulish, sans-serif'; g.fillText('Escanéame con tu celular', W / 2, ty);
   g.fillStyle = '#6B6067'; g.font = '600 30px Mulish, sans-serif'; g.fillText(`o entra a regalosbombon.com/m/${m.codigo}`, W / 2, ty + 50);
-  g.fillStyle = '#C92F82'; g.font = '700 66px "Amatic SC", cursive'; g.fillText('Regalos Bombón', W / 2, H - 80);
+  g.fillStyle = '#1E1A1C'; g.font = '700 64px "Amatic SC", Georgia, serif'; if ('letterSpacing' in g) g.letterSpacing = '5px'; g.fillText('REGALOS BOMBÓN', W / 2, H - 80); if ('letterSpacing' in g) g.letterSpacing = '0px';
   $('#tagImg').src = cv.toDataURL('image/png');
 }
 
