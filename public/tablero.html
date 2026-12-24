@@ -189,6 +189,7 @@ function pintar() {
                 <div class="tot">${fmt(p.total)}</div>
                 <div class="items">${p.items.map((i) => `<b>${i.cant}×</b> ${esc(i.nombre)}`).join(' · ')}</div>
                 ${p.nota ? `<div class="nota">📝 ${esc(p.nota)}</div>` : ''}
+                ${p.mensaje ? `<div class="nota" style="color:#A82169">💌 Lleva mensaje sorpresa</div>` : ''}
                 <button data-e="listo">✅ Ya está listo</button>
               </div>`).join('') : `<div class="empty"><div><b>No hay pedidos nuevos 🙂</b>Cuando llegue uno, aquí aparece y suena.</div></div>`}
           </div>

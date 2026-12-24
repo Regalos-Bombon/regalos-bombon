@@ -58,8 +58,10 @@ body[data-tema="navidad"] .top::after{content:"";position:absolute;left:0;right:
 .top .wrap{display:flex;align-items:center;gap:16px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Amatic SC',var(--serif);font-weight:700;font-size:2rem;letter-spacing:.06em;line-height:1}
 .brand img{height:34px;width:auto;flex:none}
-.nav{margin-left:auto;display:flex;gap:28px;font-size:.92rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.nav{margin-left:auto;display:flex;gap:22px;font-size:.84rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .nav a:hover{color:var(--wine)}
+.nav a{white-space:nowrap}.brand{white-space:nowrap}
+@media (max-width:1320px){.nav #navEnv{display:none}}@media (max-width:1040px){.nav{gap:16px}.nav a[href="#visitanos"]{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(31,157,85,.25)}
@@ -142,6 +144,52 @@ section{scroll-margin-top:80px}
 .empty h3{font-family:var(--serif);font-size:1.8rem;color:var(--ink);font-weight:600;margin-bottom:6px}
 .skel{aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(90deg,var(--blush),#fbf1ea,var(--blush));background-size:200% 100%;animation:sk 1.4s infinite}
 @keyframes sk{to{background-position:-200% 0}}
+
+/* ---------- ofertas y producto de la semana ---------- */
+.price.oferta{color:var(--wine)}
+.price.oferta s{color:var(--muted);font-weight:500;font-size:.9em;margin-right:6px}
+.obadge{position:absolute;left:12px;top:12px;background:var(--wine);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
+.of{display:none;padding:72px 0 64px;background:linear-gradient(180deg,var(--blush),var(--bg))}
+.of.on{display:block}
+.of .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.of h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1.05;margin-top:10px}
+.semana{display:none;grid-template-columns:1.05fr 1fr;gap:0;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:40px;cursor:pointer}
+.semana.on{display:grid}
+.semana .im{position:relative;min-height:340px;background:var(--blush)}
+.semana .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.semana .im .ph{position:absolute;inset:0}
+.semana .tx{padding:36px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.semana .star{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#FFF4D6;color:#9A6A00;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.semana h3{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05}
+.semana .price{font-size:1.5rem;font-weight:800}
+.semana p{color:var(--muted)}
+.semana .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media (max-width:760px){.semana.on{grid-template-columns:1fr}.semana .im{min-height:0;aspect-ratio:4/3.4}.semana .tx{padding:24px}}
+.of .sub2{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin-bottom:16px}
+
+/* ---------- mensaje sorpresa ---------- */
+.msj{padding:80px 0;background:linear-gradient(135deg,#C92F82,#8E1A58);color:#fff;position:relative;overflow:hidden}
+.msj::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 2px);background-size:26px 26px}
+.msj .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.msj .eyebrow{color:#FFD3EA}.msj .eyebrow::before{background:#FFD3EA}
+.msj h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4.6vw,3.3rem);line-height:1.03;margin:12px 0 14px}
+.msj p{opacity:.9;font-size:1.08rem;max-width:32em}
+.msj ul{list-style:none;display:grid;gap:10px;margin:20px 0 26px}
+.msj li{display:flex;gap:12px;align-items:center;font-weight:700}
+.msj li b{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.2rem}
+.msj .btn-blanco{background:#fff;color:#A82169}
+.msj .nuevo{display:inline-block;background:#F2B705;color:#3D2A00;font-weight:800;font-size:.72rem;letter-spacing:.12em;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.etq{width:min(300px,80%);margin:0 auto;background:#fff;color:var(--ink);text-align:center;padding:60px 26px 26px;clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);border-radius:0 0 22px 22px;transform:rotate(4deg);box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative}
+.etq::before{content:"";position:absolute;top:22px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:4px solid var(--wine);background:#8E1A58}
+.etq b{display:block;font-family:'Amatic SC',cursive;font-size:2.3rem;line-height:1;color:var(--wine)}
+.etq i{display:block;font-family:var(--serif);font-size:1.5rem;margin:6px 0 12px}
+.etq svg{width:150px;height:150px;display:block;margin:0 auto 10px}
+.etq small{font-weight:800;font-size:.8rem;color:var(--muted)}
+@media (max-width:860px){.msj .wrap{grid-template-columns:1fr;gap:40px}}
+.cmsj{display:flex;gap:12px;align-items:center;background:var(--blush);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+.cmsj b{display:block}
+.cmsj .e{font-size:1.5rem}
+.cmsj a,.cmsj button{color:var(--wine);font-weight:800;text-decoration:underline}
 
 /* ---------- UGREEN ---------- */
 .ug{display:none;padding:72px 0;background:linear-gradient(180deg,#F1FAF3,#FFFFFF)}
@@ -295,7 +343,7 @@ a.card{color:inherit;text-decoration:none}
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="brand"><img src="/regalo.svg" alt=""><span data-f="nombre">Regalos Bombón</span></a>
-    <nav class="nav"><a href="#buscador">¿Qué regalo?</a><a href="#catalogo">Catálogo</a><a href="#ugreen" id="navUg" style="display:none">UGREEN</a><a href="#envolturas">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
+    <nav class="nav"><a href="#ofertas" id="navOf" style="display:none">Ofertas</a><a href="#buscador">¿Qué regalo?</a><a href="#mensaje">Mensaje 💌</a><a href="#catalogo">Catálogo</a><a href="#ugreen" id="navUg" style="display:none">UGREEN</a><a href="#envolturas" id="navEnv">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
     <a class="btn btn-wa" data-wa href="#visitanos" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg><span>Escríbenos</span></a>
   </div>
 </header>
@@ -329,6 +377,19 @@ a.card{color:inherit;text-decoration:none}
       <div class="value"><svg><use href="#i-bag"/></svg><div><b>Aparta en línea</b><span>Arma tu pedido aquí, te confirmamos por WhatsApp y pasas por él.</span></div></div>
     </div>
   </div>
+
+  <section class="of" id="ofertas">
+    <div class="wrap">
+      <div class="semana" id="semana" role="button" tabindex="0"></div>
+      <div id="ofBox" style="display:none">
+        <div class="head reveal">
+          <div><span class="eyebrow">Precios especiales</span><h2>Ofertas</h2></div>
+          <button class="btn btn-wine" onclick="verOfertas()">Ver todas las ofertas</button>
+        </div>
+        <div class="grid" id="ofGrid"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="ug" id="ugreen">
     <div class="wrap">
@@ -375,6 +436,28 @@ a.card{color:inherit;text-decoration:none}
       </div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"><!--GRID--><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><!--/GRID--></div>
+    </div>
+  </section>
+
+  <section class="msj" id="mensaje">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Regalo con mensaje sorpresa <span class="nuevo">NUEVO</span></span>
+        <h2>Que tu regalo hable por ti</h2>
+        <p>Graba un video, un audio o escribe una dedicatoria. Te damos una etiqueta con código QR para tu regalo: quien lo reciba la escanea con su celular y ve tu mensaje.</p>
+        <ul>
+          <li><b>🎥</b>Graba un video o tu voz desde el celular</li>
+          <li><b>🏷️</b>Pega la etiqueta con QR en tu regalo</li>
+          <li><b>📱</b>Lo escanean y ven tu mensaje con todo y sorpresa</li>
+        </ul>
+        <a class="btn btn-blanco" href="/mensaje">💌 Crear mi mensaje sorpresa</a>
+      </div>
+      <div class="etq reveal" aria-hidden="true">
+        <b>Tengo un mensaje sorpresa para ti</b>
+        <i>Mamá</i>
+        <svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#1E1A1C" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM3 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1z"/></svg>
+        <small>Escanéame con tu celular</small>
+      </div>
     </div>
   </section>
 
@@ -530,12 +613,15 @@ function paintCollage() {
 }
 
 const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`);
+const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
+const descuento = (p) => Math.round((1 - p.precio / p.precio_antes) * 100);
+const precioHTML = (p) => enOferta(p) ? `<span class="price oferta"><s>${fmt(p.precio_antes)}</s>${fmt(p.precio)}</span>` : `<span class="price">${fmt(p.precio)}</span>`;
 const tarjeta = (p) => `
     <a class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}" href="/producto/${encodeURIComponent(p.id)}">
-      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : phImg()}${p.disponible === false ? '<span class="badge">Agotado</span>' : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
+      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : phImg()}${p.disponible === false ? '<span class="badge">Agotado</span>' : enOferta(p) ? `<span class="obadge">-${descuento(p)}%</span>` : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
       ${esUgreen(p) ? '<span class="cat ugc">UGREEN original</span>' : p.categoria ? `<span class="cat">${esc(p.categoria)}</span>` : ''}
       <h3>${esc(p.nombre)}</h3>
-      <span class="price">${fmt(p.precio)}</span>
+      ${precioHTML(p)}
     </a>`;
 function paintUgreen() {
   const ug = PRODS.filter(esUgreen);
@@ -543,17 +629,44 @@ function paintUgreen() {
   $('#navUg').style.display = ug.length ? '' : 'none';
   $('#ugGrid').innerHTML = ug.map(tarjeta).join('');
 }
+function paintOfertas() {
+  const disp = PRODS.filter((p) => p.disponible !== false);
+  const sem = disp.find((p) => p.destacado);
+  const ofs = disp.filter(enOferta).sort((a, b) => descuento(b) - descuento(a));
+  const el = $('#semana');
+  el.classList.toggle('on', !!sem);
+  if (sem) {
+    el.dataset.id = sem.id;
+    el.innerHTML = `
+      <div class="im">${sem.foto ? `<img src="${esc(sem.foto)}" alt="${esc(sem.nombre)}">` : phImg()}${enOferta(sem) ? `<span class="obadge" style="font-size:.95rem;padding:8px 14px">-${descuento(sem)}%</span>` : ''}</div>
+      <div class="tx">
+        <span class="star">⭐ Producto de la semana</span>
+        <h3>${esc(sem.nombre)}</h3>
+        ${precioHTML(sem)}
+        ${sem.descripcion ? `<p>${esc(sem.descripcion)}</p>` : ''}
+        <div class="btns"><button class="btn btn-wine" data-add>Agregar a mi pedido</button><a class="btn btn-ghost" href="/producto/${encodeURIComponent(sem.id)}" data-ver>Ver detalles</a></div>
+      </div>`;
+  }
+  const lista = ofs.filter((p) => p !== sem);
+  $('#ofBox').style.display = lista.length ? '' : 'none';
+  $('#ofGrid').innerHTML = lista.slice(0, 8).map(tarjeta).join('');
+  const hay = !!sem || lista.length > 0;
+  $('#ofertas').classList.toggle('on', hay);
+  $('#navOf').style.display = ofs.length ? '' : 'none';
+  $('#navOf').textContent = ofs.length ? 'Ofertas' : '';
+}
+function verOfertas() { cat = 'Ofertas'; q = ''; $('#q').value = ''; paintChips(); paintGrid(); $('#catalogo').scrollIntoView({ behavior: 'smooth' }); }
 function verUgreen() { cat = 'UGREEN'; q = ''; $('#q').value = ''; paintChips(); paintGrid(); $('#catalogo').scrollIntoView({ behavior: 'smooth' }); }
 function paintChips() {
   const usadas = new Set(PRODS.map((p) => p.categoria).filter((c) => c && c !== 'UGREEN'));
-  const cats = ['Todos', ...(PRODS.some(esUgreen) ? ['UGREEN'] : []), ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
+  const cats = ['Todos', ...(PRODS.some((p) => enOferta(p) && p.disponible !== false) ? ['Ofertas'] : []), ...(PRODS.some(esUgreen) ? ['UGREEN'] : []), ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
   $('#chips').style.display = cats.length > 2 ? '' : 'none';
   $('#chips').innerHTML = cats.map((c) => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
 function paintGrid() {
   const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const list = PRODS.filter((p) => (cat === 'Todos' || (cat === 'UGREEN' ? esUgreen(p) : p.categoria === cat)) && (!q || norm(p.nombre + ' ' + (p.descripcion || '') + ' ' + (p.categoria || '')).includes(norm(q))));
+  const list = PRODS.filter((p) => (cat === 'Todos' || (cat === 'UGREEN' ? esUgreen(p) : cat === 'Ofertas' ? enOferta(p) : p.categoria === cat)) && (!q || norm(p.nombre + ' ' + (p.descripcion || '') + ' ' + (p.categoria || '')).includes(norm(q))));
   if (!PRODS.length) {
     $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Muy pronto, nuestro catálogo</h3><p>Mientras tanto, escríbenos y con gusto te enseñamos lo que tenemos.</p></div>`;
     return;
@@ -573,7 +686,7 @@ function openProduct(id) {
     <div class="body">
       ${p.categoria ? `<span class="eyebrow">${esc(p.categoria)}</span>` : ''}
       <h3>${esc(p.nombre)}</h3>
-      <span class="price">${fmt(p.precio)}</span>
+      ${precioHTML(p)}${enOferta(p) ? ` <span class="obadge" style="position:static;display:inline-block;margin-left:6px">-${descuento(p)}%</span>` : ''}
       ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
       ${p.disponible === false ? '<p style="color:var(--wine);font-weight:700">Por ahora está agotado. Pregúntanos cuándo vuelve a llegar.</p>' : ''}
       ${p.disponible === false
@@ -620,6 +733,18 @@ function pintarBag() {
   $('#bagTxt').textContent = `Mi pedido · ${n} ${n === 1 ? 'pieza' : 'piezas'}`;
   $('#bagTot').textContent = t != null ? fmt(t) : 'Ver';
 }
+// Mensaje sorpresa que el cliente hizo en /mensaje (se guarda en su celular por 3 días)
+function miMensaje() {
+  const m = mem.get('rb_mensaje');
+  return m && m.codigo && Date.now() - (m.fecha || 0) < 3 * 86400000 ? m : null;
+}
+function cajaMensaje() {
+  const m = miMensaje();
+  return m
+    ? `<div class="cmsj"><span class="e">💌</span><div style="flex:1"><b>Lleva mensaje sorpresa${m.para ? ' para ' + esc(m.para) : ''}</b>Código ${esc(m.codigo)} · <button type="button" onclick="quitarMensaje()">Quitar</button></div></div>`
+    : `<div class="cmsj"><span class="e">💌</span><div style="flex:1"><b>¿Le pones un mensaje sorpresa?</b>Graba un video o audio y te damos una etiqueta con QR. <a href="/mensaje?pedido=1">Crearlo</a></div></div>`;
+}
+function quitarMensaje() { mem.set('rb_mensaje', null); pintarCarrito(); }
 function abrirCarrito() { pintarCarrito(); $('#cart').showModal(); }
 function pintarCarrito() {
   const its = cartItems(); const t = cartTotal(its);
@@ -640,6 +765,7 @@ function pintarCarrito() {
     <form class="cform" id="cform" novalidate>
       <label>Tu nombre<input name="nombre" autocomplete="name" required value="${esc(CLIENTE.nombre || '')}"></label>
       <label>Tu WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required value="${esc(CLIENTE.telefono || '')}"></label>
+      ${cajaMensaje()}
       <label>¿Algo más? (opcional)<textarea name="nota" placeholder="Ej. que lo envuelvan en papel rosa, día que pasas por él…"></textarea></label>
       <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="err" id="cerr"></p>
@@ -663,13 +789,13 @@ async function enviarPedido(e) {
   btn.disabled = true; btn.textContent = 'Enviando…';
   const its = cartItems();
   try {
-    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, items: its.map(({ id, cant }) => ({ id, cant })) }) });
+    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, mensaje: miMensaje()?.codigo || null, items: its.map(({ id, cant }) => ({ id, cant })) }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
     CLIENTE = { nombre: datos.nombre, telefono: datos.telefono }; mem.set('rb_cliente', CLIENTE);
     const resumen = its.map((c) => `• ${c.cant} × ${c.p.nombre}`).join('\n');
-    const link = waLink(`Hola, soy ${datos.nombre}. Acabo de hacer el pedido #${d.folio} en su página:\n\n${resumen}${d.total != null ? '\n\nTotal: ' + fmt(d.total) : ''}`);
-    CART = []; guardarCart();
+    const link = waLink(`Hola, soy ${datos.nombre}. Acabo de hacer el pedido #${d.folio} en su página:\n\n${resumen}${d.total != null ? '\n\nTotal: ' + fmt(d.total) : ''}${d.mensaje ? '\n\n💌 Lleva mensaje sorpresa (código ' + d.mensaje + ')' : ''}`);
+    CART = []; guardarCart(); if (d.mensaje) mem.set('rb_mensaje', null);
     $('#cartBody').innerHTML = `
       <div class="okbox">
         <div class="tick">✓</div>
@@ -686,6 +812,13 @@ async function enviarPedido(e) {
 }
 
 $('#grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
+$('#ofGrid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
+$('#semana').addEventListener('click', (e) => {
+  const id = $('#semana').dataset.id; if (!id) return;
+  e.preventDefault();
+  if (e.target.closest('[data-add]')) { agregar(id, 1); abrirCarrito(); return; }
+  openProduct(id);
+});
 $('#ugGrid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
 $('#chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cat = c.dataset.c; paintChips(); paintGrid(); });
 $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); paintGrid(); });
@@ -753,12 +886,13 @@ $('#res').addEventListener('click', (e) => { const c = e.target.closest('.card')
 
 function pintarTodo(d) {
   CFG = d.config || {}; PRODS = d.productos || [];
-  paintConfig(); paintCollage(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
+  paintConfig(); paintCollage(); paintOfertas(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
   if (typeof pintarBuscador === 'function') pintarBuscador();
 }
 // La página ya llega con el catálogo (así la leen Google y las IAs); luego se refresca por si algo cambió
 if (window.__INICIAL) pintarTodo(window.__INICIAL);
 if (window.__ABRIR) setTimeout(() => openProduct(window.__ABRIR), 50);
+if (/[?&]pedido=1/.test(location.search)) { history.replaceState(null, '', '/'); setTimeout(abrirCarrito, 80); }
 fetch('/api/catalogo', { cache: 'no-store' }).then((r) => r.json()).then(pintarTodo)
   .catch(() => { if (!window.__INICIAL) $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
 </script>

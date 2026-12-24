@@ -2,6 +2,7 @@ import {
   readData, guardarConfig, productoAgregar, productoEditar, productoBorrar,
   listaPedidos, pedidoEstado, readCuaderno, ventaAgregar, ventaBorrar, surtirAgregar, surtirQuitar,
   suscribir, avisarCelulares, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId,
+  listaMensajes, mensajeBorrar,
 } from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -54,10 +55,28 @@ export async function POST(request) {
         if ('categoria' in c) cambios.categoria = txt(c.categoria, 40);
         if ('descripcion' in c) cambios.descripcion = txt(c.descripcion, 300);
         if ('disponible' in c) cambios.disponible = !!c.disponible;
+        if ('destacado' in c) cambios.destacado = !!c.destacado;
         if (c.foto) cambios.foto = await savePhoto(c.foto);
         const p = await productoEditar(body.id, cambios);
         if (!p) return json({ error: 'No encontré ese producto' }, 404);
         return json({ ok: true, producto: p });
+      }
+
+      // ---------- ofertas ----------
+      case 'oferta': {
+        const p = (await readData()).productos.find((x) => x.id === body.id);
+        if (!p) return json({ error: 'No encontré ese producto' }, 404);
+        const antes = p.precio_antes ?? p.precio;
+        const nuevo = precio(body.precio);
+        if (antes == null) return json({ error: 'Primero póngale precio a este producto' }, 400);
+        if (!nuevo || nuevo >= antes) return json({ error: `El precio de oferta tiene que ser menos de $${antes}` }, 400);
+        return json({ ok: true, producto: await productoEditar(p.id, { precio: nuevo, precio_antes: antes }) });
+      }
+      case 'quitarOferta': {
+        const p = (await readData()).productos.find((x) => x.id === body.id);
+        if (!p) return json({ error: 'No encontré ese producto' }, 404);
+        const cambios = p.precio_antes != null ? { precio: p.precio_antes, precio_antes: null } : { precio_antes: null };
+        return json({ ok: true, producto: await productoEditar(p.id, cambios) });
       }
 
       case 'borrar': {
@@ -101,6 +120,15 @@ export async function POST(request) {
         const p = await pedidoEstado(body.id, body.estado);
         if (!p) return json({ error: 'No encontré ese pedido' }, 404);
         return json({ ok: true, pedido: p });
+      }
+
+      // ---------- mensajes sorpresa ----------
+      case 'mensajes':
+        return json({ mensajes: await listaMensajes() });
+      case 'mensajeBorrar': {
+        const m = await mensajeBorrar(String(body.codigo || ''));
+        if (!m) return json({ error: 'No encontré ese mensaje' }, 404);
+        return json({ ok: true });
       }
 
       // ---------- ventas y surtir ----------

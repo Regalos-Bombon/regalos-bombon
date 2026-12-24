@@ -1,4 +1,4 @@
-import { get, put } from '@vercel/blob';
+import { get, put, del } from '@vercel/blob';
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import webpush from 'web-push';
 
@@ -35,7 +35,7 @@ export async function db(accion, datos = {}) {
 }
 
 const num = (v) => (v == null ? null : Number(v));
-const limpiaProducto = (p) => p && ({ ...p, precio: num(p.precio) });
+const limpiaProducto = (p) => p && ({ ...p, precio: num(p.precio), precio_antes: num(p.precio_antes) });
 const limpiaPedido = (p) => p && ({ ...p, total: num(p.total), items: (p.items || []).map((i) => ({ ...i, precio: num(i.precio) })) });
 
 // Lee config + productos; la primera vez trae lo que había guardado en archivos.
@@ -51,6 +51,26 @@ export const guardarConfig = (cambios) => db('guardar_config', cambios);
 export const productoAgregar = async (p) => limpiaProducto(await db('producto_agregar', p));
 export const productoEditar = async (id, cambios) => limpiaProducto(await db('producto_editar', { id, ...cambios }));
 export const productoBorrar = (id) => db('producto_borrar', { id });
+
+// ---- Mensajes sorpresa ----
+export const CODIGO = /^[A-HJKMNP-Z2-9]{7}$/;
+export const mensajeCrear = (m) => db('mensaje_crear', m);
+export const mensajeVer = (codigo, contar) => db('mensaje_ver', { codigo, contar: !!contar });
+export const listaMensajes = async () => (await db('mensajes')) || [];
+export async function mensajeBorrar(codigo) {
+  const m = await db('mensaje_borrar', { codigo });
+  const urls = (m?.media || []).map((x) => x.url).filter(Boolean);
+  if (urls.length) await del(urls).catch((e) => console.error('borrar media', e));
+  return m;
+}
+
+// Límite por conexión en 24 horas (para que nadie llene la tienda de basura)
+export const ipDe = (request) => (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || request.headers.get('x-real-ip') || 'sin-ip';
+export async function limite(request, tipo, max) {
+  const ip = createHmac('sha256', process.env.SESSION_SECRET || 'dev-secret').update(ipDe(request)).digest('hex').slice(0, 24);
+  const r = await db('limite', { ip, tipo, max });
+  return !!r?.ok;
+}
 
 export const pedidoCrear = async (p) => limpiaPedido(await db('pedido_crear', p));
 export const listaPedidos = async () => ((await db('pedidos')) || []).map(limpiaPedido);

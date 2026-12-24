@@ -9,14 +9,15 @@ create table bombon.config (id int primary key default 1 check (id = 1), data js
 
 create table bombon.productos (
   id text primary key, nombre text not null, precio numeric, categoria text default '', descripcion text default '',
-  foto text default '', disponible boolean not null default true, creado bigint not null, editado bigint
+  foto text default '', disponible boolean not null default true, creado bigint not null, editado bigint,
+  precio_antes numeric, destacado boolean not null default false
 );
 
 create sequence bombon.folio_seq;
 create table bombon.pedidos (
   id text primary key, folio int not null unique, nombre text not null, telefono text not null, nota text default '',
   items jsonb not null, total numeric, estado text not null default 'nuevo' check (estado in ('nuevo','listo','entregado','cancelado')),
-  creado bigint not null, cambio bigint
+  creado bigint not null, cambio bigint, mensaje text
 );
 create index on bombon.pedidos (creado desc);
 
@@ -28,7 +29,18 @@ create table bombon.surtir (id text primary key, texto text not null, fecha bigi
 
 create table bombon.suscripciones (id text primary key, endpoint text not null unique, p256dh text not null, auth text not null, aparato text default '', fecha bigint not null);
 
+-- Mensajes sorpresa (QR en el regalo) y límites para que nadie abuse
+create table bombon.mensajes (
+  codigo text primary key, de text default '', para text default '', texto text default '',
+  media jsonb not null default '[]', creado bigint not null, vistas int not null default 0, visto bigint
+);
+create index on bombon.mensajes (creado desc);
+create table bombon.limites (ip text not null, tipo text not null, fecha bigint not null);
+create index on bombon.limites (ip, tipo, fecha);
+
 alter table bombon.llave enable row level security;
+alter table bombon.mensajes enable row level security;
+alter table bombon.limites enable row level security;
 alter table bombon.config enable row level security;
 alter table bombon.productos enable row level security;
 alter table bombon.pedidos enable row level security;
@@ -75,6 +87,10 @@ begin
     return r;
 
   when 'producto_editar' then
+    -- Solo hay un "Producto de la semana" a la vez
+    if coalesce((d->>'destacado')::boolean, false) then
+      update bombon.productos set destacado = false where destacado and id <> d->>'id';
+    end if;
     update bombon.productos p set
       nombre = case when d ? 'nombre' then d->>'nombre' else p.nombre end,
       precio = case when d ? 'precio' then (d->>'precio')::numeric else p.precio end,
@@ -82,6 +98,8 @@ begin
       descripcion = case when d ? 'descripcion' then d->>'descripcion' else p.descripcion end,
       disponible = case when d ? 'disponible' then (d->>'disponible')::boolean else p.disponible end,
       foto = case when d ? 'foto' then d->>'foto' else p.foto end,
+      precio_antes = case when d ? 'precio_antes' then (d->>'precio_antes')::numeric else p.precio_antes end,
+      destacado = case when d ? 'destacado' then (d->>'destacado')::boolean else p.destacado end,
       editado = ahora
     where p.id = d->>'id'
     returning to_jsonb(p.*) into r;
@@ -92,8 +110,9 @@ begin
     return jsonb_build_object('ok', found);
 
   when 'pedido_crear' then
-    insert into bombon.pedidos (id, folio, nombre, telefono, nota, items, total, estado, creado)
-    values (d->>'id', nextval('bombon.folio_seq'), d->>'nombre', d->>'telefono', coalesce(d->>'nota',''), d->'items', (d->>'total')::numeric, 'nuevo', ahora)
+    insert into bombon.pedidos (id, folio, nombre, telefono, nota, items, total, estado, creado, mensaje)
+    values (d->>'id', nextval('bombon.folio_seq'), d->>'nombre', d->>'telefono', coalesce(d->>'nota',''), d->'items', (d->>'total')::numeric, 'nuevo', ahora,
+            (select m.codigo from bombon.mensajes m where m.codigo = d->>'mensaje'))
     returning to_jsonb(pedidos.*) into r;
     return r;
 
@@ -150,6 +169,38 @@ begin
   when 'subs_borrar' then
     delete from bombon.suscripciones where id in (select jsonb_array_elements_text(d->'ids'));
     return jsonb_build_object('ok', true);
+
+  when 'limite' then
+    -- Cuenta cuántas veces hizo algo la misma conexión en las últimas 24 horas
+    delete from bombon.limites where fecha < ahora - 2::bigint * 86400000;
+    if (select count(*) from bombon.limites where ip = d->>'ip' and tipo = d->>'tipo' and fecha > ahora - 86400000) >= (d->>'max')::int then
+      return jsonb_build_object('ok', false);
+    end if;
+    insert into bombon.limites (ip, tipo, fecha) values (d->>'ip', d->>'tipo', ahora);
+    return jsonb_build_object('ok', true);
+
+  when 'mensaje_crear' then
+    insert into bombon.mensajes (codigo, de, para, texto, media, creado)
+    values (d->>'codigo', coalesce(d->>'de',''), coalesce(d->>'para',''), coalesce(d->>'texto',''), coalesce(d->'media','[]'), ahora)
+    on conflict do nothing
+    returning to_jsonb(mensajes.*) into r;
+    return r;
+
+  when 'mensaje_ver' then
+    if coalesce((d->>'contar')::boolean, false) then
+      update bombon.mensajes set vistas = vistas + 1, visto = ahora where codigo = d->>'codigo' returning to_jsonb(mensajes.*) into r;
+    else
+      select to_jsonb(m) into r from bombon.mensajes m where codigo = d->>'codigo';
+    end if;
+    return r;
+
+  when 'mensajes' then
+    return coalesce((select jsonb_agg(to_jsonb(m) order by m.creado desc) from (select * from bombon.mensajes order by creado desc limit 100) m), '[]');
+
+  when 'mensaje_borrar' then
+    delete from bombon.mensajes where codigo = d->>'codigo' returning to_jsonb(mensajes.*) into r;
+    update bombon.pedidos set mensaje = null where mensaje = d->>'codigo';
+    return r;
 
   when 'importar' then
     -- Solo la primera vez: trae lo que ya estaba guardado en archivos

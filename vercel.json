@@ -25,6 +25,15 @@
       ]
     },
     {
+      "source": "/m/:codigo",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/tablero",
       "headers": [
         {
@@ -50,6 +59,10 @@
     {
       "source": "/llms.txt",
       "destination": "/api/llms"
+    },
+    {
+      "source": "/m/:codigo",
+      "destination": "/m.html"
     }
   ],
   "functions": {

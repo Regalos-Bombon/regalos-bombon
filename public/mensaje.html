@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regalo con mensaje sorpresa · Regalos Bombón</title>
+<meta name="description" content="Graba un video, un audio o escribe una dedicatoria y pégale a tu regalo una etiqueta con código QR. Quien lo reciba la escanea y ve tu mensaje. Gratis en Regalos Bombón.">
+<link rel="canonical" href="https://regalosbombon.com/mensaje">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regalo con mensaje sorpresa · Regalos Bombón">
+<meta property="og:description" content="Graba un video o un audio para tu regalo y pégale una etiqueta con QR. Quien lo reciba lo escanea y ve tu mensaje.">
+<meta property="og:image" content="https://regalosbombon.com/og.jpg">
+<meta property="og:url" content="https://regalosbombon.com/mensaje">
+<meta name="theme-color" content="#C92F82">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBFD;--paper:#fff;--blush:#FCEBF4;--ink:#1E1A1C;--muted:#6B6067;--wine:#C92F82;--wine-d:#A82169;--line:#F0DDE7;--wa:#1F9D55;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Mulish',system-ui,sans-serif;--shadow:0 1px 2px rgba(42,28,25,.05),0 10px 30px rgba(42,28,25,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(640px,100% - 28px);margin-inline:auto}
+header{padding:16px 0;border-bottom:1px solid var(--line);background:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Amatic SC',cursive;font-size:1.9rem;line-height:1;color:var(--wine)}
+.brand img{width:30px}
+header nav a{font-weight:700;font-size:.92rem;color:var(--muted)}
+.hero{padding:34px 0 18px;text-align:center}
+.eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);background:var(--blush);padding:6px 12px;border-radius:999px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,7vw,3rem);line-height:1.04;margin:14px 0 10px}
+.lead{color:var(--muted);max-width:30em;margin:0 auto}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px;font-size:.84rem;font-weight:700;line-height:1.3}
+.how b{display:block;font-size:1.6rem;margin-bottom:4px}
+.card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);padding:24px;margin:18px 0}
+.card h2{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+label.f{display:block;font-weight:700;font-size:.95rem;margin-bottom:14px}
+label.f input,label.f textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;outline:none;font-weight:500;font-size:1rem}
+label.f textarea{min-height:120px;resize:vertical}
+label.f input:focus,label.f textarea:focus{border-color:var(--wine)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.two{grid-template-columns:1fr;gap:0}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center;font-weight:800;font-size:.95rem;background:#fff;transition:all .15s}
+.tile b{display:block;font-size:1.8rem;line-height:1.2}
+.tile.on{border-color:var(--wine);background:var(--blush);color:var(--wine-d)}
+.tile.ok::after{content:"✓ Listo";display:block;font-size:.75rem;color:var(--wa);margin-top:2px}
+.panel{display:none;margin-top:14px;border:1.5px dashed var(--line);border-radius:18px;padding:16px;text-align:center}
+.panel.on{display:block}
+.panel p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-wine{background:var(--wine);color:#fff}.btn-wine:hover{background:var(--wine-d)}
+.btn-ghost{border:1.5px solid var(--line);background:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rec{position:relative;border-radius:16px;overflow:hidden;background:#111;margin-bottom:12px}
+.rec video{width:100%;max-height:420px;display:block;object-fit:cover}
+.rec .t{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:.85rem;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:#FF3B30;animation:lat 1s infinite}
+@keyframes lat{50%{opacity:.3}}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:2.6rem;margin:4px auto 10px;animation:pulso 1.2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(201,47,130,.35)}100%{box-shadow:0 0 0 22px rgba(201,47,130,0)}}
+.timer{font-weight:800;font-size:1.3rem;margin-bottom:10px}
+.prev video,.prev img{width:100%;max-height:420px;object-fit:contain;border-radius:14px;background:#111;margin-bottom:10px}
+.prev img{background:var(--blush)}
+.prev audio{width:100%;margin-bottom:10px}
+.quitar{color:var(--muted);font-weight:700;font-size:.9rem;text-decoration:underline}
+.err{display:none;background:#FCE8E6;color:#B3261E;font-weight:700;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.prog{display:none;margin-top:12px}
+.prog .bar{height:10px;border-radius:999px;background:var(--blush);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--wine);transition:width .2s}
+.prog span{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-top:6px;text-align:center}
+.nota{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+#listo{display:none;text-align:center}
+#listo .tick{width:64px;height:64px;border-radius:50%;background:#E3F5EA;color:var(--wa);display:grid;place-items:center;font-size:2rem;font-weight:800;margin:0 auto 10px}
+.codigo{display:inline-block;font-weight:800;letter-spacing:.2em;font-size:1.2rem;background:var(--blush);color:var(--wine-d);padding:6px 14px;border-radius:12px;margin:6px 0 4px}
+#tag{width:min(300px,80%);height:auto;margin:16px auto;display:block;filter:drop-shadow(0 10px 22px rgba(42,28,25,.18))}
+.acciones{display:grid;gap:10px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px}
+#imprimir{display:none}
+@media print{
+  body>*:not(#imprimir){display:none!important}
+  #imprimir{display:block!important;text-align:center;padding-top:1cm}
+  #imprimir img{width:6.5cm;height:auto}
+  #imprimir p{font:12px var(--sans);color:#555;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/regalo.svg" alt="">Regalos Bombón</a><nav><a href="/">← La tienda</a></nav></div></header>
+
+<main class="wrap">
+  <div id="crear">
+    <section class="hero">
+      <span class="eyebrow">💌 Regalo con mensaje sorpresa</span>
+      <h1>Ponle a tu regalo un mensaje que se escanea</h1>
+      <p class="lead">Graba un video, un audio o escribe unas palabras. Te damos una etiqueta con código QR para pegarla en el regalo: quien lo reciba la escanea con su celular y ve tu mensaje.</p>
+      <div class="how"><div><b>🎥</b>Graba o escribe tu mensaje</div><div><b>🏷️</b>Pega la etiqueta en tu regalo</div><div><b>📱</b>Lo escanean y lo ven</div></div>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <h2>1. ¿Para quién es?</h2>
+      <p class="sub">Así le va a aparecer cuando lo abra.</p>
+      <div class="two">
+        <label class="f">Para<input name="para" maxlength="40" placeholder="Ej. Mamá, Ana, Mi amor…" autocomplete="off"></label>
+        <label class="f">De parte de<input name="de" maxlength="40" placeholder="Tu nombre" autocomplete="name"></label>
+      </div>
+
+      <h2 style="margin-top:8px">2. Tu mensaje</h2>
+      <p class="sub">Escribe, graba o agrega una foto. Puedes usar uno o varios.</p>
+      <label class="f">Escribe unas palabras<textarea name="texto" maxlength="1200" placeholder="Ej. Feliz cumpleaños, mamá. Gracias por todo…"></textarea></label>
+
+      <div class="tiles" id="tiles">
+        <button type="button" class="tile" data-t="video"><b>🎥</b>Video</button>
+        <button type="button" class="tile" data-t="audio"><b>🎙️</b>Audio</button>
+        <button type="button" class="tile" data-t="foto"><b>📷</b>Foto</button>
+      </div>
+
+      <div class="panel" id="p-video">
+        <div class="cuerpo"></div>
+      </div>
+      <div class="panel" id="p-audio">
+        <div class="cuerpo"></div>
+      </div>
+      <div class="panel" id="p-foto">
+        <div class="cuerpo"></div>
+      </div>
+
+      <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err"></p>
+      <div class="prog" id="prog"><div class="bar"><i></i></div><span>Subiendo…</span></div>
+      <button class="btn btn-wine btn-block" id="crearBtn" type="submit" style="margin-top:16px">💌 Crear mi mensaje sorpresa</button>
+      <p class="nota">Es gratis. Solo quien tenga la etiqueta o el link puede ver tu mensaje.</p>
+    </form>
+  </div>
+
+  <section class="card" id="listo">
+    <div class="tick">✓</div>
+    <h2 id="listoTit">¡Listo! Tu mensaje sorpresa está guardado</h2>
+    <p class="sub" id="listoSub">Imprime esta etiqueta y pégala en tu regalo.</p>
+    <span class="codigo" id="codigo"></span>
+    <canvas id="tag" width="900" height="1300" aria-label="Etiqueta con código QR"></canvas>
+    <div class="acciones" id="acciones">
+      <button class="btn btn-wine" id="bDescargar">⬇️ Descargar etiqueta</button>
+      <button class="btn btn-ghost" id="bImprimir">🖨️ Imprimir etiqueta</button>
+      <button class="btn btn-ghost" id="bCompartir">🔗 Mandar el link por WhatsApp u otra app</button>
+      <a class="btn btn-ghost" id="bVer" target="_blank">👀 Ver cómo se ve</a>
+      <a class="btn btn-wa" id="bTienda" target="_blank" rel="noopener">💬 Mandar mi código a la tienda</a>
+      <a class="btn btn-wine" id="bPedido" href="/?pedido=1" style="display:none">🎁 Volver a mi pedido</a>
+    </div>
+    <p class="nota" id="notaTienda">¿Compras tu regalo aquí? Al hacer tu pedido en la página, el mensaje se agrega solo.</p>
+  </section>
+</main>
+
+<div id="imprimir"><img id="tagImg" alt=""><p>Recorta la etiqueta y pégala en tu regalo</p></div>
+
+<footer>Regalos Bombón · Gral. Plutarco Elías Calles 313, Col. Azteca, Guadalupe, N.L.</footer>
+
+<script src="/js/qr.js" defer></script>
+<script src="/js/subir.js" defer></script>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+const WA_TIENDA = '528117990804';
+const MAX_VIDEO_MB = 40, MAX_SEG_VIDEO = 60, MAX_SEG_AUDIO = 120;
+const MEDIA = { video: null, audio: null, foto: null };  // {blob, tipo}
+let grabando = null;
+
+function error(t) { const e = $('#err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; if (t) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* ---------- mosaicos ---------- */
+$('#tiles').addEventListener('click', (e) => {
+  const b = e.target.closest('.tile'); if (!b) return;
+  if (grabando) return;
+  const t = b.dataset.t, abierto = b.classList.contains('on');
+  document.querySelectorAll('.tile').forEach((x) => x.classList.toggle('on', !abierto && x === b));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', !abierto && p.id === 'p-' + t));
+  if (!abierto) pintar(t);
+});
+function marcar() { document.querySelectorAll('.tile').forEach((x) => x.classList.toggle('ok', !!MEDIA[x.dataset.t])); }
+
+function pintar(t) {
+  const c = $(`#p-${t} .cuerpo`), m = MEDIA[t];
+  if (m) {
+    const url = URL.createObjectURL(m.blob);
+    c.innerHTML = `<div class="prev">${t === 'video' ? `<video src="${url}" controls playsinline></video>` : t === 'audio' ? `<audio src="${url}" controls></audio>` : `<img src="${url}" alt="">`}</div>
+      <button type="button" class="quitar" data-quitar="${t}">Quitar ${t === 'foto' ? 'la foto' : 'el ' + t}</button>`;
+    c.querySelector('[data-quitar]').onclick = () => { MEDIA[t] = null; marcar(); pintar(t); };
+    return;
+  }
+  const puedeGrabar = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  if (t === 'video') c.innerHTML = `
+    <p>Graba un video de hasta 1 minuto, o escoge uno que ya tengas.</p>
+    <div class="row">
+      ${puedeGrabar ? '<button type="button" class="btn btn-wine" id="gV">🎥 Grabar video aquí</button>' : ''}
+      <label class="btn btn-ghost">📁 Escoger un video<input type="file" accept="video/*" hidden id="fV"></label>
+    </div>`;
+  if (t === 'audio') c.innerHTML = `
+    <p>Graba tu voz, hasta 2 minutos. Cántale, felicítalo o dile lo que sientes.</p>
+    <div class="row">
+      ${puedeGrabar ? '<button type="button" class="btn btn-wine" id="gA">🎙️ Grabar audio</button>' : ''}
+      <label class="btn btn-ghost">📁 Escoger un audio<input type="file" accept="audio/*" hidden id="fA"></label>
+    </div>`;
+  if (t === 'foto') c.innerHTML = `
+    <p>Una foto juntos, de un recuerdo o lo que quieras.</p>
+    <label class="btn btn-wine">📷 Tomar o escoger foto<input type="file" accept="image/*" hidden id="fF"></label>`;
+  $('#gV', c)?.addEventListener('click', () => grabar('video'));
+  $('#gA', c)?.addEventListener('click', () => grabar('audio'));
+  $('#fV', c)?.addEventListener('change', (e) => escogerVideo(e.target.files[0]));
+  $('#fA', c)?.addEventListener('change', (e) => escogerAudio(e.target.files[0]));
+  $('#fF', c)?.addEventListener('change', (e) => escogerFoto(e.target.files[0]));
+}
+
+/* ---------- grabar con la cámara o el micrófono ---------- */
+function tipoGrabacion(kind) {
+  const ops = kind === 'video'
+    ? ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+    : ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+  return ops.find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+}
+async function grabar(kind) {
+  error('');
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(kind === 'video'
+      ? { video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 1280 } }, audio: true }
+      : { audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch {
+    return error(kind === 'video' ? 'No pudimos usar tu cámara. Dale permiso en tu navegador o mejor escoge un video que ya tengas.' : 'No pudimos usar tu micrófono. Dale permiso en tu navegador o escoge un audio que ya tengas.');
+  }
+  const mime = tipoGrabacion(kind);
+  const rec = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 1_200_000, audioBitsPerSecond: 64_000 });
+  const partes = [], max = kind === 'video' ? MAX_SEG_VIDEO : MAX_SEG_AUDIO, c = $(`#p-${kind} .cuerpo`);
+  c.innerHTML = kind === 'video'
+    ? `<div class="rec"><video autoplay muted playsinline></video><span class="t"><i class="dot"></i><span id="tm">0:00</span> / ${mmss(max)}</span></div><button type="button" class="btn btn-wine" id="stop">⏹️ Terminar</button>`
+    : `<div class="mic">🎙️</div><div class="timer"><span id="tm">0:00</span> / ${mmss(max)}</div><button type="button" class="btn btn-wine" id="stop">⏹️ Terminar</button>`;
+  if (kind === 'video') { const v = $('video', c); v.srcObject = stream; }
+  const ini = Date.now();
+  const reloj = setInterval(() => { const s = (Date.now() - ini) / 1000; $('#tm').textContent = mmss(s); if (s >= max) parar(); }, 250);
+  function parar() { if (rec.state !== 'inactive') rec.stop(); }
+  grabando = rec;
+  rec.ondataavailable = (e) => e.data.size && partes.push(e.data);
+  rec.onstop = () => {
+    clearInterval(reloj); stream.getTracks().forEach((t) => t.stop()); grabando = null;
+    const tipo = (rec.mimeType || mime || (kind === 'video' ? 'video/webm' : 'audio/webm')).split(';')[0];
+    const blob = new Blob(partes, { type: tipo });
+    if (blob.size < 2000) { error('La grabación salió vacía. Intenta otra vez.'); pintar(kind); return; }
+    MEDIA[kind] = { blob, tipo }; marcar(); pintar(kind);
+  };
+  $('#stop').onclick = parar;
+  rec.start(1000);
+}
+
+/* ---------- escoger archivos ---------- */
+function duracion(file, tag) {
+  return new Promise((ok) => {
+    const el = document.createElement(tag); el.preload = 'metadata';
+    el.onloadedmetadata = () => { ok(el.duration); URL.revokeObjectURL(el.src); };
+    el.onerror = () => ok(0);
+    el.src = URL.createObjectURL(file);
+    setTimeout(() => ok(0), 4000);
+  });
+}
+async function escogerVideo(f) {
+  if (!f) return; error('');
+  if (f.size > MAX_VIDEO_MB * 1024 * 1024) return error(`Ese video está muy pesado. Usa uno más cortito (máximo ${MAX_VIDEO_MB} MB) o mejor grábalo aquí mismo.`);
+  const d = await duracion(f, 'video');
+  if (d > 95) return error('Ese video está muy largo. Usa uno de 1 minuto y medio o menos.');
+  MEDIA.video = { blob: f, tipo: f.type || 'video/mp4' }; marcar(); pintar('video');
+}
+async function escogerAudio(f) {
+  if (!f) return; error('');
+  if (f.size > 12 * 1024 * 1024) return error('Ese audio está muy pesado. Usa uno más cortito.');
+  let tipo = f.type || 'audio/mp4'; if (tipo === 'audio/x-m4a') tipo = 'audio/mp4';
+  MEDIA.audio = { blob: f, tipo }; marcar(); pintar('audio');
+}
+async function escogerFoto(f) {
+  if (!f) return; error('');
+  try {
+    const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(f));
+    const lado = 1600, k = Math.min(1, lado / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', .85));
+    MEDIA.foto = { blob, tipo: 'image/jpeg' }; marcar(); pintar('foto');
+  } catch { error('No pudimos abrir esa foto. Intenta con otra.'); }
+}
+
+/* ---------- subir y crear ---------- */
+async function subir(kind, m, avance) {
+  const r = await fetch('/api/mensaje', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ accion: 'subir', tipo: kind, contentType: m.tipo, tamano: m.blob.size }) });
+  const d = await r.json(); if (!r.ok) throw new Error(d.error || 'No se pudo subir');
+  const res = await window.subirArchivo(d.pathname, m.blob, {
+    access: 'public', token: d.token, contentType: m.tipo, multipart: m.blob.size > 8 * 1024 * 1024,
+    onUploadProgress: (p) => avance(p.percentage || 0),
+  });
+  return res.url;
+}
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault(); error('');
+  if (grabando) return error('Primero termina tu grabación.');
+  const f = e.target, btn = $('#crearBtn');
+  const datos = { para: f.para.value.trim(), de: f.de.value.trim(), texto: f.texto.value.trim(), empresa: f.empresa.value };
+  const kinds = Object.keys(MEDIA).filter((k) => MEDIA[k]);
+  if (!datos.texto && !kinds.length) return error('Escribe tu mensaje o agrega un video, audio o foto.');
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  const prog = $('#prog'), bar = $('#prog i'), lbl = $('#prog span');
+  try {
+    const media = [];
+    if (kinds.length) prog.style.display = 'block';
+    for (let i = 0; i < kinds.length; i++) {
+      const k = kinds[i], nombre = { video: 'tu video', audio: 'tu audio', foto: 'tu foto' }[k];
+      lbl.textContent = `Subiendo ${nombre}…`;
+      const url = await subir(k, MEDIA[k], (p) => { bar.style.width = ((i + p / 100) / kinds.length * 100).toFixed(0) + '%'; lbl.textContent = `Subiendo ${nombre}… ${Math.round(p)}%`; });
+      media.push({ tipo: k, url });
+    }
+    lbl.textContent = 'Ya casi…'; bar.style.width = '100%';
+    const r = await fetch('/api/mensaje', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: 'crear', ...datos, media }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error);
+    try { localStorage.setItem('rb_mensaje', JSON.stringify({ codigo: d.codigo, para: datos.para, fecha: Date.now() })); } catch {}
+    mostrarListo({ codigo: d.codigo, para: datos.para, de: datos.de }, true);
+  } catch (x) {
+    error(x.message && !/fetch|network/i.test(x.message) ? x.message : 'No se pudo guardar. Revisa tu internet e intenta otra vez.');
+    btn.disabled = false; btn.textContent = '💌 Crear mi mensaje sorpresa'; prog.style.display = 'none';
+  }
+});
+
+/* ---------- etiqueta con QR ---------- */
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function ajustar(g, texto, max, tam, familia) { let t = tam; do { g.font = `${familia.replace('$', t)}`; t -= 2; } while (g.measureText(texto).width > max && t > 20); }
+async function dibujarEtiqueta(m) {
+  try { await Promise.all([document.fonts.load('700 120px "Amatic SC"'), document.fonts.load('800 40px Mulish'), document.fonts.load('italic 500 60px "Cormorant Garamond"')]); } catch {}
+  const cv = $('#tag'), g = cv.getContext('2d'), W = cv.width, H = cv.height, url = `https://regalosbombon.com/m/${m.codigo}`;
+  g.clearRect(0, 0, W, H);
+  // forma de etiqueta de regalo: esquinas de arriba cortadas y su hoyito
+  const x = 30, y = 30, w = W - 60, h = H - 60, cut = 150;
+  g.beginPath(); g.moveTo(x + cut, y); g.lineTo(x + w - cut, y); g.lineTo(x + w, y + cut); g.lineTo(x + w, y + h - 40); g.arcTo(x + w, y + h, x + w - 40, y + h, 40);
+  g.lineTo(x + 40, y + h); g.arcTo(x, y + h, x, y + h - 40, 40); g.lineTo(x, y + cut); g.closePath();
+  g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#C92F82'; g.stroke();
+  g.save(); g.clip(); g.fillStyle = '#FCEBF4'; g.fillRect(0, y, W, 330); g.restore();
+  g.beginPath(); g.arc(W / 2, y + 75, 30, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#C92F82'; g.stroke();
+  g.textAlign = 'center'; g.fillStyle = '#C92F82';
+  ajustar(g, 'Tengo un mensaje', w - 260, 108, '700 $px "Amatic SC", cursive'); g.fillText('Tengo un mensaje', W / 2, 225);
+  g.fillText('sorpresa para ti', W / 2, 320);
+  g.fillStyle = '#1E1A1C';
+  if (m.para) { ajustar(g, m.para, w - 120, 72, 'italic 500 $px "Cormorant Garamond", Georgia, serif'); g.fillText(m.para, W / 2, 430); }
+  // QR
+  const q = window.qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(), lado = 560, cel = Math.floor(lado / (n + 2)), tq = cel * (n + 2), qx = (W - tq) / 2, qy = m.para ? 470 : 430;
+  g.fillStyle = '#FFFFFF'; rrect(g, qx - 8, qy - 8, tq + 16, tq + 16, 24); g.fill(); g.lineWidth = 4; g.strokeStyle = '#F0DDE7'; g.stroke();
+  g.fillStyle = '#1E1A1C';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(qx + (c + 1) * cel, qy + (r + 1) * cel, cel, cel);
+  const ty = qy + tq + 80;
+  g.font = '800 40px Mulish, sans-serif'; g.fillText('Escanéame con tu celular', W / 2, ty);
+  g.fillStyle = '#6B6067'; g.font = '600 30px Mulish, sans-serif'; g.fillText(`o entra a regalosbombon.com/m/${m.codigo}`, W / 2, ty + 50);
+  g.fillStyle = '#C92F82'; g.font = '700 66px "Amatic SC", cursive'; g.fillText('Regalos Bombón', W / 2, H - 80);
+  $('#tagImg').src = cv.toDataURL('image/png');
+}
+
+function mostrarListo(m, nuevo) {
+  $('#crear').style.display = 'none'; $('#listo').style.display = 'block';
+  $('#codigo').textContent = m.codigo;
+  const link = `https://regalosbombon.com/m/${m.codigo}`;
+  if (!nuevo) {
+    $('#listoTit').textContent = 'Etiqueta del mensaje sorpresa'; $('#listoSub').textContent = m.para ? `Para ${m.para}${m.de ? ' · De ' + m.de : ''}` : '';
+    $('.tick').style.display = 'none'; $('#bTienda').style.display = 'none'; $('#notaTienda').style.display = 'none';
+  }
+  $('#bVer').href = `/m/${m.codigo}?vista=1`;
+  $('#bTienda').href = `https://wa.me/${WA_TIENDA}?text=${encodeURIComponent(`Hola, hice un mensaje sorpresa para mi regalo en su página. Mi código es ${m.codigo}`)}`;
+  if (params.get('pedido')) { $('#bPedido').style.display = ''; $('#notaTienda').textContent = 'Tu mensaje ya quedó agregado a tu pedido.'; }
+  const dibujar = () => window.qrcode ? dibujarEtiqueta(m) : setTimeout(dibujar, 100);
+  dibujar();
+  $('#bDescargar').onclick = () => { const a = document.createElement('a'); a.href = $('#tag').toDataURL('image/png'); a.download = `etiqueta-mensaje-${m.codigo}.png`; a.click(); };
+  $('#bImprimir').onclick = () => { $('#tagImg').src = $('#tag').toDataURL('image/png'); setTimeout(() => print(), 150); };
+  $('#bCompartir').onclick = async () => {
+    const texto = `${m.para ? m.para + ', t' : 'T'}ienes un mensaje sorpresa 💌`;
+    if (navigator.share) { try { await navigator.share({ title: 'Mensaje sorpresa', text: texto, url: link }); } catch {} return; }
+    location.href = `https://wa.me/?text=${encodeURIComponent(texto + ' ' + link)}`;
+  };
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Desde el panel de la tienda: /mensaje?etiqueta=CODIGO muestra solo la etiqueta para imprimirla
+const soloEtiqueta = String(params.get('etiqueta') || '').toUpperCase();
+if (/^[A-Z0-9]{7}$/.test(soloEtiqueta)) {
+  $('#crear').style.display = 'none';
+  fetch('/api/mensaje?c=' + soloEtiqueta).then((r) => r.ok ? r.json() : Promise.reject())
+    .then((m) => mostrarListo(m, false))
+    .catch(() => { $('#crear').style.display = ''; error('No encontramos ese mensaje.'); });
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ Allow: /
 Disallow: /panel
 Disallow: /tablero
 Disallow: /api/
+Disallow: /m/
 
 User-agent: GPTBot
 Allow: /

@@ -14,12 +14,15 @@ const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.des
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // Misma tarjeta que dibuja la página en el navegador
+const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
+const descuento = (p) => Math.round((1 - p.precio / p.precio_antes) * 100);
+const precioHTML = (p) => enOferta(p) ? `<span class="price oferta"><s>${fmt(p.precio_antes)}</s>${fmt(p.precio)}</span>` : `<span class="price">${fmt(p.precio)}</span>`;
 const tarjeta = (p) => `
     <a class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}" href="/producto/${encodeURIComponent(p.id)}">
-      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="ph"><img src="/regalo.svg" alt=""></div>'}${p.disponible === false ? '<span class="badge">Agotado</span>' : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
+      <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="ph"><img src="/regalo.svg" alt=""></div>'}${p.disponible === false ? '<span class="badge">Agotado</span>' : enOferta(p) ? `<span class="obadge">-${descuento(p)}%</span>` : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
       ${esUgreen(p) ? '<span class="cat ugc">UGREEN original</span>' : p.categoria ? `<span class="cat">${esc(p.categoria)}</span>` : ''}
       <h3>${esc(p.nombre)}</h3>
-      <span class="price">${fmt(p.precio)}</span>
+      ${precioHTML(p)}
     </a>`;
 
 function negocio(config) {

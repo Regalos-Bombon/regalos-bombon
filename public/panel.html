@@ -98,6 +98,18 @@ input.field:focus{border-color:var(--pink)}
 .tag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:.88rem;font-weight:800}
 .tag.ok{background:var(--green-l);color:var(--green)}
 .tag.no{background:var(--red-l);color:var(--red)}
+.tag.of{background:var(--pink-l);color:var(--pink-d)}
+.tag.sem{background:#FFF4D6;color:#8A5E00}
+.item .pr s{color:var(--muted);font-weight:700;font-size:.95rem;margin-right:6px}
+.acts .a-of{background:var(--pink-l);border-color:#F4C4DD;color:var(--pink-d)}
+.acts .a-sem{background:#FFF8E5;border-color:#F3DFA6;color:#7A5300}
+.acts .a-sem.on{background:#F2B705;border-color:#F2B705;color:#3D2A00}
+.ped .msj{display:flex;align-items:center;gap:10px;background:var(--pink-l);color:var(--pink-d);border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:1rem}
+.ped .msj a{margin-left:auto;background:#fff;color:var(--pink-d);border-radius:12px;padding:8px 12px;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.mitem{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
+.mitem b{display:block;font-size:1.15rem}
+.mitem span{color:var(--muted);font-size:1rem}
+.mitem .acts a{min-height:64px;border-radius:16px;font-weight:800;font-size:1rem;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .acts button{min-height:72px;border-radius:16px;font-weight:800;font-size:1.02rem;border:2px solid var(--line);background:#fff;padding:6px}
 .acts .a-out{background:var(--red-l);border-color:#F3C5C0;color:var(--red)}
@@ -197,6 +209,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <button class="big b-money" onclick="go('s-ventas')"><span class="ic">💵</span><span>Ventas de hoy<small id="ventasTxt">Anotar lo que vende</small></span></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
+  <button class="big b-white" onclick="go('s-msj')"><span class="ic">💌</span><span>Mensajes sorpresa<small id="msjTxt">Etiquetas con QR de los clientes</small></span></button>
   <button class="big b-white" onclick="go('s-surtir')"><span class="ic">🛒</span><span>Lo que falta surtir<small id="surtirTxt">Lista para ir a comprar</small></span></button>
   <button class="big b-white" onclick="go('s-aviso')"><span class="ic">🎄</span><span>Temporadas<small id="avisoTxt">Adornos y avisos de la página</small></span></button>
   <a class="big b-white" href="/" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">👀</span><span>Ver mi página<small>Como la ven los clientes</small></span></a>
@@ -345,6 +358,14 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <div id="list"></div>
 </section>
 
+<!-- ===== MENSAJES SORPRESA ===== -->
+<section class="screen" id="s-msj">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Mensajes sorpresa 💌</h1>
+  <p class="sub">Los clientes graban un video o audio para su regalo. Aquí puede ver o imprimir la etiqueta con el código QR.</p>
+  <div id="msjList"></div>
+</section>
+
 <!-- ===== BORRAR ===== -->
 <section class="screen" id="s-del">
   <h1 style="margin-top:20px">¿Quitar este producto?</h1>
@@ -409,6 +430,7 @@ function go(id) {
   if (id === 's-home') pintarHome();
   if (id === 's-cfg') pintarCfg();
   if (id === 's-ventas') { pintarVentas(); cargarCuaderno().then(pintarVentas).catch(() => {}); }
+  if (id === 's-msj') cargarMensajes();
   if (id === 's-surtir') { pintarSurtir(); cargarCuaderno().then(pintarSurtir).catch(() => {}); }
   if (id === 's-aviso') pintarAviso();
   if (id === 's-ped') { pintarPedidos(); cargarPedidos().then(pintarPedidos).catch(() => {}); }
@@ -527,6 +549,7 @@ function pintarPedidos() {
       <ul>${p.items.map((i) => `<li><span><i>${i.cant} ×</i> ${esc(i.nombre)}</span><span>${i.precio != null ? fmt(i.precio * i.cant) : '—'}</span></li>`).join('')}</ul>
       <div class="total"><span>Total</span><span>${p.total != null ? fmt(p.total) : 'Falta precio'}</span></div>
       ${p.nota ? `<div class="nota">📝 ${esc(p.nota)}</div>` : ''}
+      ${p.mensaje ? `<div class="msj">💌 Lleva mensaje sorpresa<a href="/mensaje?etiqueta=${esc(p.mensaje)}" target="_blank">🖨️ Etiqueta</a></div>` : ''}
       <div class="pacts">
         ${p.estado !== 'entregado' && p.estado !== 'cancelado' ? sig : ''}
         <a class="wa" href="https://wa.me/${esc(p.telefono)}?text=${encodeURIComponent(msg)}" target="_blank">💬 WhatsApp</a>
@@ -832,14 +855,17 @@ function pintarLista() {
     <div class="item" data-id="${esc(p.id)}">
       <div class="row">
         ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : '<div class="noimg"></div>'}
-        <div><b>${esc(p.nombre)}</b><span class="pr">${fmt(p.precio)}</span><br>
-        ${p.disponible === false ? '<span class="tag no">Se acabó</span>' : '<span class="tag ok">Sí hay</span>'}</div>
+        <div><b>${esc(p.nombre)}</b><span class="pr">${enOferta(p) ? `<s>${fmt(p.precio_antes)}</s>` : ''}${fmt(p.precio)}</span><br>
+        ${p.disponible === false ? '<span class="tag no">Se acabó</span>' : '<span class="tag ok">Sí hay</span>'}
+        ${enOferta(p) ? '<span class="tag of">🏷️ En oferta</span>' : ''}${p.destacado ? '<span class="tag sem">⭐ De la semana</span>' : ''}</div>
       </div>
       <div class="acts">
         ${p.disponible === false ? '<button class="a-in" data-a="hay">✅ Ya hay otra vez</button>' : '<button class="a-out" data-a="nohay">❌ Ya no hay</button>'}
         <button data-a="precio">💲 Cambiar precio</button>
         <button data-a="foto">📷 Cambiar foto</button>
         <button data-a="nombre">✏️ Cambiar nombre</button>
+        ${enOferta(p) ? '<button class="a-of" data-a="sinoferta">↩️ Quitar oferta</button>' : '<button class="a-of" data-a="oferta">🏷️ Poner en oferta</button>'}
+        <button class="a-sem ${p.destacado ? 'on' : ''}" data-a="semana">${p.destacado ? '⭐ Ya no es de la semana' : '⭐ Producto de la semana'}</button>
         <button data-a="tipo" style="grid-column:1/-1">🏷️ Cambiar tipo${p.categoria ? ` <span style="font-weight:700;color:var(--muted)">(${esc(p.categoria)})</span>` : ''}</button>
         <button class="a-del" data-a="borrar">🗑️ Quitar de la página</button>
       </div>
@@ -854,6 +880,43 @@ async function editar(id, cambios, msg) {
   } catch (e) { toast(e.message); }
   finally { busy(false); }
 }
+const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
+function actualizar(prod) { const i = DATA.productos.findIndex((x) => x.id === prod.id); if (i >= 0) DATA.productos[i] = prod; }
+
+/* ---------- mensajes sorpresa ---------- */
+let MENSAJES = [];
+async function cargarMensajes() {
+  if (!MENSAJES.length) $('#msjList').innerHTML = '<p class="sub">Cargando…</p>';
+  try { MENSAJES = (await api('mensajes')).mensajes || []; pintarMensajes(); }
+  catch (x) { $('#msjList').innerHTML = `<p class="sub">${esc(x.message)}</p>`; }
+}
+function pintarMensajes() {
+  if (!MENSAJES.length) { $('#msjList').innerHTML = '<p class="sub" style="text-align:center;margin-top:30px">Todavía no hay mensajes. Cuando un cliente haga uno, aparece aquí.</p>'; return; }
+  const que = (m) => (m.media || []).map((x) => ({ video: '🎥 Video', audio: '🎙️ Audio', foto: '📷 Foto' }[x.tipo])).concat(m.texto ? ['✍️ Texto'] : []).join(' · ');
+  $('#msjList').innerHTML = MENSAJES.map((m) => `
+    <div class="mitem" data-c="${esc(m.codigo)}">
+      <b>${m.para ? 'Para ' + esc(m.para) : 'Mensaje'}${m.de ? ' · De ' + esc(m.de) : ''}</b>
+      <span>${que(m)}<br>${hace(m.creado)} · ${m.vistas ? `Lo abrieron ${m.vistas} ${m.vistas === 1 ? 'vez' : 'veces'}` : 'Todavía no lo abren'}</span>
+      <div class="acts">
+        <a href="/mensaje?etiqueta=${esc(m.codigo)}" target="_blank">🖨️ Etiqueta</a>
+        <a href="/m/${esc(m.codigo)}?vista=1" target="_blank">👀 Verlo</a>
+        <button class="a-del" data-borrar>🗑️ Borrar este mensaje</button>
+      </div>
+    </div>`).join('');
+}
+$('#msjList').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-borrar]'); if (!b) return;
+  const codigo = b.closest('.mitem').dataset.c;
+  if (!b.classList.contains('seguro')) {
+    b.classList.add('seguro'); b.textContent = 'Toque otra vez para borrarlo';
+    setTimeout(() => { if (b.isConnected) { b.classList.remove('seguro'); b.textContent = '🗑️ Borrar este mensaje'; } }, 4000);
+    return;
+  }
+  busy(true, 'Borrando…');
+  try { await api('mensajeBorrar', { codigo }); MENSAJES = MENSAJES.filter((m) => m.codigo !== codigo); pintarMensajes(); toast('Listo, ya lo borré'); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+});
+
 let editFotoId = null;
 async function guardarFoto(id, data) { editFotoId = null; await editar(id, { foto: data }, 'Listo, ya cambié la foto'); pintarLista(); }
 $('#list').addEventListener('click', async (e) => {
@@ -865,6 +928,27 @@ $('#list').addEventListener('click', async (e) => {
   if (a === 'precio') abrirPrecio({ titulo: 'Nuevo precio de: ' + p.nombre, paso: false, valor: p.precio,
       ok: async (v) => { await editar(id, { precio: v }, 'Listo, ya cambié el precio'); go('s-list'); } });
   if (a === 'foto') { editFotoId = id; pick('camara'); }
+  if (a === 'oferta') {
+    if (p.precio == null) { toast('Primero póngale precio con “Cambiar precio”'); return; }
+    abrirPrecio({ titulo: `¿En cuánto lo deja? Antes costaba ${fmt(p.precio)}`, paso: false, valor: null, boton: '🏷️ Poner oferta',
+      ok: async (v) => {
+        if (v >= p.precio) { toast(`Tiene que ser menos de ${fmt(p.precio)}`); return; }
+        busy(true);
+        try { const r = await api('oferta', { id, precio: v }); actualizar(r.producto); toast('Listo, ya sale en oferta con el precio tachado'); go('s-list'); }
+        catch (x) { toast(x.message); } finally { busy(false); }
+      } });
+  }
+  if (a === 'sinoferta') {
+    busy(true);
+    try { const r = await api('quitarOferta', { id }); actualizar(r.producto); toast(`Listo, regresó a ${fmt(r.producto.precio)}`); pintarLista(); }
+    catch (x) { toast(x.message); } finally { busy(false); }
+  }
+  if (a === 'semana') {
+    const nuevo = !p.destacado;
+    await editar(id, { destacado: nuevo }, nuevo ? 'Listo, sale hasta arriba como producto de la semana' : 'Listo, ya no es de la semana');
+    if (nuevo) DATA.productos.forEach((x) => { if (x.id !== id) x.destacado = false; });
+    pintarLista();
+  }
   if (a === 'tipo') {
     modoTipo(true, p.nombre); pintarTiles(p.categoria);
     tipoCb = async (c) => { await editar(id, { categoria: c }, c === 'UGREEN' ? 'Listo, ya sale en la sección UGREEN' : `Listo, ahora es: ${c}`); modoTipo(false); go('s-list'); };

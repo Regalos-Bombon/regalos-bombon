@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienes un mensaje sorpresa 💌</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Alguien te mandó un mensaje sorpresa con tu regalo. Ábrelo aquí.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tienes un mensaje sorpresa 💌">
+<meta property="og:description" content="Alguien te mandó un mensaje con tu regalo. Ábrelo aquí.">
+<meta property="og:image" content="https://regalosbombon.com/og.jpg">
+<meta name="theme-color" content="#A82169">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Mulish:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Mulish',system-ui,sans-serif;color:#1E1A1C;-webkit-font-smoothing:antialiased;background:#A82169;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+a{color:inherit;text-decoration:none}
+.portada{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px;color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,#E2559F 0%,#C92F82 45%,#8E1A58 100%);position:relative;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 2px);background-size:26px 26px;opacity:.5}
+.portada>*{position:relative}
+.para{font-family:'Amatic SC',cursive;font-size:clamp(3.4rem,15vw,5.4rem);line-height:.95;text-shadow:0 4px 18px rgba(0,0,0,.18)}
+.sub{font-size:1.1rem;font-weight:700;opacity:.95;margin-top:10px;max-width:22em}
+.caja{width:190px;height:190px;margin:30px auto 34px;animation:brinco 2.4s ease-in-out infinite;cursor:pointer}
+.caja svg{width:100%;height:100%;overflow:visible}
+@keyframes brinco{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-10px) rotate(-3deg)}30%{transform:translateY(0) rotate(2deg)}40%{transform:translateY(-4px) rotate(0)}}
+.tapa{transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s;transform-origin:100px 70px}
+.abierta .tapa{transform:translate(40px,-170px) rotate(28deg);opacity:0}
+.abierta{animation:none}
+.abrir{background:#fff;color:#A82169;font-weight:800;font-size:1.15rem;padding:18px 34px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.22);animation:late 1.8s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05)}}
+.cargando{opacity:.85;font-weight:700}
+.contenido{display:none;min-height:100dvh;background:#FFFBFD;padding:28px 18px 50px}
+.contenido.on{display:block;animation:sube .7s cubic-bezier(.2,.9,.3,1)}
+@keyframes sube{from{opacity:0;transform:translateY(40px)}}
+.hoja{width:min(620px,100%);margin:0 auto}
+.de{text-align:center;margin-bottom:18px}
+.de small{display:block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C92F82}
+.de b{font-family:'Amatic SC',cursive;font-size:3rem;line-height:1;color:#1E1A1C}
+.medio{margin:0 0 16px;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 10px 30px rgba(42,28,25,.12)}
+.medio video{display:block;width:100%;max-height:78dvh;background:#111}
+.medio img{display:block;width:100%;background:#FCEBF4}
+.audio{background:#fff;border:1.5px solid #F0DDE7;border-radius:22px;padding:18px;margin:0 0 16px;display:flex;align-items:center;gap:14px}
+.audio .play{flex:none;width:64px;height:64px;border-radius:50%;background:#C92F82;color:#fff;font-size:1.6rem;display:grid;place-items:center}
+.audio .info{flex:1}
+.audio b{display:block;font-size:1rem}
+.audio .barra{height:8px;border-radius:999px;background:#FCEBF4;margin-top:10px;overflow:hidden}
+.audio .barra i{display:block;height:100%;width:0;background:#C92F82}
+.texto{background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 10px 30px rgba(42,28,25,.08);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.35;white-space:pre-wrap;margin-bottom:16px;position:relative}
+.texto::before{content:"“";position:absolute;left:14px;top:-18px;font-size:5rem;color:#F0B6D3;font-style:normal;line-height:1}
+.firma{text-align:right;font-family:'Amatic SC',cursive;font-size:2rem;color:#C92F82;margin-top:-6px;margin-bottom:22px}
+.tienda{text-align:center;border-top:1px solid #F0DDE7;padding-top:24px;margin-top:10px;color:#6B6067}
+.tienda img{width:46px;margin:0 auto 6px}
+.tienda h3{font-family:'Amatic SC',cursive;font-size:2.2rem;color:#C92F82;line-height:1}
+.tienda p{font-size:.95rem;margin:6px 0 16px}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800}
+.btn-wine{background:#C92F82;color:#fff}
+.btn-ghost{border:1.5px solid #F0DDE7;background:#fff;color:#1E1A1C}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.nada{min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#FFFBFD}
+.nada.on{display:flex}
+.nada h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin:10px 0}
+.nada p{color:#6B6067;max-width:24em;margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){.caja,.abrir{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="confeti"></canvas>
+
+<section class="portada" id="portada">
+  <div class="para" id="pPara">Tienes un mensaje sorpresa</div>
+  <p class="sub" id="pSub">Alguien te dejó un mensaje con tu regalo</p>
+  <div class="caja" id="caja" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <ellipse cx="100" cy="188" rx="70" ry="8" fill="rgba(0,0,0,.18)"/>
+      <rect x="34" y="86" width="132" height="98" rx="10" fill="#fff"/>
+      <rect x="34" y="86" width="132" height="98" rx="10" fill="url(#rayas)" opacity=".35"/>
+      <rect x="88" y="86" width="24" height="98" fill="#F2B705"/>
+      <g class="tapa">
+        <rect x="24" y="62" width="152" height="32" rx="8" fill="#fff"/>
+        <rect x="88" y="62" width="24" height="32" fill="#F2B705"/>
+        <path d="M100 62c-10-26-44-30-44-12 0 13 26 14 44 12Z" fill="#F2B705"/>
+        <path d="M100 62c10-26 44-30 44-12 0 13-26 14-44 12Z" fill="#F2B705"/>
+        <circle cx="100" cy="60" r="8" fill="#D99100"/>
+      </g>
+      <defs><pattern id="rayas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#F0B6D3"/></pattern></defs>
+    </svg>
+  </div>
+  <button class="abrir" id="abrir" style="display:none">🎁 Abrir mi regalo</button>
+  <p class="cargando" id="cargando">Cargando…</p>
+</section>
+
+<section class="contenido" id="contenido">
+  <div class="hoja">
+    <div class="de" id="cDe"></div>
+    <div id="medios"></div>
+    <div id="cTexto"></div>
+    <div class="tienda">
+      <img src="/regalo.svg" alt="">
+      <h3>Regalos Bombón</h3>
+      <p>Este regalo lo envolvieron con cariño en Regalos Bombón, Guadalupe, N.L.</p>
+      <div class="btns">
+        <a class="btn btn-wine" href="/">Conoce la tienda</a>
+        <a class="btn btn-ghost" href="/mensaje">💌 Haz tu propio mensaje sorpresa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nada" id="nada">
+  <img src="/regalo.svg" alt="" width="70">
+  <h1>No encontramos este mensaje</h1>
+  <p>Revisa que el link o el código estén bien escritos. Si el mensaje se borró, ya no se puede abrir.</p>
+  <a class="btn btn-wine" href="/" style="padding:0 26px">Ir a Regalos Bombón</a>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const codigo = (location.pathname.split('/').filter(Boolean)[1] || new URLSearchParams(location.search).get('c') || '').toUpperCase();
+const vista = new URLSearchParams(location.search).has('vista');
+let M = null;
+
+fetch(`/api/mensaje?c=${encodeURIComponent(codigo)}${vista ? '' : '&contar=1'}`)
+  .then((r) => r.ok ? r.json() : Promise.reject())
+  .then((m) => {
+    M = m;
+    if (m.para) $('#pPara').textContent = m.para;
+    $('#pSub').textContent = m.de ? `Tienes un mensaje sorpresa de ${m.de}` : 'Tienes un mensaje sorpresa';
+    document.title = `${m.para ? m.para + ', t' : 'T'}ienes un mensaje sorpresa 💌`;
+    $('#cargando').style.display = 'none'; $('#abrir').style.display = '';
+  })
+  .catch(() => { $('#portada').style.display = 'none'; $('#nada').classList.add('on'); });
+
+function abrir() {
+  if (!M || abrir.ya) return; abrir.ya = true;
+  $('#caja').classList.add('abierta'); $('#abrir').style.display = 'none';
+  confeti();
+  pintar();
+  // El video necesita empezar con el toque para que suene: se prepara ya
+  const v = $('#medios video'); if (v) { v.muted = false; v.play().then(() => v.pause()).catch(() => {}); }
+  setTimeout(() => {
+    $('#portada').style.display = 'none'; $('#contenido').classList.add('on'); scrollTo(0, 0);
+    if (v) v.play().catch(() => {});
+  }, 900);
+}
+$('#abrir').onclick = abrir; $('#caja').onclick = abrir;
+
+function pintar() {
+  const m = M;
+  $('#cDe').innerHTML = m.de ? `<small>Un mensaje de</small><b>${esc(m.de)}</b>` : `<small>Tu mensaje sorpresa</small>`;
+  const media = m.media || [];
+  const v = media.find((x) => x.tipo === 'video'), f = media.find((x) => x.tipo === 'foto'), a = media.find((x) => x.tipo === 'audio');
+  let h = '';
+  if (v) h += `<div class="medio"><video src="${esc(v.url)}" controls playsinline preload="auto"></video></div>`;
+  if (f) h += `<div class="medio"><img src="${esc(f.url)}" alt="Foto del mensaje"></div>`;
+  if (a) h += `<div class="audio"><button class="play" id="play" aria-label="Escuchar">▶</button><div class="info"><b>Escucha su mensaje</b><div class="barra"><i id="barra"></i></div></div><audio id="aud" src="${esc(a.url)}" preload="auto"></audio></div>`;
+  $('#medios').innerHTML = h;
+  $('#cTexto').innerHTML = m.texto ? `<div class="texto">${esc(m.texto)}</div>${m.de ? `<div class="firma">— ${esc(m.de)}</div>` : ''}` : '';
+  const aud = $('#aud');
+  if (aud) {
+    $('#play').onclick = () => aud.paused ? aud.play() : aud.pause();
+    aud.onplay = () => $('#play').textContent = '❚❚';
+    aud.onpause = aud.onended = () => $('#play').textContent = '▶';
+    aud.ontimeupdate = () => { if (aud.duration) $('#barra').style.width = (aud.currentTime / aud.duration * 100) + '%'; };
+    if (!v) setTimeout(() => aud.play().catch(() => {}), 1000);
+  }
+}
+
+function confeti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#confeti'), g = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; g.scale(dpr, dpr);
+  const colores = ['#F2B705', '#FFFFFF', '#F0B6D3', '#2E9E5B', '#7FC8F8', '#FF8FB1'];
+  const ps = Array.from({ length: 140 }, () => ({
+    x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colores[Math.floor(Math.random() * colores.length)],
+  }));
+  const ini = performance.now();
+  (function paso(t) {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of ps) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); }
+    if (t - ini < 3200) requestAnimationFrame(paso); else g.clearRect(0, 0, innerWidth, innerHeight);
+  })(ini);
+}
+</script>
+</body>
+</html>

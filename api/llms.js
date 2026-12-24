@@ -23,6 +23,7 @@ export async function GET() {
 - Mapa: ${config.mapa || SITIO}
 - Cómo comprar: en la tienda física, o apartando en línea en ${SITIO} (se confirma por WhatsApp y se recoge en tienda).
 - Servicios: envoltura de regalos al momento para cumpleaños, Navidad, bodas, bautizos, Día de las Madres, San Valentín y cualquier ocasión.
+- Regalo con mensaje sorpresa (gratis): el cliente graba un video, un audio o escribe una dedicatoria en https://regalosbombon.com/mensaje y recibe una etiqueta con código QR para pegarla en el regalo; quien lo recibe la escanea y ve el mensaje.
 
 ## Productos disponibles (${disp.length})
 ${Object.entries(porTipo).map(([t, ps]) => `### ${t}\n${ps.map((p) => `- [${p.nombre}](${SITIO}/producto/${encodeURIComponent(p.id)}): ${fmt(p.precio)}`).join('\n')}`).join('\n\n')}
