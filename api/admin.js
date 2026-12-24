@@ -66,6 +66,13 @@ export async function POST(request) {
         return json({ ok: true });
       }
 
+      case 'decoracion': {
+        const ok = ['auto', 'apagada', 'navidad', 'sanvalentin', 'madres', 'clases'];
+        const decoracion = ok.includes(body.valor) ? body.valor : 'auto';
+        await guardarConfig({ decoracion });
+        return json({ ok: true, decoracion });
+      }
+
       case 'config': {
         const c = body.config || {};
         const cambios = {};

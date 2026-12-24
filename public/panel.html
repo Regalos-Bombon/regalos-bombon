@@ -198,7 +198,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
   <button class="big b-white" onclick="go('s-surtir')"><span class="ic">🛒</span><span>Lo que falta surtir<small id="surtirTxt">Lista para ir a comprar</small></span></button>
-  <button class="big b-white" onclick="go('s-aviso')"><span class="ic">📣</span><span>Oferta de temporada<small id="avisoTxt">Navidad, San Valentín…</small></span></button>
+  <button class="big b-white" onclick="go('s-aviso')"><span class="ic">🎄</span><span>Temporadas<small id="avisoTxt">Adornos y avisos de la página</small></span></button>
   <a class="big b-white" href="/" target="_blank" style="text-decoration:none;color:inherit"><span class="ic">👀</span><span>Ver mi página<small>Como la ven los clientes</small></span></a>
   <a class="big b-green" id="ayuda" target="_blank" style="text-decoration:none;display:none"><span class="ic">💬</span><span>Pedir ayuda<small>Mandar WhatsApp</small></span></a>
   <button class="small" onclick="go('s-cfg')">Datos de la tienda</button>
@@ -304,8 +304,22 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
 <!-- ===== AVISO DE TEMPORADA ===== -->
 <section class="screen" id="s-aviso">
   <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
-  <h1>Oferta de temporada</h1>
-  <p class="sub">Un aviso que sale hasta arriba de su página. La página también se viste sola de la temporada según la fecha (Navidad, San Valentín, Día de las Madres, Regreso a clases); si prende un aviso, se viste de ese.</p>
+  <h1>Temporadas</h1>
+
+  <h2 class="sec" style="margin-top:8px">🎨 Adornos de la página</h2>
+  <p class="sub" style="margin-bottom:12px">Colores y adornos (nieve, corazones, flores…). Toque una opción.</p>
+  <div class="aviso-now" id="decoNow"></div>
+  <div class="temas" id="decos">
+    <button data-d="auto" style="grid-column:1/-1;min-height:84px"><i>📅</i>Automático (según la fecha)</button>
+    <button data-d="navidad"><i>🎄</i>Navidad</button>
+    <button data-d="sanvalentin"><i>💘</i>San Valentín</button>
+    <button data-d="madres"><i>🌷</i>Día de las Madres</button>
+    <button data-d="clases"><i>🎒</i>Regreso a clases</button>
+    <button data-d="apagada" style="grid-column:1/-1;min-height:84px"><i>⛔</i>Apagados (sin adornos)</button>
+  </div>
+
+  <h2 class="sec" style="margin-top:30px">📣 Aviso de hasta arriba</h2>
+  <p class="sub" style="margin-bottom:12px">Una franja con un mensaje arriba de su página.</p>
   <div class="aviso-now" id="avisoNow"></div>
   <div class="temas" id="temas">
     <button data-t="navidad"><i>🎄</i>Navidad</button>
@@ -448,7 +462,8 @@ function pintarHome() {
   $('#cuenta').textContent = n ? `Tiene ${n} producto${n === 1 ? '' : 's'}` : 'Todavía no tiene productos';
   pintarResumenHome();
   const av = DATA.config.aviso || {};
-  $('#avisoTxt').textContent = av.activo ? `Prendida: ${AVISOS[av.tema]?.n || 'aviso'}` : 'Navidad, San Valentín…';
+  const dec = DATA.config.decoracion || 'auto';
+  $('#avisoTxt').textContent = `Adornos: ${dec === 'apagada' ? 'apagados' : dec === 'auto' ? 'automáticos' : (DECOS[dec] || '').slice(3)}${av.activo ? ' · Aviso prendido' : ''}`;
   const a = DATA.config.ayudaWhatsapp;
   $('#ayuda').style.display = a ? 'flex' : 'none';
   if (a) $('#ayuda').href = `https://wa.me/${a}?text=${encodeURIComponent('Hola, necesito ayuda con mi página de la tienda 🙏')}`;
@@ -648,14 +663,32 @@ const AVISOS = {
   otro: { n: '✏️ Aviso', t: '' },
 };
 let avisoTema = null;
+const DECOS = { auto: '📅 Automático (según la fecha)', navidad: '🎄 Navidad', sanvalentin: '💘 San Valentín', madres: '🌷 Día de las Madres', clases: '🎒 Regreso a clases', apagada: '⛔ Apagados' };
+function pintarDeco() {
+  const d = DATA.config.decoracion || 'auto';
+  $('#decoNow').classList.toggle('on', d !== 'apagada');
+  $('#decoNow').textContent = `Ahora: ${DECOS[d] || DECOS.auto}`;
+  $('#decos').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.d === d));
+}
+$('#decos').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  busy(true);
+  try {
+    const r = await api('decoracion', { valor: b.dataset.d });
+    DATA.config.decoracion = r.decoracion;
+    toast(r.decoracion === 'apagada' ? 'Listo, quité los adornos de su página' : `Listo: ${DECOS[r.decoracion]}`);
+    pintarDeco(); pintarHome();
+  } catch (x) { toast(x.message); } finally { busy(false); }
+});
 function pintarAviso() {
+  pintarDeco();
   const a = DATA.config.aviso || {};
   $('#avisoNow').classList.toggle('on', !!a.activo);
   $('#avisoNow').textContent = a.activo ? `Ahora dice: “${a.texto}”` : 'Ahorita no tiene ningún aviso en su página.';
   $('#avisoOff').style.display = a.activo ? 'flex' : 'none';
   $('#temas').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === avisoTema));
   $('#avisoForm').style.display = avisoTema ? '' : 'none';
-  if ($('#avisoTxt')) $('#avisoTxt').textContent = a.activo ? `Prendida: ${AVISOS[a.tema]?.n || 'aviso'}` : 'Navidad, San Valentín…';
+
 }
 $('#temas').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;

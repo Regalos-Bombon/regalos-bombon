@@ -418,12 +418,13 @@ function temaPorFecha(d = new Date()) {
   return '';
 }
 function aplicarTema() {
-  const av = CFG.aviso || {};
-  const t = av.activo && TEMAS[av.tema] ? av.tema : temaPorFecha();
+  // La señora decide en el panel: automático (por fecha o por su aviso), una temporada fija, o apagado
+  const av = CFG.aviso || {}, deco = CFG.decoracion || 'auto';
+  const t = deco === 'apagada' ? '' : TEMAS[deco] ? deco : (av.activo && TEMAS[av.tema] ? av.tema : temaPorFecha());
   document.body.dataset.tema = t;
   const info = TEMAS[t], decor = $('#decor');
   decor.innerHTML = ''; decor.classList.toggle('sube', !!info?.sube);
-  if (!info) return;
+  if (!info) { $('#heroEyebrow').textContent = 'Guadalupe, Nuevo León'; $('#seal').textContent = 'Envolvemos tu regalo al momento'; return; }
   $('#heroEyebrow').textContent = info.eyebrow;
   $('#seal').textContent = info.seal;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -642,7 +643,7 @@ $('#yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-fetch('/api/catalogo').then((r) => r.json()).then((d) => {
+fetch('/api/catalogo', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   CFG = d.config || {}; PRODS = d.productos || [];
   paintConfig(); paintCollage(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
 }).catch(() => { $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
