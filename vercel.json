@@ -62,7 +62,7 @@
     },
     {
       "source": "/m/:codigo",
-      "destination": "/m.html"
+      "destination": "/m"
     }
   ],
   "functions": {
