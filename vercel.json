@@ -49,6 +49,10 @@
       "destination": "/api/pagina"
     },
     {
+      "source": "/:pag(catalogo|ofertas|que-regalo|ugreen|envolturas|visitanos)",
+      "destination": "/api/pagina?pag=:pag"
+    },
+    {
       "source": "/producto/:id",
       "destination": "/api/pagina?p=:id"
     },

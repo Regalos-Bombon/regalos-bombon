@@ -2,7 +2,7 @@ import {
   readData, guardarConfig, productoAgregar, productoEditar, productoBorrar,
   listaPedidos, pedidoEstado, readCuaderno, ventaAgregar, ventaBorrar, surtirAgregar, surtirQuitar,
   suscribir, avisarCelulares, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId,
-  listaMensajes, mensajeBorrar,
+  listaMensajes, mensajeBorrar, db,
 } from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -120,6 +120,42 @@ export async function POST(request) {
         const p = await pedidoEstado(body.id, body.estado);
         if (!p) return json({ error: 'No encontré ese pedido' }, 404);
         return json({ ok: true, pedido: p });
+      }
+
+      // ---------- estadísticas ----------
+      case 'estadisticas': {
+        const dias = [1, 7, 30, 365].includes(Number(body.dias)) ? Number(body.dias) : 7;
+        const lista = Array.from({ length: Math.min(dias, 31) }, (_, i) => diaMty(Date.now() - (Math.min(dias, 31) - 1 - i) * 86400000));
+        const desde = diaMty(Date.now() - (dias - 1) * 86400000);
+        const desde_ms = Date.parse(`${desde}T00:00:00-06:00`);
+        const [r, { productos }] = await Promise.all([db('estadisticas', { desde, desde_ms }), readData()]);
+        const suma = (tipo) => r.conteos.filter((c) => c.tipo === tipo).reduce((t, c) => t + c.n, 0);
+        const agrupa = (tipo) => Object.entries(r.conteos.filter((c) => c.tipo === tipo).reduce((o, c) => ((o[c.clave] = (o[c.clave] || 0) + c.n), o), {}))
+          .map(([clave, n]) => ({ clave, n })).sort((a, b) => b.n - a.n);
+        const prod = Object.fromEntries(productos.map((p) => [p.id, p]));
+        const pedidos = r.pedidos || [];
+        const pedidosItems = {};
+        for (const pe of pedidos) for (const it of pe.items || []) {
+          const k = it.id || it.nombre;
+          pedidosItems[k] ??= { nombre: prod[it.id]?.nombre || it.nombre, foto: prod[it.id]?.foto || it.foto || '', n: 0 };
+          pedidosItems[k].n += Number(it.cant) || 1;
+        }
+        return json({
+          dias, desde, desdeConteo: r.desde_conteo,
+          visitas: suma('visita'), vistas: suma('vista'), whatsapp: suma('whatsapp'), buscador: suma('buscador'), carrito: suma('carrito'),
+          pedidos: pedidos.length, entregados: pedidos.filter((p) => p.estado === 'entregado').length,
+          ventas: (r.ventas || []).reduce((t, v) => t + Number(v.monto || 0), 0),
+          mensajes: r.mensajes,
+          porDia: lista.map((d) => ({
+            dia: d,
+            visitas: r.conteos.filter((c) => c.tipo === 'visita' && c.dia === d).reduce((t, c) => t + c.n, 0),
+            pedidos: pedidos.filter((p) => p.dia === d).length,
+          })),
+          masVistos: agrupa('producto').filter((x) => prod[x.clave]).slice(0, 6).map((x) => ({ nombre: prod[x.clave].nombre, foto: prod[x.clave].foto || '', n: x.n })),
+          masPedidos: Object.values(pedidosItems).sort((a, b) => b.n - a.n).slice(0, 6),
+          origen: agrupa('visita'),
+          paginas: agrupa('vista'),
+        });
       }
 
       // ---------- mensajes sorpresa ----------

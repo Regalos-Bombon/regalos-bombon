@@ -102,11 +102,30 @@ function seo({ titulo, descripcion, url, imagen, ld, tipo = 'website' }) {
 <script type="application/ld+json">${json(ld)}</script>`;
 }
 
+// Apartados de la página, cada uno con su propia dirección (regalosbombon.com/catalogo, /ofertas, …)
+export const PAGINAS = {
+  inicio: { ruta: '/', titulo: 'Regalos Bombón · Tienda de regalos y envolturas en Guadalupe, N.L.',
+    descripcion: 'Cajas, bolsas y papel de regalo, moños, tarjetas, regalitos y accesorios UGREEN en Guadalupe, Nuevo León (Monterrey). Te envolvemos tu regalo al momento. Aparta en línea o pide por WhatsApp.' },
+  catalogo: { ruta: '/catalogo', titulo: 'Catálogo de regalos y envolturas · Regalos Bombón',
+    descripcion: 'Todo lo que tenemos en Regalos Bombón: cajas y bolsas de regalo, papel para envolver, moños, tarjetas, regalitos y UGREEN, con precios. Aparta en línea.' },
+  ofertas: { ruta: '/ofertas', titulo: 'Ofertas y producto de la semana · Regalos Bombón',
+    descripcion: 'Precios especiales en regalos y envolturas en Regalos Bombón, Guadalupe, N.L.' },
+  'que-regalo': { ruta: '/que-regalo', titulo: '¿Qué le regalo? Buscador de regalos · Regalos Bombón',
+    descripcion: 'Contesta tres preguntas (para quién, la ocasión y tu presupuesto) y te sugerimos regalos y envoltura de nuestra tienda.' },
+  ugreen: { ruta: '/ugreen', titulo: 'UGREEN original · Distribuidores oficiales en Guadalupe, N.L. · Regalos Bombón',
+    descripcion: 'Somos distribuidores oficiales de UGREEN: cargadores, cables, power banks y accesorios originales en Guadalupe, Nuevo León.' },
+  envolturas: { ruta: '/envolturas', titulo: 'Servicio de envoltura de regalos al momento · Regalos Bombón',
+    descripcion: 'Tráelo o escógelo aquí y te lo envolvemos al momento: papel, bolsas, cajas, moños y tarjetas para cualquier ocasión en Guadalupe, N.L.' },
+  visitanos: { ruta: '/visitanos', titulo: 'Dirección y horario · Regalos Bombón, Guadalupe, N.L.',
+    descripcion: 'Gral. Plutarco Elías Calles 313, Col. Azteca, Guadalupe, N.L. Lunes a sábado de 11 a 9, domingo de 1 a 9. Escríbenos por WhatsApp.' },
+};
+
 const entre = (html, marca, contenido) => html.replace(new RegExp(`<!--${marca}-->[\\s\\S]*?<!--/${marca}-->`), contenido);
 
 export async function GET(request) {
   const url = new URL(request.url);
   const id = url.searchParams.get('p');
+  const pag = id ? 'catalogo' : (PAGINAS[url.searchParams.get('pag')] ? url.searchParams.get('pag') : 'inicio');
   let data;
   try { data = await readData(); }
   catch (e) {
@@ -139,15 +158,16 @@ export async function GET(request) {
       ld,
     })
     : seo({
-      titulo: 'Regalos Bombón · Tienda de regalos y envolturas en Guadalupe, N.L.',
-      descripcion: 'Cajas, bolsas y papel de regalo, moños, tarjetas, regalitos y accesorios UGREEN en Guadalupe, Nuevo León (Monterrey). Te envolvemos tu regalo al momento. Aparta en línea o pide por WhatsApp.',
-      url: `${SITIO}/`,
+      titulo: PAGINAS[pag].titulo,
+      descripcion: PAGINAS[pag].descripcion,
+      url: `${SITIO}${PAGINAS[pag].ruta}`,
       imagen: `${SITIO}/og.jpg`,
       ld,
     });
 
   let html = plantilla();
   html = entre(html, 'SEO', cabeza);
+  html = html.replace('<body>', `<body data-pag="${pag}">`);
   html = entre(html, 'GRID', productos.length ? productos.map(tarjeta).join('') : '<div class="skel"></div>');
   html = entre(html, 'UGRID', productos.filter(esUgreen).map(tarjeta).join(''));
   html = html.replace('<!--DATOS-->', `<script>window.__INICIAL=${json({ config: configPublica, productos })};${p ? `window.__ABRIR=${json(p.id)};` : ''}</script>`);

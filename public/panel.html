@@ -106,6 +106,31 @@ input.field:focus{border-color:var(--pink)}
 .acts .a-sem.on{background:#F2B705;border-color:#F2B705;color:#3D2A00}
 .ped .msj{display:flex;align-items:center;gap:10px;background:var(--pink-l);color:var(--pink-d);border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:1rem}
 .ped .msj a{margin-left:auto;background:#fff;color:var(--pink-d);border-radius:12px;padding:8px 12px;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.periodo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
+.periodo button{min-height:58px;border-radius:18px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:1.05rem}
+.periodo button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.kpi{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
+.kpi span{display:block;font-weight:800;color:var(--muted);font-size:1rem}
+.kpi b{display:block;font-size:2.2rem;line-height:1.1;margin-top:6px;color:var(--ink)}
+.kpi small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.bloque{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}
+.bloque h2{font-size:1.25rem;margin-bottom:12px}
+.barras{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:22px}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.barras i{display:block;width:100%;background:var(--pink);border-radius:8px 8px 3px 3px;min-height:3px}
+.barras em{font-style:normal;font-weight:800;font-size:.85rem;margin-bottom:3px}
+.barras small{font-size:.8rem;color:var(--muted);margin-top:4px;font-weight:700}
+.top5{display:grid;gap:10px}
+.top5 div{display:flex;align-items:center;gap:12px}
+.top5 img,.top5 .sinfoto{width:54px;height:54px;border-radius:14px;object-fit:cover;background:var(--pink-l);flex:none;display:grid;place-items:center;font-size:1.4rem}
+.top5 b{display:block;font-size:1.05rem;line-height:1.2}
+.top5 span{color:var(--muted);font-size:.95rem}
+.fila{margin-bottom:12px}
+.fila div{display:flex;justify-content:space-between;font-weight:800;font-size:1.02rem}
+.fila .bar{height:12px;border-radius:999px;background:var(--pink-l);margin-top:5px;overflow:hidden}
+.fila .bar i{display:block;height:100%;background:var(--pink)}
+.nada{color:var(--muted);font-size:1rem}
 .mitem{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
 .mitem b{display:block;font-size:1.15rem}
 .mitem span{color:var(--muted);font-size:1rem}
@@ -209,6 +234,7 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <button class="big b-money" onclick="go('s-ventas')"><span class="ic">💵</span><span>Ventas de hoy<small id="ventasTxt">Anotar lo que vende</small></span></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
+  <button class="big b-white" onclick="go('s-stats')"><span class="ic">📊</span><span>Estadísticas<small>Cuánta gente ve su página y qué le interesa</small></span></button>
   <button class="big b-white" onclick="go('s-msj')"><span class="ic">💌</span><span>Mensajes sorpresa<small id="msjTxt">Etiquetas con QR de los clientes</small></span></button>
   <button class="big b-white" onclick="go('s-surtir')"><span class="ic">🛒</span><span>Lo que falta surtir<small id="surtirTxt">Lista para ir a comprar</small></span></button>
   <button class="big b-white" onclick="go('s-aviso')"><span class="ic">🎄</span><span>Temporadas<small id="avisoTxt">Adornos y avisos de la página</small></span></button>
@@ -358,6 +384,17 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <div id="list"></div>
 </section>
 
+<!-- ===== ESTADÍSTICAS ===== -->
+<section class="screen" id="s-stats">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Estadísticas 📊</h1>
+  <div class="periodo" id="periodo">
+    <button data-d="1">Hoy</button><button data-d="7" class="on">Últimos 7 días</button>
+    <button data-d="30">Últimos 30 días</button><button data-d="365">Este año</button>
+  </div>
+  <div id="stats"><p class="sub">Cargando…</p></div>
+</section>
+
 <!-- ===== MENSAJES SORPRESA ===== -->
 <section class="screen" id="s-msj">
   <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
@@ -431,6 +468,7 @@ function go(id) {
   if (id === 's-cfg') pintarCfg();
   if (id === 's-ventas') { pintarVentas(); cargarCuaderno().then(pintarVentas).catch(() => {}); }
   if (id === 's-msj') cargarMensajes();
+  if (id === 's-stats') cargarStats();
   if (id === 's-surtir') { pintarSurtir(); cargarCuaderno().then(pintarSurtir).catch(() => {}); }
   if (id === 's-aviso') pintarAviso();
   if (id === 's-ped') { pintarPedidos(); cargarPedidos().then(pintarPedidos).catch(() => {}); }
@@ -882,6 +920,54 @@ async function editar(id, cambios, msg) {
 }
 const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
 function actualizar(prod) { const i = DATA.productos.findIndex((x) => x.id === prod.id); if (i >= 0) DATA.productos[i] = prod; }
+
+/* ---------- estadísticas ---------- */
+let DIAS_STATS = 7;
+const ORIGEN = { directo: '🔗 Entraron directo (link, QR o escribiendo la dirección)', google: '🔎 Google', facebook: '📘 Facebook', instagram: '📸 Instagram', whatsapp: '💬 WhatsApp', tiktok: '🎵 TikTok', ia: '🤖 Inteligencia artificial (ChatGPT y otras)', 'otros buscadores': '🔎 Otros buscadores', 'otras páginas': '🌐 Otras páginas', qr: '🏷️ Código QR del cartel' };
+const PAGS = { inicio: 'Inicio', catalogo: 'Catálogo', ofertas: 'Ofertas', 'que-regalo': '¿Qué regalo?', ugreen: 'UGREEN', envolturas: 'Envolturas', visitanos: 'Visítanos', producto: 'Un producto (link directo)', mensaje: 'Mensaje sorpresa' };
+$('#periodo').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  DIAS_STATS = Number(b.dataset.d);
+  document.querySelectorAll('#periodo button').forEach((x) => x.classList.toggle('on', x === b));
+  cargarStats();
+});
+async function cargarStats() {
+  $('#stats').style.opacity = .5;
+  try { pintarStats(await api('estadisticas', { dias: DIAS_STATS })); }
+  catch (x) { $('#stats').innerHTML = `<p class="sub">${esc(x.message)}</p>`; }
+  finally { $('#stats').style.opacity = 1; }
+}
+function pintarStats(r) {
+  const n = (x) => new Intl.NumberFormat('es-MX').format(x || 0);
+  const fecha = (d) => new Date(d + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+  const filas = (lista, nombres) => {
+    if (!lista.length) return '<p class="nada">Todavía no hay datos.</p>';
+    const max = Math.max(...lista.map((x) => x.n));
+    return lista.map((x) => `<div class="fila"><div><span>${esc(nombres[x.clave] || x.clave)}</span><span>${n(x.n)}</span></div><div class="bar"><i style="width:${(x.n / max * 100).toFixed(0)}%"></i></div></div>`).join('');
+  };
+  const top = (lista, txt) => lista.length ? `<div class="top5">${lista.map((x) => `<div>${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy">` : '<span class="sinfoto">🎁</span>'}<p><b>${esc(x.nombre)}</b><span>${txt(x.n)}</span></p></div>`).join('')}</div>` : '<p class="nada">Todavía no hay datos.</p>';
+  let barras = '';
+  if (r.porDia.length > 1) {
+    const max = Math.max(1, ...r.porDia.map((d) => d.visitas));
+    const ver = r.porDia.length <= 10;
+    barras = `<div class="bloque"><h2>👀 Visitas por día${r.dias > 31 ? ' (últimos 31 días)' : ''}</h2><div class="barras">${r.porDia.map((d, i) => `<div>${ver || d.visitas === max ? `<em>${d.visitas}</em>` : ''}<i style="height:${(d.visitas / max * 100).toFixed(0)}%"></i><small>${ver || i % 5 === 0 ? Number(d.dia.slice(8)) : '&nbsp;'}</small></div>`).join('')}</div></div>`;
+  }
+  $('#stats').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>👀 Visitas</span><b>${n(r.visitas)}</b><small>personas que entraron</small></div>
+      <div class="kpi"><span>🧾 Pedidos</span><b>${n(r.pedidos)}</b><small>${n(r.entregados)} ya entregados</small></div>
+      <div class="kpi"><span>💰 Ventas</span><b>${fmt(r.ventas)}</b><small>apuntadas en Ventas</small></div>
+      <div class="kpi"><span>💬 WhatsApp</span><b>${n(r.whatsapp)}</b><small>le picaron para escribirle</small></div>
+    </div>
+    ${barras}
+    <div class="bloque"><h2>⭐ Lo que más ven</h2>${top(r.masVistos, (x) => `Lo vieron ${n(x)} ${x === 1 ? 'vez' : 'veces'}`)}</div>
+    <div class="bloque"><h2>🛍️ Lo que más piden</h2>${top(r.masPedidos, (x) => `${n(x)} ${x === 1 ? 'pieza pedida' : 'piezas pedidas'}`)}</div>
+    <div class="bloque"><h2>🧭 ¿Cómo nos encuentran?</h2>${filas(r.origen, ORIGEN)}</div>
+    <div class="bloque"><h2>📄 Lo que más visitan de la página</h2>${filas(r.paginas, PAGS)}</div>
+    <div class="bloque"><h2>💌 Mensajes sorpresa</h2><p style="font-size:1.1rem;font-weight:700">${n(r.mensajes?.creados)} creados · ${n(r.mensajes?.abiertos)} ya los abrieron</p>
+      <p class="nada" style="margin-top:6px">Usaron el buscador de regalos ${n(r.buscador)} ${r.buscador === 1 ? 'vez' : 'veces'} y agregaron cosas a su pedido ${n(r.carrito)} ${r.carrito === 1 ? 'vez' : 'veces'}.</p></div>
+    <p class="sub" style="text-align:center">${r.desdeConteo ? `Las visitas se empezaron a contar el ${fecha(r.desdeConteo)}.` : 'Las visitas se empiezan a contar desde hoy.'}</p>`;
+}
 
 /* ---------- mensajes sorpresa ---------- */
 let MENSAJES = [];

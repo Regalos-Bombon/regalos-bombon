@@ -38,7 +38,11 @@ create index on bombon.mensajes (creado desc);
 create table bombon.limites (ip text not null, tipo text not null, fecha bigint not null);
 create index on bombon.limites (ip, tipo, fecha);
 
+-- Estadísticas: un contador por día, tipo y clave (sin datos de las personas)
+create table bombon.conteos (dia text not null, tipo text not null, clave text not null default '', n int not null default 0, primary key (dia, tipo, clave));
+
 alter table bombon.llave enable row level security;
+alter table bombon.conteos enable row level security;
 alter table bombon.mensajes enable row level security;
 alter table bombon.limites enable row level security;
 alter table bombon.config enable row level security;
@@ -201,6 +205,28 @@ begin
     delete from bombon.mensajes where codigo = d->>'codigo' returning to_jsonb(mensajes.*) into r;
     update bombon.pedidos set mensaje = null where mensaje = d->>'codigo';
     return r;
+
+  when 'contar' then
+    if random() < 0.02 then delete from bombon.limites where fecha < ahora - 2::bigint * 86400000; end if;
+    if (select count(*) from bombon.limites where ip = d->>'ip' and tipo = 'evento' and fecha > ahora - 86400000) >= 300 then
+      return jsonb_build_object('ok', false);
+    end if;
+    insert into bombon.limites (ip, tipo, fecha) values (d->>'ip', 'evento', ahora);
+    insert into bombon.conteos (dia, tipo, clave, n) values (d->>'dia', d->>'tipo', coalesce(d->>'clave', ''), 1)
+    on conflict (dia, tipo, clave) do update set n = bombon.conteos.n + 1;
+    return jsonb_build_object('ok', true);
+
+  when 'estadisticas' then
+    return jsonb_build_object(
+      'conteos', coalesce((select jsonb_agg(jsonb_build_object('dia', c.dia, 'tipo', c.tipo, 'clave', c.clave, 'n', c.n)) from bombon.conteos c where c.dia >= d->>'desde'), '[]'),
+      'pedidos', coalesce((select jsonb_agg(jsonb_build_object(
+          'dia', to_char(to_timestamp(p.creado / 1000.0) at time zone 'America/Monterrey', 'YYYY-MM-DD'),
+          'total', p.total, 'estado', p.estado, 'items', p.items, 'mensaje', p.mensaje is not null))
+        from bombon.pedidos p where p.creado >= (d->>'desde_ms')::bigint), '[]'),
+      'ventas', coalesce((select jsonb_agg(jsonb_build_object('dia', v.dia, 'monto', v.monto)) from bombon.ventas v where v.dia >= d->>'desde'), '[]'),
+      'mensajes', (select jsonb_build_object('creados', count(*), 'vistas', coalesce(sum(m.vistas), 0), 'abiertos', count(*) filter (where m.vistas > 0))
+        from bombon.mensajes m where m.creado >= (d->>'desde_ms')::bigint),
+      'desde_conteo', (select min(c.dia) from bombon.conteos c));
 
   when 'importar' then
     -- Solo la primera vez: trae lo que ya estaba guardado en archivos
