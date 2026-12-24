@@ -4,13 +4,57 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "(?<host>.*\\.vercel\\.app)" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<host>.*\\.vercel\\.app)"
+        }
+      ],
       "destination": "https://regalosbombon.com/:path*",
       "permanent": true
     }
   ],
   "headers": [
-    { "source": "/panel", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/tablero", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
-  ]
+    {
+      "source": "/panel",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/tablero",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/pagina"
+    },
+    {
+      "source": "/producto/:id",
+      "destination": "/api/pagina?p=:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/llms"
+    }
+  ],
+  "functions": {
+    "api/pagina.js": {
+      "includeFiles": "plantillas/**"
+    }
+  }
 }

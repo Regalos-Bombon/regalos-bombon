@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--SEO-->
 <title>Regalos Bombón · Regalos y envolturas en Guadalupe, N.L.</title>
-<meta name="description" content="Regalos Bombón: cajas, bolsas, papel de regalo, moños y detalles para toda ocasión en Guadalupe, N.L. Pide por WhatsApp.">
-<meta property="og:title" content="Regalos Bombón">
-<meta property="og:description" content="Si quieres que tu regalo se vea fregón, envuélvelo en Regalos Bombón. Cajas, bolsas, papel de regalo y moños en Guadalupe, N.L.">
+<meta name="description" content="Regalos Bombón: cajas, bolsas, papel de regalo, moños y detalles para toda ocasión en Guadalupe, N.L.">
+<!--/SEO-->
 <meta name="theme-color" content="#FFFBFD">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icono-180.png">
@@ -155,6 +155,25 @@ section{scroll-margin-top:80px}
 .card .cat.ugc{color:#13873B}
 .ugbadge{position:absolute;right:12px;top:12px;background:#13873B;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
 
+/* ---------- buscador de regalos ---------- */
+.finder{padding:72px 0;background:var(--blush)}
+.finder .box{background:var(--paper);border-radius:28px;padding:34px;box-shadow:var(--shadow)}
+.finder h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1.05;margin:10px 0 6px}
+.finder .lead{color:var(--muted);margin-bottom:22px}
+.q{margin-top:18px}
+.q b{display:block;font-weight:700;margin-bottom:10px}
+.q b i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;font-size:.85rem;margin-right:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:.95rem;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--wine)}
+.opt.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.res{margin-top:30px;display:none}
+.res.on{display:block}
+.res h3{font-family:var(--serif);font-size:1.8rem;font-weight:600;margin-bottom:16px}
+.res .wraps{margin-top:26px;padding-top:22px;border-top:1.5px dashed var(--line)}
+.res .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media (max-width:560px){.finder .box{padding:24px 18px}.res .grid{grid-template-columns:repeat(2,1fr)}}
+
 /* ---------- envolturas ---------- */
 .wrapsec{background:var(--dark);color:#fff;position:relative;overflow:hidden}
 .wrapsec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -201,6 +220,10 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 .det .price{font-size:1.4rem;font-weight:700}
 .det p{color:var(--muted)}
 .det .btn{margin-top:auto}
+.x:focus{outline:none}.x:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.share{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;font-size:.92rem;color:var(--muted);padding:6px 0}
+.share:hover{color:var(--wine)}
+a.card{color:inherit;text-decoration:none}
 .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:var(--shadow);z-index:2}
 .x svg{width:20px}
 @media (max-width:700px){.det{grid-template-columns:1fr}.det .img{aspect-ratio:1}.det .body{padding:24px 20px 26px}.det h3{font-size:1.9rem}dialog{margin:auto auto 0;border-radius:24px 24px 0 0;max-width:100%;max-height:92vh;overflow:auto}}
@@ -261,6 +284,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
   <symbol id="d-sanvalentin" viewBox="0 0 24 24"><path fill="#E8578A" d="M12 21s-7.5-4.6-9-9.3C1.9 8.2 4.2 5 7.5 5c2 0 3.4 1.1 4.5 2.6C13.1 6.1 14.5 5 16.5 5 19.8 5 22.1 8.2 21 11.7 19.5 16.4 12 21 12 21Z"/></symbol>
   <symbol id="d-madres" viewBox="0 0 24 24"><g fill="#E7A1C4"><circle cx="12" cy="6" r="4.2"/><circle cx="18" cy="11" r="4.2"/><circle cx="15.5" cy="18" r="4.2"/><circle cx="8.5" cy="18" r="4.2"/><circle cx="6" cy="11" r="4.2"/></g><circle cx="12" cy="13" r="3" fill="#F5C842"/></symbol>
   <symbol id="d-clases" viewBox="0 0 24 24"><path fill="#F2B705" d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -271,7 +295,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="brand"><img src="/regalo.svg" alt=""><span data-f="nombre">Regalos Bombón</span></a>
-    <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#ugreen" id="navUg" style="display:none">UGREEN</a><a href="#envolturas">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
+    <nav class="nav"><a href="#buscador">¿Qué regalo?</a><a href="#catalogo">Catálogo</a><a href="#ugreen" id="navUg" style="display:none">UGREEN</a><a href="#envolturas">Envolturas</a><a href="#visitanos">Visítanos</a></nav>
     <a class="btn btn-wa" data-wa href="#visitanos" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg><span>Escríbenos</span></a>
   </div>
 </header>
@@ -316,7 +340,30 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
         </div>
         <button class="btn btn-ug" onclick="verUgreen()">Ver todo UGREEN en el catálogo</button>
       </div>
-      <div class="grid" id="ugGrid"></div>
+      <div class="grid" id="ugGrid"><!--UGRID--><!--/UGRID--></div>
+    </div>
+  </section>
+
+  <section class="finder" id="buscador">
+    <div class="wrap">
+      <div class="box reveal">
+        <span class="eyebrow">Buscador de regalos</span>
+        <h2>¿No sabes qué regalar?</h2>
+        <p class="lead">Contesta tres preguntas y te damos ideas de nuestro catálogo, con todo y envoltura.</p>
+        <div class="q"><b><i>1</i>¿Para quién es?</b><div class="opts" data-q="para">
+          <button class="opt" data-v="mama">Mamá</button><button class="opt" data-v="papa">Papá</button><button class="opt" data-v="pareja">Mi pareja</button>
+          <button class="opt" data-v="amiga">Un amigo o amiga</button><button class="opt" data-v="nino">Un niño o niña</button><button class="opt" data-v="maestro">Maestro o compañero</button>
+        </div></div>
+        <div class="q"><b><i>2</i>¿Para qué ocasión?</b><div class="opts" data-q="ocasion">
+          <button class="opt" data-v="cumple">Cumpleaños</button><button class="opt" data-v="navidad">Navidad</button><button class="opt" data-v="amor">Aniversario o San Valentín</button>
+          <button class="opt" data-v="gracias">Para agradecer</button><button class="opt" data-v="otra">Otra</button>
+        </div></div>
+        <div class="q"><b><i>3</i>¿Cuánto quieres gastar?</b><div class="opts" data-q="pres">
+          <button class="opt" data-v="0-150">Hasta $150</button><button class="opt" data-v="150-400">$150 a $400</button>
+          <button class="opt" data-v="400-800">$400 a $800</button><button class="opt" data-v="800-">Más de $800</button>
+        </div></div>
+        <div class="res" id="res"></div>
+      </div>
     </div>
   </section>
 
@@ -327,9 +374,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
         <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar un producto…" aria-label="Buscar"></label>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="grid" id="grid">
-        <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
-      </div>
+      <div class="grid" id="grid"><!--GRID--><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><!--/GRID--></div>
     </div>
   </section>
 
@@ -387,6 +432,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
   <div class="det" id="det"></div>
 </dialog>
 
+<!--DATOS-->
 <script>
 // Al recargar, la página siempre empieza hasta arriba (el navegador no la deja a media página)
 try { history.scrollRestoration = 'manual'; } catch {}
@@ -485,12 +531,12 @@ function paintCollage() {
 
 const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`);
 const tarjeta = (p) => `
-    <button class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}">
+    <a class="card ${p.disponible === false ? 'out' : ''}" data-id="${esc(p.id)}" href="/producto/${encodeURIComponent(p.id)}">
       <div class="img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : phImg()}${p.disponible === false ? '<span class="badge">Agotado</span>' : ''}${esUgreen(p) ? '<span class="ugbadge">UGREEN</span>' : ''}</div>
       ${esUgreen(p) ? '<span class="cat ugc">UGREEN original</span>' : p.categoria ? `<span class="cat">${esc(p.categoria)}</span>` : ''}
       <h3>${esc(p.nombre)}</h3>
       <span class="price">${fmt(p.precio)}</span>
-    </button>`;
+    </a>`;
 function paintUgreen() {
   const ug = PRODS.filter(esUgreen);
   $('#ugreen').classList.toggle('on', ug.length > 0);
@@ -536,11 +582,19 @@ function openProduct(id) {
              <div class="qty"><button data-q="-1" aria-label="Menos">−</button><span id="detQ">1</span><button data-q="1" aria-label="Más">+</button></div>
              <button class="btn btn-wine" id="detAdd"><svg width="20" height="20"><use href="#i-bag"/></svg>Agregar a mi pedido</button>
            </div>`}
+      <button class="share" id="detShare"><svg width="18" height="18"><use href="#i-share"/></svg><span>Compartir este producto</span></button>
     </div>`;
   let n = 1;
   $('#det').querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { n = Math.min(99, Math.max(1, n + Number(b.dataset.q))); $('#detQ').textContent = n; });
   const add = $('#detAdd');
   if (add) add.onclick = () => { agregar(p.id, n); $('#dlg').close(); };
+  $('#detShare').onclick = async () => {
+    const url = `${location.origin}/producto/${encodeURIComponent(p.id)}`;
+    const texto = `${p.nombre}${p.precio != null ? ' — ' + fmt(p.precio) : ''} en Regalos Bombón`;
+    if (navigator.share) { try { await navigator.share({ title: p.nombre, text: texto, url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); $('#detShare span').textContent = '¡Link copiado!'; }
+    catch { location.href = `https://wa.me/?text=${encodeURIComponent(texto + ' ' + url)}`; }
+  };
   $('#dlg').showModal();
 }
 
@@ -631,8 +685,8 @@ async function enviarPedido(e) {
   }
 }
 
-$('#grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
-$('#ugGrid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
+$('#grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
+$('#ugGrid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
 $('#chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cat = c.dataset.c; paintChips(); paintGrid(); });
 $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); paintGrid(); });
 $('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
@@ -643,10 +697,70 @@ $('#yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-fetch('/api/catalogo', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+/* ---------- buscador de regalos ---------- */
+const BUSCA = { para: null, ocasion: null, pres: null };
+const ENVOLTURA = /caja|bolsa de regalo|bolsas de regalo|papel|moño|listón|liston|tarjeta|envoltura/i;
+const GRUPOS = {
+  tec: /cargador|cable|power ?bank|aud[ií]fono|auricular|bocina|localizador|finetrack|hitune|nexode|\bgan\b|ugreen|magsafe|usb/i,
+  dama: /cartera|bolsa(?! de regalo)|monedero|perfume|crema|loci[oó]n|body|mist|labial|maquillaje|joyer|arete|collar|pulsera|victoria|bath/i,
+  peluche: /peluche|\boso\b|conej|muñec|juguete|unicornio/i,
+  detalle: /chocolate|dulce|taza|vela|termo|llavero|portarretrato|cojín|cojin/i,
+};
+const PESOS = {
+  mama: { dama: 3, detalle: 2, peluche: 1, tec: 1 }, papa: { tec: 3, detalle: 1, dama: 0.5 },
+  pareja: { peluche: 3, dama: 2, tec: 2, detalle: 2 }, amiga: { dama: 2, peluche: 2, detalle: 2, tec: 1 },
+  nino: { peluche: 3, detalle: 2, tec: 1 }, maestro: { detalle: 3, tec: 2, dama: 1 },
+};
+const FRASE = { cumple: 'para su cumpleaños', navidad: 'para esta Navidad', amor: 'para celebrar el amor', gracias: 'para dar las gracias', otra: 'para la ocasión' };
+const PARA = { mama: 'mamá', papa: 'papá', pareja: 'tu pareja', amiga: 'tu amigo o amiga', nino: 'el niño o la niña', maestro: 'tu maestro o compañero' };
+const texto = (p) => `${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`;
+function ideas() {
+  const [min, max] = BUSCA.pres.split('-').map((x) => (x ? Number(x) : Infinity));
+  const pesos = PESOS[BUSCA.para];
+  const regalos = PRODS.filter((p) => p.disponible !== false && !ENVOLTURA.test(`${p.categoria || ''} ${p.nombre}`));
+  const puntaje = (p) => Object.entries(GRUPOS).reduce((s, [g, re]) => s + (re.test(texto(p)) ? (pesos[g] || 0) : 0), 0) + Math.random() * 0.8;
+  let lista = regalos.filter((p) => p.precio != null && p.precio >= min && p.precio <= max);
+  let cerca = false;
+  if (!lista.length) { // nada en ese presupuesto: los más cercanos
+    const centro = max === Infinity ? min * 1.3 : (min + max) / 2;
+    lista = regalos.filter((p) => p.precio != null).sort((a, b) => Math.abs(a.precio - centro) - Math.abs(b.precio - centro)).slice(0, 8);
+    cerca = true;
+  }
+  lista = lista.map((p) => [puntaje(p), p]).sort((a, b) => b[0] - a[0]).slice(0, 6).map((x) => x[1]);
+  let env = PRODS.filter((p) => p.disponible !== false && ENVOLTURA.test(`${p.categoria || ''} ${p.nombre}`));
+  if (BUSCA.ocasion === 'navidad') env.sort((a, b) => (/navid|santa|nieve|reno|pino|noel/i.test(b.nombre) ? 1 : 0) - (/navid|santa|nieve|reno|pino|noel/i.test(a.nombre) ? 1 : 0) || Math.random() - .5);
+  else env.sort(() => Math.random() - .5);
+  return { lista, env: env.slice(0, 3), cerca };
+}
+function pintarBuscador() {
+  document.querySelectorAll('#buscador .opts').forEach((g) => g.querySelectorAll('.opt').forEach((o) => o.classList.toggle('on', BUSCA[g.dataset.q] === o.dataset.v)));
+  const res = $('#res');
+  if (!BUSCA.para || !BUSCA.ocasion || !BUSCA.pres) { res.classList.remove('on'); return; }
+  const { lista, env, cerca } = ideas();
+  res.classList.add('on');
+  res.innerHTML = lista.length
+    ? `<h3>Ideas para ${PARA[BUSCA.para]} ${FRASE[BUSCA.ocasion]}${cerca ? ' <small style="font-size:.9rem;color:var(--muted);font-family:var(--sans)">(lo más cercano a tu presupuesto)</small>' : ''}</h3>
+       <div class="grid">${lista.map(tarjeta).join('')}</div>
+       ${env.length ? `<div class="wraps"><h3>Y para envolverlo 🎀</h3><div class="grid">${env.map(tarjeta).join('')}</div></div>` : ''}`
+    : `<h3>Todavía no tenemos ideas en línea para eso</h3><p class="lead">Escríbenos por WhatsApp y te ayudamos a escoger.</p>`;
+}
+document.querySelectorAll('#buscador .opts').forEach((g) => g.addEventListener('click', (e) => {
+  const o = e.target.closest('.opt'); if (!o) return;
+  BUSCA[g.dataset.q] = o.dataset.v; pintarBuscador();
+  if (BUSCA.para && BUSCA.ocasion && BUSCA.pres && g.dataset.q === 'pres') $('#res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+$('#res').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
+
+function pintarTodo(d) {
   CFG = d.config || {}; PRODS = d.productos || [];
   paintConfig(); paintCollage(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
-}).catch(() => { $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
+  if (typeof pintarBuscador === 'function') pintarBuscador();
+}
+// La página ya llega con el catálogo (así la leen Google y las IAs); luego se refresca por si algo cambió
+if (window.__INICIAL) pintarTodo(window.__INICIAL);
+if (window.__ABRIR) setTimeout(() => openProduct(window.__ABRIR), 50);
+fetch('/api/catalogo', { cache: 'no-store' }).then((r) => r.json()).then(pintarTodo)
+  .catch(() => { if (!window.__INICIAL) $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No pudimos cargar el catálogo</h3><p>Intenta de nuevo en un momento.</p></div>`; });
 </script>
 </body>
 </html>

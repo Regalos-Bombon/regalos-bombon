@@ -1,0 +1,27 @@
+# Regalos Bombón — bienvenidos buscadores y asistentes de IA
+User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /tablero
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://regalosbombon.com/sitemap.xml
