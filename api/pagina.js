@@ -2,7 +2,7 @@
 // Así Google, WhatsApp/Facebook (vista previa) y los asistentes de IA ven los productos sin tener que correr JavaScript.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { readData } from './_lib.js';
+import { readData, ordenCatalogo } from './_lib.js';
 
 const SITIO = 'https://regalosbombon.com';
 let PLANTILLA = null;
@@ -106,7 +106,7 @@ function seo({ titulo, descripcion, url, imagen, ld, tipo = 'website' }) {
 // Apartados de la página, cada uno con su propia dirección (regalosbombon.com/catalogo, /ofertas, …)
 export const PAGINAS = {
   inicio: { ruta: '/', titulo: 'Regalos Bombón · Tienda de regalos y envolturas en Guadalupe, N.L.',
-    descripcion: 'Cajas, bolsas y papel de regalo, moños, tarjetas, regalitos y accesorios UGREEN en Guadalupe, Nuevo León (Monterrey). Te envolvemos tu regalo al momento. Aparta en línea o pide por WhatsApp.' },
+    descripcion: 'Envolturas y regalos en Guadalupe, Nuevo León (Monterrey): te envolvemos tu regalo al momento. Papel, bolsas y cajas de regalo, moños, tarjetas y regalitos. Aparta en línea o pide por WhatsApp.' },
   catalogo: { ruta: '/catalogo', titulo: 'Catálogo de regalos y envolturas · Regalos Bombón',
     descripcion: 'Todo lo que tenemos en Regalos Bombón: cajas y bolsas de regalo, papel para envolver, moños, tarjetas, regalitos y UGREEN, con precios. Aparta en línea.' },
   ofertas: { ruta: '/ofertas', titulo: 'Ofertas y producto de la semana · Regalos Bombón',
@@ -135,7 +135,7 @@ export async function GET(request) {
     return new Response(plantilla(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   }
   const { config } = data;
-  const productos = data.productos.filter((x) => !x.oculto).sort((a, b) => (b.creado || 0) - (a.creado || 0));
+  const productos = data.productos.filter((x) => !x.oculto).sort(ordenCatalogo);
   const { ayudaWhatsapp, ...configPublica } = config;
 
   let p = null;

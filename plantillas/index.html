@@ -401,13 +401,13 @@ a.card{color:inherit;text-decoration:none}
   </div>
   <nav class="menu" aria-label="Apartados de la tienda"><div class="wrap" id="menu">
     <a href="/" data-p="inicio">Inicio</a>
+    <a href="/envolturas" data-p="envolturas">🎀 Envolturas</a>
     <a href="/catalogo" data-p="catalogo">🛍️ Catálogo</a>
-    <a href="/ofertas" data-p="ofertas" id="navOf" style="display:none">🏷️ Ofertas</a>
     <a href="/que-regalo" data-p="que-regalo">🎁 ¿Qué regalo?</a>
     <a href="/mensaje">💌 Mensaje sorpresa</a>
-    <a href="/ugreen" data-p="ugreen" id="navUg" style="display:none">🔌 UGREEN</a>
-    <a href="/envolturas" data-p="envolturas">🎀 Envolturas</a>
+    <a href="/ofertas" data-p="ofertas" id="navOf" style="display:none">🏷️ Ofertas</a>
     <a href="/visitanos" data-p="visitanos">📍 Visítanos</a>
+    <a href="/ugreen" data-p="ugreen" id="navUg" style="display:none">🔌 UGREEN</a>
   </div></nav>
 </header>
 
@@ -440,14 +440,30 @@ a.card{color:inherit;text-decoration:none}
       <span class="eyebrow">Bienvenido</span>
       <h2>¿Qué estás buscando?</h2>
       <div class="tiles">
-        <a class="tile" href="/catalogo"><i>🛍️</i><b>Catálogo</b><span>Todo lo que tenemos, con precios</span></a>
-        <a class="tile" href="/ofertas" id="tileOf" style="display:none"><i>🏷️</i><b>Ofertas</b><span>Precios especiales y producto de la semana</span></a>
+        <a class="tile" href="/envolturas"><i>🎀</i><b>Envolturas</b><span>Tráelo o escógelo aquí: te lo envolvemos al momento</span></a>
+        <a class="tile" href="/catalogo"><i>🛍️</i><b>Catálogo</b><span>Papel, bolsas, cajas, moños y regalos, con precios</span></a>
         <a class="tile" href="/que-regalo"><i>🎁</i><b>¿Qué regalo?</b><span>Te ayudamos a escoger en 3 preguntas</span></a>
         <a class="tile" href="/mensaje"><i>💌</i><b>Mensaje sorpresa</b><span>Un video o audio para tu regalo, con QR</span></a>
-        <a class="tile tug" href="/ugreen" id="tileUg" style="display:none"><i>🔌</i><b>UGREEN</b><span>Distribuidores oficiales: cargadores y cables</span></a>
-        <a class="tile" href="/envolturas"><i>🎀</i><b>Envolturas</b><span>Te lo envolvemos al momento</span></a>
+        <a class="tile" href="/ofertas" id="tileOf" style="display:none"><i>🏷️</i><b>Ofertas</b><span>Precios especiales y producto de la semana</span></a>
         <a class="tile" href="/visitanos"><i>📍</i><b>Visítanos</b><span>Dirección, horario y cómo llegar</span></a>
         <a class="tile wa" data-wa href="/visitanos"><i>💬</i><b>WhatsApp</b><span>Pregúntanos lo que buscas</span></a>
+        <a class="tile tug" href="/ugreen" id="tileUg" style="display:none"><i>🔌</i><b>UGREEN</b><span>Distribuidores oficiales: cargadores y cables</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrapsec" id="envolturas" data-en="inicio envolturas">
+    <svg class="ribbon"><use href="#i-bow"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Servicio de envoltura</span>
+        <h2>Tráelo o escógelo aquí: nosotros lo envolvemos</h2>
+        <p>Papeles, bolsas, cajas, moños y listones para cumpleaños, bodas, bautizos, Navidad y cualquier ocasión. Envolvemos con el cuidado de siempre.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><i>1</i><div><b>Escoge tu papel o bolsa</b><span>Tenemos estilos para cada ocasión.</span></div></div>
+        <div class="step"><i>2</i><div><b>Elige moño y tarjeta</b><span>Le damos el toque final.</span></div></div>
+        <div class="step"><i>3</i><div><b>Llévatelo listo</b><span>Al momento, o apártalo por WhatsApp.</span></div></div>
       </div>
     </div>
   </section>
@@ -544,21 +560,6 @@ a.card{color:inherit;text-decoration:none}
     </div>
   </section>
 
-  <section class="sec wrapsec" id="envolturas" data-en="envolturas">
-    <svg class="ribbon"><use href="#i-bow"/></svg>
-    <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow">Servicio de envoltura</span>
-        <h2>Tráelo o escógelo aquí: nosotros lo envolvemos</h2>
-        <p>Papeles, bolsas, cajas, moños y listones para cumpleaños, bodas, bautizos, Navidad y cualquier ocasión. Envolvemos con el cuidado de siempre.</p>
-      </div>
-      <div class="steps reveal">
-        <div class="step"><i>1</i><div><b>Escoge tu papel o bolsa</b><span>Tenemos estilos para cada ocasión.</span></div></div>
-        <div class="step"><i>2</i><div><b>Elige moño y tarjeta</b><span>Le damos el toque final.</span></div></div>
-        <div class="step"><i>3</i><div><b>Llévatelo listo</b><span>Al momento, o apártalo por WhatsApp.</span></div></div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="visitanos" data-en="visitanos">
     <div class="wrap visit">
@@ -589,7 +590,7 @@ a.card{color:inherit;text-decoration:none}
 </main>
 
 <footer>
-  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/catalogo">Catálogo</a><a href="/ofertas">Ofertas</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/ugreen">UGREEN</a><a href="/envolturas">Envolturas</a><a href="/visitanos">Visítanos</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span class="pie-redes"><a id="pFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg></a><a id="pIg" href="#" target="_blank" rel="noopener" aria-label="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><button type="button" onclick="recomendar()" aria-label="Recomendar la página">📤</button></span></div>
+  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/envolturas">Envolturas</a><a href="/catalogo">Catálogo</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/ofertas">Ofertas</a><a href="/visitanos">Visítanos</a><a href="/ugreen">UGREEN</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span class="pie-redes"><a id="pFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg></a><a id="pIg" href="#" target="_blank" rel="noopener" aria-label="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><button type="button" onclick="recomendar()" aria-label="Recomendar la página">📤</button></span></div>
 </footer>
 
 <a class="fab" data-wa href="/visitanos" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -716,6 +717,9 @@ function paintCollage() {
 }
 
 const esUgreen = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`);
+// Primero envolturas, luego regalos, al final UGREEN
+const ES_ENVOLTURA = /papel|envolt|bolsa|caja|moño|mono|listón|liston|tarjeta|celof|cinta|etiqueta/i;
+const rango = (p) => esUgreen(p) ? 2 : ES_ENVOLTURA.test(`${p.categoria || ''} ${p.nombre}`) ? 0 : 1;
 const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
 const descuento = (p) => Math.round((1 - p.precio / p.precio_antes) * 100);
 const precioHTML = (p) => enOferta(p) ? `<span class="price oferta"><s>${fmt(p.precio_antes)}</s>${fmt(p.precio)}</span>` : `<span class="price">${fmt(p.precio)}</span>`;
@@ -762,7 +766,9 @@ function verOfertas() { cat = 'Ofertas'; q = ''; $('#q').value = ''; paintChips(
 function verUgreen() { cat = 'UGREEN'; q = ''; $('#q').value = ''; paintChips(); paintGrid(); ir('/catalogo'); }
 function paintChips() {
   const usadas = new Set(PRODS.map((p) => p.categoria).filter((c) => c && c !== 'UGREEN'));
-  const cats = ['Todos', ...(PRODS.some((p) => enOferta(p) && p.disponible !== false) ? ['Ofertas'] : []), ...(PRODS.some(esUgreen) ? ['UGREEN'] : []), ...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))];
+  const tipos = [...(CFG.categorias || []).filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !(CFG.categorias || []).includes(c))]
+    .sort((a, b) => rango({ categoria: a, nombre: '' }) - rango({ categoria: b, nombre: '' }));
+  const cats = ['Todos', ...(PRODS.some((p) => enOferta(p) && p.disponible !== false) ? ['Ofertas'] : []), ...tipos, ...(PRODS.some(esUgreen) ? ['UGREEN'] : [])];
   $('#chips').style.display = cats.length > 2 ? '' : 'none';
   $('#chips').innerHTML = cats.map((c) => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
 }
@@ -1077,7 +1083,7 @@ document.querySelectorAll('#buscador .opts').forEach((g) => g.addEventListener('
 $('#res').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
 
 function pintarTodo(d) {
-  CFG = d.config || {}; PRODS = d.productos || [];
+  CFG = d.config || {}; PRODS = (d.productos || []).slice().sort((a, b) => rango(a) - rango(b) || (b.creado || 0) - (a.creado || 0));
   paintConfig(); paintCollage(); paintOfertas(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
   if (typeof pintarBuscador === 'function') pintarBuscador();
 }

@@ -52,6 +52,11 @@ export const productoAgregar = async (p) => limpiaProducto(await db('producto_ag
 export const productoEditar = async (id, cambios) => limpiaProducto(await db('producto_editar', { id, ...cambios }));
 export const productoBorrar = (id) => db('producto_borrar', { id });
 
+// ---- Orden del catálogo: primero envolturas, luego regalos, al final UGREEN ----
+const ENVOLTURA = /papel|envolt|bolsa|caja|moño|mono|listón|liston|tarjeta|celof|cinta|etiqueta/i;
+export const rangoProducto = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`) ? 2 : ENVOLTURA.test(`${p.categoria || ''} ${p.nombre}`) ? 0 : 1;
+export const ordenCatalogo = (a, b) => rangoProducto(a) - rangoProducto(b) || (b.creado || 0) - (a.creado || 0);
+
 // ---- Mensajes sorpresa ----
 export const CODIGO = /^[A-HJKMNP-Z2-9]{7}$/;
 export const mensajeCrear = (m) => db('mensaje_crear', m);
