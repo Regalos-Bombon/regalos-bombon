@@ -28,6 +28,21 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
 
+/* ---------- temporadas: la página se viste según la fecha ---------- */
+body[data-tema="navidad"]{--bg:#FFFCF8;--blush:#FBECE8;--wine:#B3202E;--wine-d:#8E1824;--gold:#1F7A4D;--line:#F0E0DA}
+body[data-tema="sanvalentin"]{--bg:#FFF8FA;--blush:#FDE4EC;--wine:#D6336C;--wine-d:#B02456;--gold:#E8590C;--line:#F6DCE5}
+body[data-tema="madres"]{--bg:#FFFAFC;--blush:#F9E6F0;--wine:#B4508B;--wine-d:#933E71;--gold:#5E8C4A;--line:#F0DFE8}
+body[data-tema="clases"]{--bg:#F8FBFF;--blush:#E6F0FB;--wine:#2B6CB0;--wine-d:#1F5590;--gold:#D99100;--line:#DCE7F3}
+body[data-tema="navidad"] .top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;pointer-events:none;
+  background:radial-gradient(circle,#D7263D 2.6px,transparent 3.4px) 0 0/34px 8px,radial-gradient(circle,#2E9E5B 2.6px,transparent 3.4px) 11px 0/34px 8px,radial-gradient(circle,#F2B705 2.6px,transparent 3.4px) 22px 0/34px 8px}
+.decor{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.decor i{position:absolute;top:-6vh;display:block;animation:caer linear infinite;will-change:transform}
+.decor i svg{width:100%;height:100%;display:block}
+.decor.sube i{top:auto;bottom:-6vh;animation-name:subir}
+@keyframes caer{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(28px,55vh,0) rotate(180deg)}100%{transform:translate3d(-10px,112vh,0) rotate(360deg)}}
+@keyframes subir{0%{transform:translate3d(0,0,0) scale(.9)}50%{transform:translate3d(-22px,-55vh,0) scale(1.05)}100%{transform:translate3d(14px,-112vh,0) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.decor{display:none}}
+
 /* ---------- aviso de temporada ---------- */
 .aviso{display:none;text-align:center;padding:11px 16px;font-weight:700;font-size:.98rem;line-height:1.35;color:#fff;background:var(--wine)}
 .aviso.on{display:block}
@@ -242,10 +257,16 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-9-9.3C1.9 7.2 4.2 4 7.5 4c2 0 3.4 1.1 4.5 2.6C13.1 5.1 14.5 4 16.5 4 19.8 4 22.1 7.2 21 10.7 19.5 15.4 12 20 12 20Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
+  <symbol id="d-navidad" viewBox="0 0 24 24"><g fill="none" stroke="#A9BCD0" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></g></symbol>
+  <symbol id="d-sanvalentin" viewBox="0 0 24 24"><path fill="#E8578A" d="M12 21s-7.5-4.6-9-9.3C1.9 8.2 4.2 5 7.5 5c2 0 3.4 1.1 4.5 2.6C13.1 6.1 14.5 5 16.5 5 19.8 5 22.1 8.2 21 11.7 19.5 16.4 12 21 12 21Z"/></symbol>
+  <symbol id="d-madres" viewBox="0 0 24 24"><g fill="#E7A1C4"><circle cx="12" cy="6" r="4.2"/><circle cx="18" cy="11" r="4.2"/><circle cx="15.5" cy="18" r="4.2"/><circle cx="8.5" cy="18" r="4.2"/><circle cx="6" cy="11" r="4.2"/></g><circle cx="12" cy="13" r="3" fill="#F5C842"/></symbol>
+  <symbol id="d-clases" viewBox="0 0 24 24"><path fill="#F2B705" d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
 <div class="aviso" id="aviso" role="note"><span id="avisoTxt"></span><a href="#catalogo">Ver catálogo →</a></div>
+
+<div class="decor" id="decor" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -260,7 +281,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="reveal">
         <div class="logo"><span>Regalos Bombón</span><img src="/regalo.svg" alt=""></div>
-        <span class="eyebrow" style="display:flex">Guadalupe, Nuevo León</span>
+        <span class="eyebrow" style="display:flex" id="heroEyebrow">Guadalupe, Nuevo León</span>
         <h1>Si quieres que tu regalo se vea <em>fregón</em>, envuélvelo en Regalos Bombón</h1>
         <p class="lead" data-f="lema">Detalles hechos con cariño para cada ocasión</p>
         <div class="ctas">
@@ -272,7 +293,7 @@ dialog::backdrop{background:rgba(30,18,16,.55);backdrop-filter:blur(3px)}
         <div class="c c1"><div class="ph"><img src="/regalo.svg" alt=""></div></div>
         <div class="c c2"><div class="ph"><img src="/regalo.svg" alt=""></div></div>
         <div class="c c3"><div class="ph"><img src="/regalo.svg" alt=""></div></div>
-        <div class="seal">Envolvemos tu regalo al momento</div>
+        <div class="seal" id="seal">Envolvemos tu regalo al momento</div>
       </div>
     </div>
   </section>
@@ -380,6 +401,41 @@ let CFG = {}, PRODS = [], cat = 'Todos', q = '';
 const waLink = (msg) => CFG.whatsapp ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}` : null;
 const phImg = () => `<div class="ph"><img src="/regalo.svg" alt=""></div>`;
 
+/* ---------- temporadas ---------- */
+// Si la señora prende un aviso de temporada en el panel, manda ese tema; si no, va por la fecha.
+const TEMAS = {
+  navidad: { eyebrow: 'Temporada navideña · Guadalupe, N.L.', seal: 'Envolvemos tus regalos de Navidad', n: [18, 30] },
+  sanvalentin: { eyebrow: 'Amor y Amistad · Guadalupe, N.L.', seal: 'Detalles para el amor y la amistad', n: [12, 20], sube: true },
+  madres: { eyebrow: 'Día de las Madres · Guadalupe, N.L.', seal: 'Regalos bien envueltos para mamá', n: [12, 20] },
+  clases: { eyebrow: 'Regreso a clases · Guadalupe, N.L.', seal: 'Detalles para maestros y amigos', n: [10, 16] },
+};
+function temaPorFecha(d = new Date()) {
+  const m = d.getMonth() + 1, dia = d.getDate();
+  if (m === 12 || (m === 1 && dia <= 6)) return 'navidad';
+  if (m === 2 && dia <= 14) return 'sanvalentin';
+  if ((m === 4 && dia >= 25) || (m === 5 && dia <= 10)) return 'madres';
+  if ((m === 8 && dia >= 10) || (m === 9 && dia <= 5)) return 'clases';
+  return '';
+}
+function aplicarTema() {
+  const av = CFG.aviso || {};
+  const t = av.activo && TEMAS[av.tema] ? av.tema : temaPorFecha();
+  document.body.dataset.tema = t;
+  const info = TEMAS[t], decor = $('#decor');
+  decor.innerHTML = ''; decor.classList.toggle('sube', !!info?.sube);
+  if (!info) return;
+  $('#heroEyebrow').textContent = info.eyebrow;
+  $('#seal').textContent = info.seal;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const n = innerWidth < 700 ? info.n[0] : info.n[1];
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const tam = 10 + Math.random() * 14, dur = 10 + Math.random() * 12, op = .35 + Math.random() * .45;
+    h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${tam.toFixed(0)}px;height:${tam.toFixed(0)}px;opacity:${op.toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s"><svg><use href="#d-${t}"/></svg></i>`;
+  }
+  decor.innerHTML = h;
+}
+
 function paintConfig() {
   document.querySelectorAll('[data-f]').forEach((el) => { const v = CFG[el.dataset.f]; if (v) el.textContent = v; });
   if (CFG.nombre) document.title = CFG.nombre + ' · Regalos y envolturas' + (CFG.ciudad ? ' en ' + CFG.ciudad : '');
@@ -388,6 +444,7 @@ function paintConfig() {
   if (!CFG.whatsapp) $('.fab').style.display = 'none';
   const av = CFG.aviso || {};
   if (av.activo && av.texto) { $('#avisoTxt').textContent = av.texto; $('#aviso').className = 'aviso on ' + (av.tema || ''); }
+  aplicarTema();
   if (!CFG.direccion) $('#r-dir').style.display = 'none';
   if (CFG.mapa) { $('#mapa').href = CFG.mapa; $('#mapa').style.display = 'inline'; }
   if (CFG.telefono) { $('#tel').textContent = CFG.telefono.replace(/^52/, '').replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3'); $('#tel').href = 'tel:+' + (CFG.telefono.length === 10 ? '52' + CFG.telefono : CFG.telefono); }
