@@ -7,7 +7,7 @@ export async function GET() {
       .filter((p) => !p.oculto)
       .sort(ordenCatalogo);
     const { ayudaWhatsapp, ...config } = data.config;
-    return json({ config, productos }, 200, {
+    return json({ config, productos, galeria: data.galeria }, 200, {
       'cache-control': 'public, max-age=0, s-maxage=5, stale-while-revalidate=30',
     });
   } catch (e) {

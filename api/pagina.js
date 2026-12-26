@@ -117,6 +117,8 @@ export const PAGINAS = {
     descripcion: 'Somos distribuidores oficiales de UGREEN: cargadores, cables, power banks y accesorios originales en Guadalupe, Nuevo León.' },
   envolturas: { ruta: '/envolturas', titulo: 'Servicio de envoltura de regalos al momento · Regalos Bombón',
     descripcion: 'Tráelo o escógelo aquí y te lo envolvemos al momento: papel, bolsas, cajas, moños y tarjetas para cualquier ocasión en Guadalupe, N.L.' },
+  beneficios: { ruta: '/beneficios', titulo: 'Tarjeta de sellos, tarjetas de regalo y recordatorios · Regalos Bombón',
+    descripcion: 'Junta sellos y tu envoltura sale gratis, regala una tarjeta de regalo y apunta tus fechas importantes: te avisamos por WhatsApp antes.' },
   visitanos: { ruta: '/visitanos', titulo: 'Dirección y horario · Regalos Bombón, Guadalupe, N.L.',
     descripcion: 'Gral. Plutarco Elías Calles 313, Col. Azteca, Guadalupe, N.L. Lunes a sábado de 11 a 9, domingo de 1 a 9. Escríbenos por WhatsApp.' },
 };
@@ -171,7 +173,7 @@ export async function GET(request) {
   html = html.replace('<body>', `<body data-pag="${pag}">`);
   html = entre(html, 'GRID', productos.length ? productos.map(tarjeta).join('') : '<div class="skel"></div>');
   html = entre(html, 'UGRID', productos.filter(esUgreen).map(tarjeta).join(''));
-  html = html.replace('<!--DATOS-->', `<script>window.__INICIAL=${json({ config: configPublica, productos })};${p ? `window.__ABRIR=${json(p.id)};` : ''}</script>`);
+  html = html.replace('<!--DATOS-->', `<script>window.__INICIAL=${json({ config: configPublica, productos, galeria: data.galeria })};${p ? `window.__ABRIR=${json(p.id)};` : ''}</script>`);
 
   return new Response(html, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=30, stale-while-revalidate=300' },

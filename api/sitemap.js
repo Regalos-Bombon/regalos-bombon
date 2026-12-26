@@ -10,7 +10,7 @@ export async function GET() {
   const ultimo = Math.max(0, ...productos.map((p) => p.editado || p.creado || 0));
   const urls = [
     `<url><loc>${SITIO}/</loc><lastmod>${fecha(ultimo)}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
-    ...['catalogo', 'ofertas', 'que-regalo', 'ugreen', 'envolturas', 'visitanos'].map((r) => `<url><loc>${SITIO}/${r}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
+    ...['envolturas', 'catalogo', 'que-regalo', 'beneficios', 'ofertas', 'visitanos', 'ugreen'].map((r) => `<url><loc>${SITIO}/${r}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${SITIO}/mensaje</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     ...productos.map((p) => `<url><loc>${SITIO}/producto/${encodeURIComponent(p.id)}</loc><lastmod>${fecha(p.editado || p.creado)}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`),
   ];

@@ -131,6 +131,30 @@ input.field:focus{border-color:var(--pink)}
 .fila .bar{height:12px;border-radius:999px;background:var(--pink-l);margin-top:5px;overflow:hidden}
 .fila .bar i{display:block;height:100%;background:var(--pink)}
 .nada{color:var(--muted);font-size:1rem}
+.ped .rec{background:#FFF4D6;color:#7A5300;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:800;font-size:1.05rem}
+.ped .wa.listo{grid-column:1/-1;background:var(--green);color:#fff;font-size:1.15rem;min-height:70px}
+#hoja{position:fixed;inset:0;background:rgba(30,20,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:60}
+#hoja.on{display:flex}
+#hoja>div{background:#fff;width:min(640px,100%);border-radius:28px 28px 0 0;padding:26px 20px 34px;text-align:center}
+#hoja h2{font-size:1.5rem;margin-bottom:6px}
+.sel-circ{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.sel-circ span{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-size:1.8rem;background:#fff}
+.sel-circ span.on{border:0;background:var(--pink);color:#fff}
+.cli{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;margin-top:16px;text-align:center}
+.cli b{font-size:1.4rem;display:block}
+.cli .num{font-size:1.15rem;font-weight:800;color:var(--muted)}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.montos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.montos button{min-height:72px;border-radius:20px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:1.35rem}
+.montos button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.tj{background:linear-gradient(135deg,#C92F82,#8E1A58);color:#fff;border-radius:24px;padding:22px;margin:14px 0;text-align:left}
+.tj small{opacity:.85;font-weight:700}
+.tj b{display:block;font-size:2.2rem;line-height:1.1;margin:6px 0}
+.tj code{font-size:1.3rem;font-weight:800;letter-spacing:.08em}
+.galp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.galp div{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.galp img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.galp button{width:100%;min-height:56px;font-weight:800;font-size:1rem;color:var(--red)}
 .mitem{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
 .mitem b{display:block;font-size:1.15rem}
 .mitem span{color:var(--muted);font-size:1rem}
@@ -234,6 +258,10 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <button class="big b-money" onclick="go('s-ventas')"><span class="ic">💵</span><span>Ventas de hoy<small id="ventasTxt">Anotar lo que vende</small></span></button>
   <button class="big b-pink" onclick="nuevo()"><span class="ic">📷</span><span>Subir un producto nuevo<small>Con foto y precio</small></span></button>
   <button class="big b-white" onclick="go('s-list')"><span class="ic">🎁</span><span>Ver mis productos<small id="cuenta">Cambiar precio o si ya no hay</small></span></button>
+  <button class="big b-white" style="position:relative" onclick="go('s-rec')"><span class="ic">📅</span><span>Recordatorios<small id="recTxt">Fechas de clientes para avisarles</small></span><i class="nbadge" id="recBadge"></i></button>
+  <button class="big b-white" onclick="go('s-sellos')"><span class="ic">⭐</span><span>Sellos de clientes<small>Poner sellos y dar la envoltura gratis</small></span></button>
+  <button class="big b-white" onclick="go('s-tarj')"><span class="ic">🎁</span><span>Tarjetas de regalo<small>Hacer una tarjeta o cobrar con ella</small></span></button>
+  <button class="big b-white" onclick="go('s-gal')"><span class="ic">📸</span><span>Fotos de envolturas<small>Las que salen en “Así envolvemos”</small></span></button>
   <button class="big b-white" onclick="go('s-stats')"><span class="ic">📊</span><span>Estadísticas<small>Cuánta gente ve su página y qué le interesa</small></span></button>
   <button class="big b-white" onclick="go('s-msj')"><span class="ic">💌</span><span>Mensajes sorpresa<small id="msjTxt">Etiquetas con QR de los clientes</small></span></button>
   <button class="big b-white" onclick="go('s-surtir')"><span class="ic">🛒</span><span>Lo que falta surtir<small id="surtirTxt">Lista para ir a comprar</small></span></button>
@@ -392,6 +420,62 @@ label.lbl{display:block;font-weight:800;font-size:1rem;margin:16px 0 6px}
   <div id="list"></div>
 </section>
 
+<!-- ===== RECORDATORIOS ===== -->
+<section class="screen" id="s-rec">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Recordatorios 📅</h1>
+  <p class="sub">Clientes que apuntaron una fecha en la página. Unos días antes, mándeles WhatsApp para ofrecerles su regalo.</p>
+  <div id="recList"><p class="sub">Cargando…</p></div>
+</section>
+
+<!-- ===== SELLOS ===== -->
+<section class="screen" id="s-sellos">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Sellos de clientes ⭐</h1>
+  <p class="sub">Cada pedido que se entrega por la página suma un sello solo. Aquí puede poner sellos de lo que compran en la tienda. Con 10 sellos, la envoltura es gratis.</p>
+  <label class="lbl">WhatsApp del cliente</label>
+  <input class="field" id="selTel" inputmode="numeric" placeholder="10 números" maxlength="14">
+  <button class="btn btn-pink" onclick="buscarSellos()">🔎 Buscar</button>
+  <div id="selCli"></div>
+</section>
+
+<!-- ===== TARJETAS DE REGALO ===== -->
+<section class="screen" id="s-tarj">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Tarjetas de regalo 🎁</h1>
+  <div class="fila2">
+    <button class="btn btn-pink" onclick="tjModo('nueva')">➕ Hacer una</button>
+    <button class="btn btn-white" onclick="tjModo('cobrar')">💳 Cobrar con una</button>
+  </div>
+  <div id="tjNueva" style="display:none">
+    <h2 class="sec" style="margin-top:22px">¿De cuánto es la tarjeta?</h2>
+    <div class="montos" id="tjMontos"><button data-m="100">$100</button><button data-m="200">$200</button><button data-m="300">$300</button><button data-m="500">$500</button></div>
+    <label class="lbl">Para (opcional)</label><input class="field" id="tjPara" maxlength="40" placeholder="Ej. Ana">
+    <label class="lbl">De parte de (opcional)</label><input class="field" id="tjDe" maxlength="40" placeholder="Ej. Luis">
+    <button class="btn btn-pink" onclick="tjCrear()">✅ Hacer la tarjeta</button>
+  </div>
+  <div id="tjCobrar" style="display:none">
+    <label class="lbl" style="margin-top:22px">Código de la tarjeta</label>
+    <input class="field" id="tjCod" placeholder="RB-ABCD-EFGH" style="text-transform:uppercase">
+    <button class="btn btn-pink" onclick="tjBuscar()">🔎 Ver saldo</button>
+  </div>
+  <div id="tjRes"></div>
+  <h2 class="sec" style="margin-top:28px">Tarjetas hechas</h2>
+  <div id="tjList"></div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section class="screen" id="s-gal">
+  <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
+  <h1>Fotos de envolturas 📸</h1>
+  <p class="sub">Suba fotos de regalos que envolvió. Salen en la página en “Así envolvemos”.</p>
+  <button class="btn btn-pink" onclick="$('#inGalEnv').click()">📷 Subir una foto</button>
+  <input type="file" accept="image/*" id="inGalEnv" hidden>
+  <div class="galp" id="galList"></div>
+</section>
+
+<div id="hoja" onclick="if (event.target === this) this.classList.remove('on')"><div id="hojaIn"></div></div>
+
 <!-- ===== ESTADÍSTICAS ===== -->
 <section class="screen" id="s-stats">
   <button class="back" onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Regresar</button>
@@ -480,6 +564,10 @@ function go(id) {
   if (id === 's-ventas') { pintarVentas(); cargarCuaderno().then(pintarVentas).catch(() => {}); }
   if (id === 's-msj') cargarMensajes();
   if (id === 's-stats') cargarStats();
+  if (id === 's-rec') cargarRec();
+  if (id === 's-sellos') { $('#selCli').innerHTML = ''; $('#selTel').value = ''; }
+  if (id === 's-tarj') { tjModo(null); cargarTarjetas(); }
+  if (id === 's-gal') cargarGaleria();
   if (id === 's-aviso') pintarCupon();
   if (id === 's-surtir') { pintarSurtir(); cargarCuaderno().then(pintarSurtir).catch(() => {}); }
   if (id === 's-aviso') pintarAviso();
@@ -598,11 +686,12 @@ function pintarPedidos() {
       ${p.estado === 'cancelado' ? '<p class="tag no" style="margin-bottom:10px">Cancelado</p>' : ''}
       <ul>${p.items.map((i) => `<li><span><i>${i.cant} ×</i> ${esc(i.nombre)}</span><span>${i.precio != null ? fmt(i.precio * i.cant) : '—'}</span></li>`).join('')}</ul>
       <div class="total"><span>Total</span><span>${p.total != null ? fmt(p.total) : 'Falta precio'}</span></div>
+      ${p.recoger ? `<div class="rec">🕒 Pasa: ${esc(p.recoger)}</div>` : ''}
       ${p.nota ? `<div class="nota">📝 ${esc(p.nota)}</div>` : ''}
       ${p.mensaje ? `<div class="msj">💌 Lleva mensaje sorpresa<a href="/mensaje?etiqueta=${esc(p.mensaje)}" target="_blank">🖨️ Etiqueta</a></div>` : ''}
       <div class="pacts">
         ${p.estado !== 'entregado' && p.estado !== 'cancelado' ? sig : ''}
-        <a class="wa" href="https://wa.me/${esc(p.telefono)}?text=${encodeURIComponent(msg)}" target="_blank">💬 WhatsApp</a>
+        <a class="wa ${p.estado === 'listo' ? 'listo' : ''}" href="https://wa.me/${esc(p.telefono)}?text=${encodeURIComponent(msg)}" target="_blank">${p.estado === 'listo' ? '📲 Avisarle que ya está listo' : '💬 WhatsApp'}</a>
         <a href="tel:+${esc(p.telefono)}">📞 Llamar</a>
         ${p.estado === 'nuevo' || p.estado === 'listo' ? '<button class="canc" data-e="cancelado">Cancelar pedido</button>' : ''}
         ${p.estado === 'entregado' || p.estado === 'cancelado' ? sig : ''}
@@ -625,7 +714,14 @@ $('#pedList').addEventListener('click', async (e) => {
     const i = PEDIDOS.findIndex((x) => x.id === id); PEDIDOS[i] = r.pedido;
     nuevosAntes = PEDIDOS.filter((p) => p.estado === 'nuevo').length;
     const msg = { listo: 'Listo. Ahora mándele WhatsApp para avisarle.', entregado: '¡Pedido entregado!', cancelado: 'Pedido cancelado', nuevo: 'Lo regresé a nuevos' }[estado];
-    toast(msg); pintarPedidos();
+    if (estado === 'listo') {
+      const p = PEDIDOS[i], uno = p.nombre.split(' ')[0];
+      const txt = `Hola ${uno}, le escribo de Regalos Bombón 🎁. Su pedido #${p.folio} ya está listo${p.recoger ? '' : ', puede pasar por él cuando guste'}. ¡Lo esperamos! 🎀`;
+      hoja(`<h2>✅ Pedido #${p.folio} listo</h2><p class="sub">¿Le avisamos a ${esc(uno)} por WhatsApp?</p>
+        <a class="btn btn-green" href="https://wa.me/${esc(p.telefono)}?text=${encodeURIComponent(txt)}" target="_blank" onclick="cerrarHoja()">📲 Sí, avisarle</a>
+        <button class="btn btn-white" onclick="cerrarHoja()">Ahorita no</button>`);
+    } else toast(msg);
+    pintarPedidos();
     if (estado === 'entregado' || PEDIDOS[i]?.estado === 'nuevo') cargarCuaderno().catch(() => {});
   } catch (x) { toast(x.message); }
   finally { busy(false); }
@@ -933,6 +1029,148 @@ async function editar(id, cambios, msg) {
 const enOferta = (p) => p.precio != null && p.precio_antes != null && p.precio_antes > p.precio;
 function actualizar(prod) { const i = DATA.productos.findIndex((x) => x.id === prod.id); if (i >= 0) DATA.productos[i] = prod; }
 
+/* ---------- hoja de abajo ---------- */
+function hoja(html) { $('#hojaIn').innerHTML = html; $('#hoja').classList.add('on'); }
+function cerrarHoja() { $('#hoja').classList.remove('on'); }
+const telBonito = (t) => String(t || '').replace(/^52/, '').replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3');
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/* ---------- recordatorios ---------- */
+let RECS = [];
+async function contarRec() {
+  try {
+    RECS = (await api('recordatorios')).recordatorios || [];
+    const n = RECS.filter((r) => r.dias <= 7 && !r.avisado).length;
+    $('#recBadge').textContent = n || ''; $('#recBadge').style.display = n ? 'grid' : 'none';
+    $('#recTxt').textContent = n ? `${n} para avisar esta semana` : 'Fechas de clientes para avisarles';
+  } catch {}
+}
+async function cargarRec() {
+  await contarRec();
+  if (!RECS.length) { $('#recList').innerHTML = '<p class="sub" style="text-align:center;margin-top:30px">Todavía no hay fechas. Los clientes las apuntan en la página, en Beneficios.</p>'; return; }
+  $('#recList').innerHTML = RECS.map((r) => {
+    const uno = r.nombre.split(' ')[0], cuando = r.dias === 0 ? 'es HOY' : r.dias === 1 ? 'es mañana' : `en ${r.dias} días`;
+    const txt = `Hola ${uno}, le escribo de Regalos Bombón 🎁. Le recuerdo que el ${r.dia} de ${MESES[r.mes - 1]} es ${r.ocasion ? 'el ' + r.ocasion.toLowerCase() + ' de ' : 'la fecha de '}${r.para}. ¿Le apartamos algo o se lo envolvemos? 🎀`;
+    return `<div class="mitem" data-id="${esc(r.id)}" data-anio="${r.anio}" style="${r.dias <= 7 && !r.avisado ? 'border-color:var(--pink)' : ''}">
+      <b>${esc(r.ocasion || 'Fecha')} de ${esc(r.para)}</b>
+      <span>${r.dia} de ${MESES[r.mes - 1]} · <strong>${cuando}</strong><br>Cliente: ${esc(r.nombre)} · ${telBonito(r.telefono)}${r.avisado ? '<br>✅ Ya le avisó este año' : ''}</span>
+      <div class="acts">
+        <a href="https://wa.me/${esc(r.telefono)}?text=${encodeURIComponent(txt)}" target="_blank" data-avisar style="background:var(--green);color:#fff;border-color:var(--green)">📲 Avisarle</a>
+        ${r.avisado ? '' : '<button data-ya>✓ Ya le avisé</button>'}
+        <button class="a-del" data-borrar>🗑️ Borrar</button>
+      </div></div>`;
+  }).join('');
+}
+$('#recList').addEventListener('click', async (e) => {
+  const it = e.target.closest('.mitem'); if (!it) return;
+  const id = it.dataset.id, anio = Number(it.dataset.anio);
+  if (e.target.closest('[data-avisar]')) { setTimeout(() => api('recordatorioAvisado', { id, anio }).then(cargarRec).catch(() => {}), 800); return; }
+  if (e.target.closest('[data-ya]')) { await api('recordatorioAvisado', { id, anio }).catch((x) => toast(x.message)); cargarRec(); return; }
+  const b = e.target.closest('[data-borrar]'); if (!b) return;
+  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = 'Toque otra vez para borrar'; return; }
+  await api('recordatorioBorrar', { id }).catch((x) => toast(x.message)); toast('Listo, lo borré'); cargarRec();
+});
+
+/* ---------- sellos ---------- */
+let SEL = null;
+async function buscarSellos() {
+  const tel = $('#selTel').value.replace(/\D/g, '');
+  if (tel.length !== 10) { toast('Escriba el WhatsApp a 10 números'); return; }
+  busy(true);
+  try { const r = await api('sellos', { telefono: tel }); SEL = r; pintarSellos(); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+}
+function pintarSellos() {
+  const c = SEL.cliente, meta = SEL.meta, n = Math.min(c.sellos, meta);
+  $('#selCli').innerHTML = `<div class="cli">
+    <b>${c.nombre ? esc(c.nombre) : 'Cliente'}</b><span class="num">${telBonito(c.telefono)}</span>
+    <div class="sel-circ">${Array.from({ length: meta }, (_, i) => `<span class="${i < n ? 'on' : ''}">${i < n ? '🎀' : ''}</span>`).join('')}</div>
+    <p style="font-size:1.2rem;font-weight:800">${c.sellos >= meta ? '🎉 ¡Ya tiene su envoltura gratis!' : `Lleva ${c.sellos} de ${meta}`}</p>
+    ${c.canjes ? `<p class="sub">Ya ha canjeado ${c.canjes} ${c.canjes === 1 ? 'vez' : 'veces'}</p>` : ''}
+    ${c.sellos >= meta ? '<button class="btn btn-green" onclick="canjearSello()">🎁 Darle su envoltura gratis</button>' : ''}
+    <button class="btn btn-pink" onclick="sumarSello(1)">⭐ Ponerle un sello</button>
+    ${c.sellos > 0 ? '<button class="btn btn-white" onclick="sumarSello(-1)">Quitar un sello</button>' : ''}
+  </div>`;
+}
+async function sumarSello(n) {
+  busy(true);
+  try { SEL = await api('selloSumar', { telefono: SEL.cliente.telefono, n }); pintarSellos(); toast(n > 0 ? 'Listo, sello puesto' : 'Listo, sello quitado'); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+}
+async function canjearSello() {
+  busy(true);
+  try { SEL = await api('selloCanjear', { telefono: SEL.cliente.telefono }); pintarSellos(); toast('¡Listo! Envoltura gratis entregada'); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+}
+
+/* ---------- tarjetas de regalo ---------- */
+let TJ_MONTO = null;
+function tjModo(m) {
+  $('#tjNueva').style.display = m === 'nueva' ? '' : 'none';
+  $('#tjCobrar').style.display = m === 'cobrar' ? '' : 'none';
+  $('#tjRes').innerHTML = '';
+  if (m === 'nueva') { TJ_MONTO = null; $('#tjPara').value = ''; $('#tjDe').value = ''; document.querySelectorAll('#tjMontos button').forEach((b) => b.classList.remove('on')); }
+  if (m === 'cobrar') { $('#tjCod').value = ''; setTimeout(() => $('#tjCod').focus(), 50); }
+}
+$('#tjMontos').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; TJ_MONTO = Number(b.dataset.m); document.querySelectorAll('#tjMontos button').forEach((x) => x.classList.toggle('on', x === b)); });
+const tarjetaHTML = (t) => `<div class="tj"><small>Tarjeta de regalo${t.para ? ' para ' + esc(t.para) : ''}</small><b>${fmt(t.saldo)}</b><code>${esc(t.codigo)}</code>${t.saldo !== t.monto ? `<br><small>De ${fmt(t.monto)} que valía</small>` : ''}</div>`;
+async function tjCrear() {
+  if (!TJ_MONTO) { toast('Escoja de cuánto es'); return; }
+  busy(true);
+  try {
+    const { tarjeta: t } = await api('tarjetaCrear', { monto: TJ_MONTO, para: $('#tjPara').value, de: $('#tjDe').value });
+    $('#tjNueva').style.display = 'none';
+    $('#tjRes').innerHTML = `${tarjetaHTML(t)}<a class="btn btn-pink" href="/tarjeta-regalo?c=${encodeURIComponent(t.codigo)}" target="_blank">🖨️ Imprimir la tarjeta</a>
+      <a class="btn btn-green" href="https://wa.me/?text=${encodeURIComponent(`🎁 Tarjeta de regalo de Regalos Bombón por ${fmt(t.monto)}${t.para ? ' para ' + t.para : ''}. Código: ${t.codigo}. Úsala en la tienda: Gral. Plutarco Elías Calles 313, Col. Azteca, Guadalupe.`)}" target="_blank">📲 Mandarla por WhatsApp</a>`;
+    toast('Listo, tarjeta hecha'); cargarTarjetas();
+  } catch (x) { toast(x.message); } finally { busy(false); }
+}
+async function tjBuscar(codigo) {
+  busy(true);
+  try {
+    const { tarjeta: t } = await api('tarjetaVer', { codigo: codigo || $('#tjCod').value });
+    $('#tjRes').innerHTML = `${tarjetaHTML(t)}${t.saldo > 0 ? `<button class="btn btn-pink" onclick="tjCobrarMonto('${esc(t.codigo)}', ${t.saldo})">💳 Cobrar con esta tarjeta</button>` : '<p class="sub">Esta tarjeta ya no tiene saldo.</p>'}`;
+  } catch (x) { toast(x.message); } finally { busy(false); }
+}
+function tjCobrarMonto(codigo, saldo) {
+  abrirPrecio({ titulo: `¿Cuánto le cobra? Tiene ${fmt(saldo)}`, volver: 's-tarj', boton: '💳 Cobrar', ok: async (v) => {
+    if (v > saldo) { toast(`Solo tiene ${fmt(saldo)}`); return; }
+    busy(true);
+    try { const { tarjeta: t } = await api('tarjetaCobrar', { codigo, monto: v }); go('s-tarj'); tjModo(null); $('#tjRes').innerHTML = `<p style="font-size:1.2rem;font-weight:800;margin-top:16px">✅ Cobrado ${fmt(v)}</p>${tarjetaHTML(t)}`; cargarTarjetas(); }
+    catch (x) { toast(x.message); } finally { busy(false); }
+  } });
+}
+async function cargarTarjetas() {
+  try {
+    const { tarjetas } = await api('tarjetas');
+    $('#tjList').innerHTML = tarjetas.length ? tarjetas.map((t) => `<div class="mitem"><b>${esc(t.codigo)} · ${fmt(t.saldo)} de ${fmt(t.monto)}</b><span>${t.para ? 'Para ' + esc(t.para) + ' · ' : ''}${hace(t.creado)}</span>
+      <div class="acts"><button onclick="tjBuscar('${esc(t.codigo)}');scrollTo({top:0,behavior:'smooth'})">💳 Cobrar</button><a href="/tarjeta-regalo?c=${encodeURIComponent(t.codigo)}" target="_blank">🖨️ Imprimir</a></div></div>`).join('')
+      : '<p class="sub">Todavía no ha hecho tarjetas.</p>';
+  } catch {}
+}
+
+/* ---------- galería de envolturas ---------- */
+async function cargarGaleria() {
+  try {
+    const { galeria } = await api('galeria');
+    $('#galList').innerHTML = galeria.length ? galeria.map((g) => `<div data-id="${esc(g.id)}"><img src="${esc(g.foto)}" alt=""><button data-q>Quitar</button></div>`).join('')
+      : '<p class="sub" style="grid-column:1/-1;text-align:center">Todavía no hay fotos.</p>';
+  } catch (x) { toast(x.message); }
+}
+$('#inGalEnv').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  busy(true, 'Subiendo la foto…');
+  try { await api('galeriaAgregar', { foto: await comprimir(f) }); toast('Listo, ya sale en la página'); cargarGaleria(); }
+  catch (x) { toast(x.message || 'No se pudo subir'); } finally { busy(false); }
+});
+$('#galList').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = 'Toque otra vez'; return; }
+  busy(true);
+  try { await api('galeriaBorrar', { id: b.parentElement.dataset.id }); toast('Listo, la quité'); cargarGaleria(); }
+  catch (x) { toast(x.message); } finally { busy(false); }
+});
+
 /* ---------- cupón ---------- */
 let CU_PCT = 10;
 function pintarCupon() {
@@ -1173,7 +1411,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   busy(true, 'Cargando…');
   try {
     await cargar(); await Promise.all([cargarPedidos().catch(() => {}), cargarCuaderno().catch(() => {})]);
-    go(location.hash === '#pedidos' ? 's-ped' : 's-home'); revisarAvisos();
+    go(location.hash === '#pedidos' ? 's-ped' : location.hash === '#recordatorios' ? 's-rec' : 's-home'); revisarAvisos(); contarRec();
   } catch (e) { go('s-login'); }
   finally { busy(false); }
 })();

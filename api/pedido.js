@@ -13,6 +13,7 @@ export async function POST(request) {
   const nombre = txt(body?.nombre, 60);
   let telefono = String(body?.telefono ?? '').replace(/\D/g, '').slice(0, 15);
   let nota = txt(body?.nota, 300);
+  const recoger = txt(body?.recoger, 60);
   const cuponPedido = String(body?.cupon || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
   const mensaje = CODIGO.test(String(body?.mensaje || '')) ? String(body.mensaje) : null;
   if (nombre.length < 2) return json({ error: 'Escribe tu nombre' }, 400);
@@ -47,14 +48,14 @@ export async function POST(request) {
     } else if (cuponPedido) {
       return json({ error: 'Ese cupón no es válido. Revísalo o quítalo para enviar tu pedido.' }, 400);
     }
-    const pedido = await pedidoCrear({ id: newId(), nombre, telefono, nota, items, total, mensaje });
+    const pedido = await pedidoCrear({ id: newId(), nombre, telefono, nota, items, total, mensaje, recoger });
 
     // Aviso al celular de la señora (si lo activó). Si falla, el pedido ya quedó guardado.
     const piezas = items.reduce((s, i) => s + i.cant, 0);
     const fmt = (n) => '$' + Number(n).toLocaleString('es-MX');
     await avisarCelulares({
       title: '🎁 ¡Tienes un pedido nuevo, Bombón!',
-      body: `#${pedido.folio} · ${nombre} · ${piezas} pieza${piezas === 1 ? '' : 's'}${total != null ? ' · ' + fmt(total) : ''}${pedido.mensaje ? ' · 💌 con mensaje sorpresa' : ''}`,
+      body: `#${pedido.folio} · ${nombre} · ${piezas} pieza${piezas === 1 ? '' : 's'}${total != null ? ' · ' + fmt(total) : ''}${pedido.mensaje ? ' · 💌 con mensaje sorpresa' : ''}${recoger ? ' · 🕒 ' + recoger : ''}`,
       tag: 'pedido-' + pedido.folio,
     }).catch((e) => console.error('push', e));
 

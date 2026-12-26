@@ -1,5 +1,5 @@
 import { get, put, del } from '@vercel/blob';
-import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
+import { createHmac, timingSafeEqual, randomUUID, randomInt } from 'node:crypto';
 import webpush from 'web-push';
 
 export const DEFAULT_DATA = {
@@ -45,6 +45,7 @@ export async function readData() {
   return {
     config: { ...DEFAULT_DATA.config, ...(t.config || {}) },
     productos: (t.productos || []).map(limpiaProducto),
+    galeria: t.galeria || [],
   };
 }
 export const guardarConfig = (cambios) => db('guardar_config', cambios);
@@ -56,6 +57,22 @@ export const productoBorrar = (id) => db('producto_borrar', { id });
 const ENVOLTURA = /papel|envolt|bolsa|caja|moño|mono|listón|liston|tarjeta|celof|cinta|etiqueta/i;
 export const rangoProducto = (p) => /ugreen/i.test(`${p.nombre} ${p.categoria || ''} ${p.descripcion || ''}`) ? 2 : ENVOLTURA.test(`${p.categoria || ''} ${p.nombre}`) ? 0 : 1;
 export const ordenCatalogo = (a, b) => rangoProducto(a) - rangoProducto(b) || (b.creado || 0) - (a.creado || 0);
+
+// ---- Beneficios: sellos, tarjetas de regalo, recordatorios ----
+export const META_SELLOS = 10;
+export const telefono10 = (v) => { const d = String(v || '').replace(/\D/g, ''); return d.length === 10 ? '52' + d : d.length === 12 && d.startsWith('52') ? d : null; };
+const LETRAS_TJ = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const codigoTarjeta = () => { const r = () => Array.from({ length: 4 }, () => LETRAS_TJ[randomInt(LETRAS_TJ.length)]).join(''); return `RB-${r()}-${r()}`; };
+export const CODIGO_TJ = /^RB-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/;
+export const limpiaTarjeta = (t) => t && ({ ...t, monto: Number(t.monto), saldo: Number(t.saldo) });
+// Días que faltan para la próxima vez que llega una fecha (día/mes), en hora de Monterrey
+export function diasPara(dia, mes) {
+  const hoy = diaMty(), [y, m, d] = hoy.split('-').map(Number);
+  const base = Date.UTC(y, m - 1, d);
+  let f = Date.UTC(y, mes - 1, dia);
+  if (f < base) f = Date.UTC(y + 1, mes - 1, dia);
+  return { dias: Math.round((f - base) / 86400000), anio: new Date(f).getUTCFullYear() };
+}
 
 // ---- Mensajes sorpresa ----
 export const CODIGO = /^[A-HJKMNP-Z2-9]{7}$/;

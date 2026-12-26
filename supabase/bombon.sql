@@ -17,7 +17,7 @@ create sequence bombon.folio_seq;
 create table bombon.pedidos (
   id text primary key, folio int not null unique, nombre text not null, telefono text not null, nota text default '',
   items jsonb not null, total numeric, estado text not null default 'nuevo' check (estado in ('nuevo','listo','entregado','cancelado')),
-  creado bigint not null, cambio bigint, mensaje text
+  creado bigint not null, cambio bigint, mensaje text, recoger text
 );
 create index on bombon.pedidos (creado desc);
 
@@ -41,7 +41,19 @@ create index on bombon.limites (ip, tipo, fecha);
 -- Estadísticas: un contador por día, tipo y clave (sin datos de las personas)
 create table bombon.conteos (dia text not null, tipo text not null, clave text not null default '', n int not null default 0, primary key (dia, tipo, clave));
 
+-- Tarjeta de sellos, recordatorios de fechas, tarjetas de regalo y galería de envolturas
+create table bombon.sellos (telefono text primary key, nombre text default '', sellos int not null default 0, canjes int not null default 0, actualizado bigint);
+create table bombon.recordatorios (id text primary key, nombre text not null, telefono text not null, para text default '', ocasion text default '',
+  dia int not null, mes int not null, creado bigint not null, avisado_anio int);
+create table bombon.tarjetas (codigo text primary key, monto numeric not null, saldo numeric not null, para text default '', de text default '',
+  creado bigint not null, movs jsonb not null default '[]');
+create table bombon.galeria (id text primary key, foto text not null, texto text default '', creado bigint not null);
+
 alter table bombon.llave enable row level security;
+alter table bombon.sellos enable row level security;
+alter table bombon.recordatorios enable row level security;
+alter table bombon.tarjetas enable row level security;
+alter table bombon.galeria enable row level security;
 alter table bombon.conteos enable row level security;
 alter table bombon.mensajes enable row level security;
 alter table bombon.limites enable row level security;
@@ -78,7 +90,8 @@ begin
     return jsonb_build_object(
       'iniciada', exists (select 1 from bombon.config),
       'config', coalesce((select data from bombon.config), '{}'),
-      'productos', coalesce((select jsonb_agg(to_jsonb(p) order by p.creado) from bombon.productos p), '[]'));
+      'productos', coalesce((select jsonb_agg(to_jsonb(p) order by p.creado) from bombon.productos p), '[]'),
+      'galeria', coalesce((select jsonb_agg(to_jsonb(g) order by g.creado desc) from (select * from bombon.galeria order by creado desc limit 60) g), '[]'));
 
   when 'guardar_config' then
     insert into bombon.config (id, data) values (1, d) on conflict (id) do update set data = bombon.config.data || excluded.data;
@@ -114,9 +127,9 @@ begin
     return jsonb_build_object('ok', found);
 
   when 'pedido_crear' then
-    insert into bombon.pedidos (id, folio, nombre, telefono, nota, items, total, estado, creado, mensaje)
+    insert into bombon.pedidos (id, folio, nombre, telefono, nota, items, total, estado, creado, mensaje, recoger)
     values (d->>'id', nextval('bombon.folio_seq'), d->>'nombre', d->>'telefono', coalesce(d->>'nota',''), d->'items', (d->>'total')::numeric, 'nuevo', ahora,
-            (select m.codigo from bombon.mensajes m where m.codigo = d->>'mensaje'))
+            (select m.codigo from bombon.mensajes m where m.codigo = d->>'mensaje'), nullif(d->>'recoger', ''))
     returning to_jsonb(pedidos.*) into r;
     return r;
 
@@ -134,6 +147,13 @@ begin
       if ped.estado = 'entregado' and ped.total is not null then
         insert into bombon.ventas (id, monto, fecha, dia, nota, pedido)
         values (substr(md5(random()::text), 1, 8), ped.total, ahora, d->>'dia', 'Pedido #' || ped.folio || ' · ' || ped.nombre, ped.id);
+      end if;
+      -- Cada pedido entregado suma un sello a la tarjeta del cliente (y se quita si se regresa)
+      if ped.estado = 'entregado' then
+        insert into bombon.sellos (telefono, nombre, sellos, actualizado) values (ped.telefono, ped.nombre, 1, ahora)
+        on conflict (telefono) do update set sellos = bombon.sellos.sellos + 1, nombre = excluded.nombre, actualizado = ahora;
+      else
+        update bombon.sellos set sellos = greatest(sellos - 1, 0), actualizado = ahora where telefono = ped.telefono;
       end if;
     end if;
     return to_jsonb(ped);
@@ -227,6 +247,67 @@ begin
       'mensajes', (select jsonb_build_object('creados', count(*), 'vistas', coalesce(sum(m.vistas), 0), 'abiertos', count(*) filter (where m.vistas > 0))
         from bombon.mensajes m where m.creado >= (d->>'desde_ms')::bigint),
       'desde_conteo', (select min(c.dia) from bombon.conteos c));
+
+  -- ---------- tarjeta de sellos ----------
+  when 'sello_ver' then
+    select to_jsonb(x) into r from bombon.sellos x where telefono = d->>'telefono';
+    return r;
+  when 'sello_sumar' then
+    insert into bombon.sellos (telefono, nombre, sellos, actualizado) values (d->>'telefono', coalesce(d->>'nombre',''), greatest((d->>'n')::int, 0), ahora)
+    on conflict (telefono) do update set sellos = greatest(bombon.sellos.sellos + (d->>'n')::int, 0),
+      nombre = case when coalesce(d->>'nombre','') <> '' then d->>'nombre' else bombon.sellos.nombre end, actualizado = ahora
+    returning to_jsonb(sellos.*) into r;
+    return r;
+  when 'sello_canjear' then
+    update bombon.sellos set sellos = sellos - (d->>'meta')::int, canjes = canjes + 1, actualizado = ahora
+    where telefono = d->>'telefono' and sellos >= (d->>'meta')::int returning to_jsonb(sellos.*) into r;
+    return r;
+  when 'sellos_lista' then
+    return coalesce((select jsonb_agg(to_jsonb(x) order by x.actualizado desc nulls last) from (select * from bombon.sellos order by actualizado desc nulls last limit 100) x), '[]');
+
+  -- ---------- recordatorios de fechas ----------
+  when 'recordatorio_crear' then
+    insert into bombon.recordatorios (id, nombre, telefono, para, ocasion, dia, mes, creado)
+    values (d->>'id', d->>'nombre', d->>'telefono', coalesce(d->>'para',''), coalesce(d->>'ocasion',''), (d->>'dia')::int, (d->>'mes')::int, ahora)
+    returning to_jsonb(recordatorios.*) into r;
+    return r;
+  when 'recordatorios' then
+    return coalesce((select jsonb_agg(to_jsonb(x)) from bombon.recordatorios x), '[]');
+  when 'recordatorio_avisado' then
+    update bombon.recordatorios set avisado_anio = (d->>'anio')::int where id = d->>'id' returning to_jsonb(recordatorios.*) into r;
+    return r;
+  when 'recordatorio_borrar' then
+    delete from bombon.recordatorios where id = d->>'id';
+    return jsonb_build_object('ok', found);
+
+  -- ---------- tarjetas de regalo ----------
+  when 'tarjeta_crear' then
+    insert into bombon.tarjetas (codigo, monto, saldo, para, de, creado, movs)
+    values (d->>'codigo', (d->>'monto')::numeric, (d->>'monto')::numeric, coalesce(d->>'para',''), coalesce(d->>'de',''), ahora,
+            jsonb_build_array(jsonb_build_object('fecha', ahora, 'monto', (d->>'monto')::numeric, 'tipo', 'alta')))
+    on conflict do nothing
+    returning to_jsonb(tarjetas.*) into r;
+    return r;
+  when 'tarjeta_ver' then
+    select to_jsonb(x) into r from bombon.tarjetas x where codigo = d->>'codigo';
+    return r;
+  when 'tarjeta_cobrar' then
+    update bombon.tarjetas set saldo = saldo - (d->>'monto')::numeric,
+      movs = movs || jsonb_build_array(jsonb_build_object('fecha', ahora, 'monto', -(d->>'monto')::numeric, 'tipo', 'cobro'))
+    where codigo = d->>'codigo' and saldo >= (d->>'monto')::numeric and (d->>'monto')::numeric > 0
+    returning to_jsonb(tarjetas.*) into r;
+    return r;
+  when 'tarjetas' then
+    return coalesce((select jsonb_agg(to_jsonb(x) order by x.creado desc) from (select * from bombon.tarjetas order by creado desc limit 100) x), '[]');
+
+  -- ---------- galería de envolturas ----------
+  when 'galeria_agregar' then
+    insert into bombon.galeria (id, foto, texto, creado) values (d->>'id', d->>'foto', coalesce(d->>'texto',''), ahora)
+    returning to_jsonb(galeria.*) into r;
+    return r;
+  when 'galeria_borrar' then
+    delete from bombon.galeria where id = d->>'id' returning to_jsonb(galeria.*) into r;
+    return r;
 
   when 'importar' then
     -- Solo la primera vez: trae lo que ya estaba guardado en archivos

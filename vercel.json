@@ -49,7 +49,7 @@
       "destination": "/api/pagina"
     },
     {
-      "source": "/:pag(catalogo|ofertas|que-regalo|ugreen|envolturas|visitanos)",
+      "source": "/:pag(catalogo|ofertas|que-regalo|ugreen|envolturas|visitanos|beneficios)",
       "destination": "/api/pagina?pag=:pag"
     },
     {
@@ -73,5 +73,11 @@
     "api/pagina.js": {
       "includeFiles": "plantillas/**"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 15 * * *"
+    }
+  ]
 }

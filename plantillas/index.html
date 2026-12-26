@@ -78,6 +78,7 @@ body[data-pag="ugreen"] main>[data-en]:not([data-en~="ugreen"]){display:none!imp
 body[data-pag="envolturas"] main>[data-en]:not([data-en~="envolturas"]){display:none!important}
 body[data-pag="visitanos"] main>[data-en]:not([data-en~="visitanos"]){display:none!important}
 body:not([data-pag="inicio"]) main>section:first-child,body:not([data-pag="inicio"]) main>[data-en]{scroll-margin-top:0}
+body[data-pag="beneficios"] main>[data-en]:not([data-en~="beneficios"]){display:none!important}
 body[data-pag="ofertas"] .of{display:block}
 body[data-pag="ugreen"] .ug{display:block}
 .vacio{display:none;text-align:center;padding:40px 20px;color:var(--muted)}
@@ -100,6 +101,42 @@ body[data-pag="ofertas"] .of:not(.on) .vacio{display:block}
 .cupon button{flex:none;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
 .cupon-ok{color:#1F7A45;font-weight:800;font-size:.92rem;margin-top:6px}
 .tot s{color:var(--muted);font-weight:500;margin-right:8px;font-size:.9em}
+/* galería de envolturas */
+.galeria{display:none;grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.galeria.on{display:grid}
+.galeria h3{grid-column:1/-1;font-family:var(--serif);font-weight:600;font-size:1.8rem;margin-top:10px}
+.galeria figure{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#2b2326;cursor:zoom-in}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:.85rem;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+body[data-pag="inicio"] .galeria figure:nth-of-type(n+5){display:none}
+@media (max-width:860px){.galeria{grid-template-columns:repeat(2,1fr)}}
+#verFoto{border:0;padding:0;background:transparent;max-width:min(92vw,900px)}
+#verFoto::backdrop{background:rgba(20,14,16,.85)}
+#verFoto img{max-width:100%;max-height:86vh;border-radius:16px;display:block}
+
+/* beneficios */
+.bene{padding:64px 0 80px}
+.bene .head{text-align:center;margin-bottom:30px}
+.bene .head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1.05;margin-top:10px}
+.bene .head .eyebrow{justify-content:center;display:flex}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.bcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.bcard>i{font-style:normal;font-size:2rem;width:60px;height:60px;border-radius:18px;background:var(--blush);display:grid;place-items:center;margin-bottom:10px}
+.bcard h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.1;margin-bottom:6px}
+.bcard>p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.bcard label{display:block;font-weight:700;font-size:.85rem;margin-bottom:10px}
+.bcard input,.bcard select{display:block;width:100%;margin-top:5px;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:1rem;background:#fff}
+.bcard .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bcard .btn{width:100%;margin-top:4px}
+.bres{margin-top:14px;font-weight:700;font-size:.95rem}
+.bres .err{color:#B3261E}
+.circulos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.circulos span{aspect-ratio:1;border-radius:50%;border:2px dashed #E5C9D8;display:grid;place-items:center;font-size:1.3rem}
+.circulos span.on{border:0;background:var(--wine);color:#fff}
+@media (max-width:960px){.bgrid{grid-template-columns:1fr}}
+.recoger{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.recoger select{margin-top:0}
 /* accesos de la portada */
 .atajos{padding:20px 0 76px}
 .atajos h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;text-align:center;margin:8px 0 26px}
@@ -356,7 +393,8 @@ a.card{color:inherit;text-decoration:none}
 .tot small{font-weight:500;color:var(--muted);font-size:.85rem}
 .cform{display:grid;gap:12px;margin-top:14px}
 .cform label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.cform input,.cform textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;color:var(--ink);background:var(--paper);outline:none;margin-top:6px}
+.cform input,.cform textarea,.cform select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;color:var(--ink);background:var(--paper);outline:none;margin-top:6px}
+.cform select{appearance:auto;padding:12px 10px;font-weight:600}
 .cform input:focus,.cform textarea:focus{border-color:var(--gold)}
 .cform textarea{min-height:76px;resize:vertical}
 .cform .btn{width:100%;height:54px;margin-top:6px}
@@ -405,6 +443,7 @@ a.card{color:inherit;text-decoration:none}
     <a href="/catalogo" data-p="catalogo">🛍️ Catálogo</a>
     <a href="/que-regalo" data-p="que-regalo">🎁 ¿Qué regalo?</a>
     <a href="/mensaje">💌 Mensaje sorpresa</a>
+    <a href="/beneficios" data-p="beneficios">⭐ Beneficios</a>
     <a href="/ofertas" data-p="ofertas" id="navOf" style="display:none">🏷️ Ofertas</a>
     <a href="/visitanos" data-p="visitanos">📍 Visítanos</a>
     <a href="/ugreen" data-p="ugreen" id="navUg" style="display:none">🔌 UGREEN</a>
@@ -444,6 +483,7 @@ a.card{color:inherit;text-decoration:none}
         <a class="tile" href="/catalogo"><i>🛍️</i><b>Catálogo</b><span>Papel, bolsas, cajas, moños y regalos, con precios</span></a>
         <a class="tile" href="/que-regalo"><i>🎁</i><b>¿Qué regalo?</b><span>Te ayudamos a escoger en 3 preguntas</span></a>
         <a class="tile" href="/mensaje"><i>💌</i><b>Mensaje sorpresa</b><span>Un video o audio para tu regalo, con QR</span></a>
+        <a class="tile" href="/beneficios"><i>⭐</i><b>Beneficios</b><span>Junta sellos y tu envoltura sale gratis</span></a>
         <a class="tile" href="/ofertas" id="tileOf" style="display:none"><i>🏷️</i><b>Ofertas</b><span>Precios especiales y producto de la semana</span></a>
         <a class="tile" href="/visitanos"><i>📍</i><b>Visítanos</b><span>Dirección, horario y cómo llegar</span></a>
         <a class="tile wa" data-wa href="/visitanos"><i>💬</i><b>WhatsApp</b><span>Pregúntanos lo que buscas</span></a>
@@ -464,6 +504,46 @@ a.card{color:inherit;text-decoration:none}
         <div class="step"><i>1</i><div><b>Escoge tu papel o bolsa</b><span>Tenemos estilos para cada ocasión.</span></div></div>
         <div class="step"><i>2</i><div><b>Elige moño y tarjeta</b><span>Le damos el toque final.</span></div></div>
         <div class="step"><i>3</i><div><b>Llévatelo listo</b><span>Al momento, o apártalo por WhatsApp.</span></div></div>
+      </div>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+  <dialog id="verFoto" onclick="this.close()"><img alt=""></dialog>
+
+  <section class="bene" id="beneficios" data-en="beneficios">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Para nuestros clientes</span><h2>Beneficios de comprar con nosotros</h2></div>
+      <div class="bgrid">
+        <form class="bcard" id="fSellos">
+          <i>⭐</i><h3>Tarjeta de sellos</h3>
+          <p>Cada pedido que recoges te da un sello. Al juntar <b id="metaSellos">10</b>, <b>tu siguiente envoltura es gratis</b>. No necesitas tarjeta: va con tu número.</p>
+          <label>Tu WhatsApp<input name="telefono" inputmode="numeric" placeholder="10 dígitos" autocomplete="tel"></label>
+          <button class="btn btn-wine">Ver mis sellos</button>
+          <div class="bres" id="rSellos"></div>
+        </form>
+        <form class="bcard" id="fRec">
+          <i>📅</i><h3>Recordatorio de fechas</h3>
+          <p>Apunta un cumpleaños o aniversario y <b>te escribimos por WhatsApp unos días antes</b> para que no te agarre la fecha.</p>
+          <label>Tu nombre<input name="nombre" autocomplete="name"></label>
+          <label>Tu WhatsApp<input name="telefono" inputmode="numeric" placeholder="10 dígitos" autocomplete="tel"></label>
+          <label>¿De quién es la fecha?<input name="para" placeholder="Ej. mi mamá, Ana, mi esposo"></label>
+          <label>¿Qué se celebra?<select name="ocasion"><option>Cumpleaños</option><option>Aniversario</option><option>Santo</option><option>Graduación</option><option value="">Otra</option></select></label>
+          <div class="dos">
+            <label>Día<select name="dia"></select></label>
+            <label>Mes<select name="mes"><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label>
+          </div>
+          <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <button class="btn btn-wine">Avísenme</button>
+          <div class="bres" id="rRec"></div>
+        </form>
+        <form class="bcard" id="fTarj">
+          <i>🎁</i><h3>Tarjetas de regalo</h3>
+          <p>¿No sabes qué regalar? Regala una tarjeta del monto que quieras y que escojan lo que más les guste en la tienda. <b>Pídela en la tienda o por WhatsApp.</b></p>
+          <a class="btn btn-wa" data-wa data-wa-texto="Hola, quiero una tarjeta de regalo de Regalos Bombón" href="/visitanos"><svg><use href="#i-wa"/></svg>Pedir una tarjeta</a>
+          <label style="margin-top:16px">¿Ya tienes una? Consulta tu saldo<input name="codigo" placeholder="RB-ABCD-EFGH" style="text-transform:uppercase"></label>
+          <button class="btn btn-ghost">Ver saldo</button>
+          <div class="bres" id="rTarj"></div>
+        </form>
       </div>
     </div>
   </section>
@@ -590,7 +670,7 @@ a.card{color:inherit;text-decoration:none}
 </main>
 
 <footer>
-  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/envolturas">Envolturas</a><a href="/catalogo">Catálogo</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/ofertas">Ofertas</a><a href="/visitanos">Visítanos</a><a href="/ugreen">UGREEN</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span class="pie-redes"><a id="pFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg></a><a id="pIg" href="#" target="_blank" rel="noopener" aria-label="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><button type="button" onclick="recomendar()" aria-label="Recomendar la página">📤</button></span></div>
+  <div class="wrap"><nav class="pie-menu"><a href="/">Inicio</a><a href="/envolturas">Envolturas</a><a href="/catalogo">Catálogo</a><a href="/que-regalo">¿Qué regalo?</a><a href="/mensaje">Mensaje sorpresa</a><a href="/beneficios">Beneficios</a><a href="/ofertas">Ofertas</a><a href="/visitanos">Visítanos</a><a href="/ugreen">UGREEN</a></nav><span>© <span id="yr"></span> <span data-f="nombre">Regalos Bombón</span></span><span class="pie-redes"><a id="pFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.3 10 6.4v2.1H7.6v3.7H10V22h4v-9.8h3l.4-3.7H14Z"/></svg></a><a id="pIg" href="#" target="_blank" rel="noopener" aria-label="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><button type="button" onclick="recomendar()" aria-label="Recomendar la página">📤</button></span></div>
 </footer>
 
 <a class="fab" data-wa href="/visitanos" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -661,7 +741,7 @@ function aplicarTema() {
 function paintConfig() {
   document.querySelectorAll('[data-f]').forEach((el) => { const v = CFG[el.dataset.f]; if (v) el.textContent = v; });
   const general = waLink(`Hola, vi su página y quisiera información.`);
-  document.querySelectorAll('[data-wa]').forEach((a) => { if (general) { a.href = general; a.target = '_blank'; a.rel = 'noopener'; } });
+  document.querySelectorAll('[data-wa]').forEach((a) => { const l = a.dataset.waTexto ? waLink(a.dataset.waTexto) : general; if (l) { a.href = l; a.target = '_blank'; a.rel = 'noopener'; } });
   if (!CFG.whatsapp) $('.fab').style.display = 'none';
   const av = CFG.aviso || {};
   if (av.activo && av.texto) { $('#avisoTxt').textContent = av.texto; $('#aviso').className = 'aviso on ' + (av.tema || ''); }
@@ -890,6 +970,7 @@ function pintarCarrito() {
       ${cuponActivo() ? `<label>¿Tienes cupón? (opcional)<div class="cupon"><input id="cuponIn" value="${esc(mem.get('rb_cupon') || '')}" placeholder="Ej. ${esc(cuponActivo().codigo)}" autocomplete="off"><button type="button" onclick="aplicarCupon()">Aplicar</button></div>
         ${mem.get('rb_cupon') === cuponActivo().codigo ? `<p class="cupon-ok">✓ Cupón aplicado: ${cuponActivo().porcentaje}% menos</p>` : mem.get('rb_cupon') ? '<p class="err" style="display:block;margin-top:6px">Ese cupón no es válido</p>' : ''}</label>` : ''}
       ${cajaMensaje()}
+      <label>¿Cuándo pasas por él?<div class="recoger"><select name="rdia">${opcionesDia()}</select><select name="rhora">${opcionesHora()}</select></div></label>
       <label>¿Algo más? (opcional)<textarea name="nota" placeholder="Ej. que lo envuelvan en papel rosa, día que pasas por él…"></textarea></label>
       <input class="hp" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="err" id="cerr"></p>
@@ -906,7 +987,8 @@ function pintarCarrito() {
 async function enviarPedido(e) {
   e.preventDefault();
   const f = e.target, btn = f.querySelector('button[type=submit]'), err = $('#cerr');
-  const datos = { nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nota: f.nota.value.trim(), empresa: f.empresa.value };
+  const datos = { nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nota: f.nota.value.trim(), empresa: f.empresa.value,
+    recoger: f.rdia.value ? `${f.rdia.value}${f.rhora.value ? ', ' + f.rhora.value : ''}` : '' };
   err.style.display = 'none';
   if (datos.nombre.length < 2) { err.textContent = 'Escribe tu nombre.'; err.style.display = 'block'; return; }
   if (datos.telefono.replace(/\D/g, '').length < 10) { err.textContent = 'Escribe tu WhatsApp a 10 dígitos.'; err.style.display = 'block'; return; }
@@ -956,7 +1038,7 @@ const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isInters
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 /* ---------- apartados: cada uno con su dirección, sin recargar la página ---------- */
-const RUTAS = { '/': 'inicio', '/catalogo': 'catalogo', '/ofertas': 'ofertas', '/que-regalo': 'que-regalo', '/ugreen': 'ugreen', '/envolturas': 'envolturas', '/visitanos': 'visitanos' };
+const RUTAS = { '/': 'inicio', '/catalogo': 'catalogo', '/ofertas': 'ofertas', '/que-regalo': 'que-regalo', '/ugreen': 'ugreen', '/envolturas': 'envolturas', '/visitanos': 'visitanos', '/beneficios': 'beneficios' };
 const TITULOS = {
   inicio: 'Regalos Bombón · Tienda de regalos y envolturas en Guadalupe, N.L.',
   catalogo: 'Catálogo de regalos y envolturas · Regalos Bombón',
@@ -965,6 +1047,7 @@ const TITULOS = {
   ugreen: 'UGREEN original · Distribuidores oficiales · Regalos Bombón',
   envolturas: 'Servicio de envoltura de regalos al momento · Regalos Bombón',
   visitanos: 'Dirección y horario · Regalos Bombón, Guadalupe, N.L.',
+  beneficios: 'Tarjeta de sellos, tarjetas de regalo y recordatorios · Regalos Bombón',
 };
 function marcarMenu() {
   const pg = document.body.dataset.pag || 'inicio', menu = $('#menu');
@@ -1082,9 +1165,87 @@ document.querySelectorAll('#buscador .opts').forEach((g) => g.addEventListener('
 }));
 $('#res').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openProduct(c.dataset.id); } });
 
+let GALERIA = [];
+function paintGaleria() {
+  const g = $('#galeria');
+  g.classList.toggle('on', GALERIA.length > 0);
+  g.innerHTML = GALERIA.length ? `<h3>Así envolvemos</h3>${GALERIA.map((x) => `<figure data-src="${esc(x.foto)}"><img src="${esc(x.foto)}" alt="${esc(x.texto || 'Regalo envuelto en Regalos Bombón')}" loading="lazy">${x.texto ? `<figcaption>${esc(x.texto)}</figcaption>` : ''}</figure>`).join('')}` : '';
+}
+$('#galeria').addEventListener('click', (e) => { const f = e.target.closest('figure'); if (!f) return; $('#verFoto img').src = f.dataset.src; $('#verFoto').showModal(); });
+
+/* ---------- hora para recoger ---------- */
+const HORAS = { 0: [13, 21] };  // domingo 1 a 9; lunes a sábado 11 a 9
+const horasDe = (d) => HORAS[d.getDay()] || [11, 21];
+function ahoraMty() { const s = new Date().toLocaleString('en-US', { timeZone: 'America/Monterrey' }); return new Date(s); }
+function opcionesDia() {
+  const ahora = ahoraMty(), nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  let h = '<option value="">Día</option>';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(ahora); d.setDate(ahora.getDate() + i);
+    if (i === 0 && ahora.getHours() >= horasDe(d)[1] - 1) continue;
+    const et = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${nombres[d.getDay()]} ${d.getDate()}`;
+    h += `<option value="${et}" data-dow="${d.getDay()}" data-hoy="${i === 0 ? 1 : 0}">${et}</option>`;
+  }
+  return h;
+}
+function opcionesHora(dow, hoy) {
+  const ahora = ahoraMty(), [a, c] = dow == null ? [11, 21] : (HORAS[dow] || [11, 21]);
+  let h = '<option value="">Cualquier hora</option>';
+  for (let x = a; x < c; x++) {
+    if (hoy && x <= ahora.getHours()) continue;
+    const t = (n) => `${n > 12 ? n - 12 : n}${n >= 12 ? ' pm' : ' am'}`;
+    h += `<option value="${t(x)} a ${t(x + 1)}">${t(x)} a ${t(x + 1)}</option>`;
+  }
+  return h;
+}
+document.addEventListener('change', (e) => {
+  if (e.target.name !== 'rdia') return;
+  const o = e.target.selectedOptions[0], f = e.target.form;
+  f.rhora.innerHTML = opcionesHora(o.dataset.dow != null ? Number(o.dataset.dow) : null, o.dataset.hoy === '1');
+});
+
+/* ---------- beneficios ---------- */
+async function cliente(datos) {
+  const r = await fetch('/api/cliente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'No se pudo. Intenta otra vez.');
+  return d;
+}
+const resBox = (id, html, mal) => { $(id).innerHTML = mal ? `<span class="err">${esc(html)}</span>` : html; };
+(() => {
+  const dia = $('#fRec [name=dia]'); dia.innerHTML = Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join('');
+  const tel = mem.get('rb_cliente')?.telefono; if (tel) document.querySelectorAll('.bcard [name=telefono]').forEach((x) => { x.value = tel; });
+  const nom = mem.get('rb_cliente')?.nombre; if (nom) $('#fRec [name=nombre]').value = nom;
+})();
+$('#fSellos').addEventListener('submit', async (e) => {
+  e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+  try {
+    const d = await cliente({ accion: 'sellos', telefono: e.target.telefono.value });
+    const n = Math.min(d.sellos, d.meta);
+    resBox('#rSellos', `<div class="circulos">${Array.from({ length: d.meta }, (_, i) => `<span class="${i < n ? 'on' : ''}">${i < n ? '🎀' : ''}</span>`).join('')}</div>
+      ${d.sellos >= d.meta ? '🎉 ¡Ya tienes tu envoltura gratis! Pídela al recoger tu siguiente pedido.' : d.sellos ? `Llevas ${d.sellos} de ${d.meta}. Te faltan ${d.meta - d.sellos} para tu envoltura gratis.` : 'Todavía no tienes sellos. Con tu primer pedido recogido empiezas a juntar.'}`);
+  } catch (x) { resBox('#rSellos', x.message, true); } finally { b.disabled = false; }
+});
+$('#fRec').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
+  try {
+    await cliente({ accion: 'recordatorio', nombre: f.nombre.value, telefono: f.telefono.value, para: f.para.value, ocasion: f.ocasion.value, dia: f.dia.value, mes: f.mes.value, empresa: f.empresa.value });
+    const mes = f.mes.selectedOptions[0].textContent.toLowerCase();
+    resBox('#rRec', `✅ Listo. Te escribimos por WhatsApp unos días antes del ${f.dia.value} de ${mes}. ¿Otra fecha? Cámbiala y vuelve a darle.`);
+    f.para.value = '';
+  } catch (x) { resBox('#rRec', x.message, true); } finally { b.disabled = false; }
+});
+$('#fTarj').addEventListener('submit', async (e) => {
+  e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+  try {
+    const d = await cliente({ accion: 'tarjeta', codigo: e.target.codigo.value });
+    resBox('#rTarj', `Tarjeta ${esc(d.codigo)}${d.para ? ' para ' + esc(d.para) : ''}: te quedan <b>${fmt(d.saldo)}</b> de ${fmt(d.monto)}.`);
+  } catch (x) { resBox('#rTarj', x.message, true); } finally { b.disabled = false; }
+});
+
 function pintarTodo(d) {
-  CFG = d.config || {}; PRODS = (d.productos || []).slice().sort((a, b) => rango(a) - rango(b) || (b.creado || 0) - (a.creado || 0));
-  paintConfig(); paintCollage(); paintOfertas(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
+  GALERIA = d.galeria || GALERIA; CFG = d.config || {}; PRODS = (d.productos || []).slice().sort((a, b) => rango(a) - rango(b) || (b.creado || 0) - (a.creado || 0));
+  paintConfig(); paintCollage(); paintGaleria(); paintOfertas(); paintUgreen(); paintChips(); paintGrid(); pintarBag();
   if (typeof pintarBuscador === 'function') pintarBuscador();
 }
 // La página ya llega con el catálogo (así la leen Google y las IAs); luego se refresca por si algo cambió

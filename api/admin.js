@@ -3,6 +3,7 @@ import {
   listaPedidos, pedidoEstado, readCuaderno, ventaAgregar, ventaBorrar, surtirAgregar, surtirQuitar,
   suscribir, avisarCelulares, diaMty, savePhoto, makeToken, checkToken, checkPin, json, newId,
   listaMensajes, mensajeBorrar, db,
+  META_SELLOS, telefono10, codigoTarjeta, CODIGO_TJ, limpiaTarjeta, diasPara,
 } from './_lib.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -133,6 +134,77 @@ export async function POST(request) {
         if (!p) return json({ error: 'No encontré ese pedido' }, 404);
         return json({ ok: true, pedido: p });
       }
+
+      // ---------- tarjeta de sellos ----------
+      case 'sellos': {
+        if (body.telefono) {
+          const tel = telefono10(body.telefono);
+          if (!tel) return json({ error: 'Escriba el WhatsApp a 10 dígitos' }, 400);
+          return json({ meta: META_SELLOS, cliente: (await db('sello_ver', { telefono: tel })) || { telefono: tel, sellos: 0, canjes: 0, nombre: '' } });
+        }
+        return json({ meta: META_SELLOS, lista: await db('sellos_lista') });
+      }
+      case 'selloSumar': {
+        const tel = telefono10(body.telefono);
+        if (!tel) return json({ error: 'Escriba el WhatsApp a 10 dígitos' }, 400);
+        const n = Number(body.n) === -1 ? -1 : 1;
+        return json({ meta: META_SELLOS, cliente: await db('sello_sumar', { telefono: tel, nombre: txt(body.nombre, 60), n }) });
+      }
+      case 'selloCanjear': {
+        const tel = telefono10(body.telefono);
+        const c = tel && await db('sello_canjear', { telefono: tel, meta: META_SELLOS });
+        if (!c) return json({ error: `Todavía no junta ${META_SELLOS} sellos` }, 400);
+        return json({ meta: META_SELLOS, cliente: c });
+      }
+
+      // ---------- tarjetas de regalo ----------
+      case 'tarjetas':
+        return json({ tarjetas: ((await db('tarjetas')) || []).map(limpiaTarjeta) });
+      case 'tarjetaCrear': {
+        const monto = precio(body.monto);
+        if (!monto || monto > 20000) return json({ error: 'Escriba cuánto vale la tarjeta' }, 400);
+        let t = null;
+        for (let i = 0; i < 5 && !t; i++) t = await db('tarjeta_crear', { codigo: codigoTarjeta(), monto, para: txt(body.para, 40), de: txt(body.de, 40) });
+        return json({ ok: true, tarjeta: limpiaTarjeta(t) });
+      }
+      case 'tarjetaVer': {
+        const codigo = String(body.codigo || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^RB?/, '').replace(/^(.{4})(.{4})$/, 'RB-$1-$2');
+        const t = CODIGO_TJ.test(codigo) && await db('tarjeta_ver', { codigo });
+        if (!t) return json({ error: 'No encontré esa tarjeta. Revise el código.' }, 404);
+        return json({ tarjeta: limpiaTarjeta(t) });
+      }
+      case 'tarjetaCobrar': {
+        const monto = precio(body.monto);
+        const t = monto && await db('tarjeta_cobrar', { codigo: String(body.codigo || ''), monto });
+        if (!t) return json({ error: 'No alcanza el saldo de la tarjeta' }, 400);
+        return json({ ok: true, tarjeta: limpiaTarjeta(t) });
+      }
+
+      // ---------- recordatorios ----------
+      case 'recordatorios': {
+        const lista = ((await db('recordatorios')) || []).map((r) => {
+          const { dias, anio } = diasPara(r.dia, r.mes);
+          return { ...r, dias, anio, avisado: r.avisado_anio === anio };
+        }).sort((a, b) => a.dias - b.dias);
+        return json({ recordatorios: lista });
+      }
+      case 'recordatorioAvisado':
+        return json({ ok: true, recordatorio: await db('recordatorio_avisado', { id: String(body.id), anio: Number(body.anio) }) });
+      case 'recordatorioBorrar':
+        await db('recordatorio_borrar', { id: String(body.id) });
+        return json({ ok: true });
+
+      // ---------- galería de envolturas ----------
+      case 'galeria':
+        return json({ galeria: (await readData()).galeria });
+      case 'galeriaAgregar': {
+        if (!body.foto) return json({ error: 'Falta la foto' }, 400);
+        const g = await db('galeria_agregar', { id: newId(), foto: await savePhoto(body.foto), texto: txt(body.texto, 80) });
+        return json({ ok: true, foto: g });
+      }
+      case 'galeriaBorrar':
+        await db('galeria_borrar', { id: String(body.id) });
+        return json({ ok: true });
 
       // ---------- estadísticas ----------
       case 'estadisticas': {

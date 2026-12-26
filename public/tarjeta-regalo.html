@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tarjeta de regalo · Regalos Bombón</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Mulish:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mulish,system-ui,sans-serif;background:#FFFBFD;color:#1E1A1C;display:flex;flex-direction:column;align-items:center;padding:28px 14px;gap:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tarjeta{width:min(520px,100%);aspect-ratio:1.6;border-radius:22px;background:linear-gradient(135deg,#C92F82,#8E1A58);color:#fff;padding:26px 28px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(142,26,88,.3);display:flex;flex-direction:column}
+.tarjeta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 2px);background-size:22px 22px}
+.tarjeta>*{position:relative}
+.marca{font-family:'Amatic SC',serif;font-size:2rem;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.tit{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.3rem;opacity:.9}
+.monto{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(3rem,13vw,4.6rem);line-height:1;margin:auto 0 6px}
+.para{font-weight:700;font-size:1rem;opacity:.95}
+.pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:10px}
+.codigo{background:#fff;color:#8E1A58;font-weight:800;letter-spacing:.12em;padding:6px 12px;border-radius:10px;font-size:1.05rem}
+.dir{font-size:.72rem;opacity:.9;text-align:right;max-width:55%}
+.lazo{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:16px solid #F2B705;opacity:.9}
+.btns{display:flex;gap:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:14px 22px;background:#C92F82;color:#fff;cursor:pointer}
+p.nota{color:#6B6067;font-size:.9rem;text-align:center;max-width:30em}
+@media print{body{padding:1cm 0;background:#fff}.btns,p.nota{display:none}.tarjeta{width:9cm;box-shadow:none;padding:14px 16px}.marca{font-size:1.3rem}.tit{font-size:.9rem}.monto{font-size:2.6rem}.para{font-size:.75rem}.codigo{font-size:.72rem;padding:4px 8px}.dir{font-size:.5rem}.lazo{width:90px;height:90px;border-width:10px;right:-20px;top:-20px}}
+</style>
+</head>
+<body>
+<div class="tarjeta" id="t">
+  <span class="lazo"></span>
+  <div class="marca">Regalos Bombón</div>
+  <div class="tit">Tarjeta de regalo</div>
+  <div class="monto" id="monto">—</div>
+  <div class="para" id="para"></div>
+  <div class="pie"><span class="codigo" id="codigo">RB-····-····</span><span class="dir">Gral. Plutarco Elías Calles 313, Col. Azteca, Guadalupe, N.L. · WhatsApp 81 1799 0804</span></div>
+</div>
+<div class="btns"><button onclick="print()">🖨️ Imprimir</button></div>
+<p class="nota">Se usa en la tienda dando el código. Se puede gastar en varias compras hasta acabar el saldo.</p>
+<script>
+const c = new URLSearchParams(location.search).get('c') || '';
+const fmt = (n) => '$' + Number(n).toLocaleString('es-MX');
+fetch('/api/cliente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: 'tarjeta', codigo: c }) })
+  .then((r) => r.ok ? r.json() : Promise.reject()).then((t) => {
+    document.getElementById('monto').textContent = fmt(t.monto);
+    document.getElementById('codigo').textContent = t.codigo;
+    document.getElementById('para').textContent = [t.para && 'Para ' + t.para, t.de && 'De ' + t.de].filter(Boolean).join(' · ');
+  }).catch(() => { document.getElementById('monto').textContent = 'No encontrada'; });
+</script>
+</body>
+</html>
